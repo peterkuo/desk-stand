@@ -28,8 +28,8 @@
 - 2026-12-25 依據 `webapp-kit` 最新範本建立（含 `TASTE.md`、`R042`、`R053`、`stability-lint`、`stability-smoke`）。
 
 ## 共用 webApps.html 與 GitHub 公開 webApps 目錄各自的登記及驗收狀態
-- Local 測試清單（`catalog.mjs`）：待發布後立即登記並 `--refresh`。
-- GitHub 公開目錄（`webApps`）：將透過 `directory-queue.mjs enqueue` 投遞佇列（不強搶 `webApps` 鎖）。
+- Local 測試清單（`catalog.local`）：已登記 `"desk-stand": "極簡立牌印製"`；執行 `catalog.mjs --refresh` 時本機 4417 服務未啟動回報 `fetch failed`（待服務開啟後自動刷新）。
+- GitHub 公開目錄（`webApps`）：已投遞佇列 `directory-queue.mjs`（`id: 5`、`status: pending`、`version: v001`、`sha: d8fc508b5d2565f7f1bbbc0fb7db399f3a348d34`），由總排程統一 `flush`。
 
 ## 本機預覽、測試、建置及發布指令
 ```sh
@@ -45,7 +45,8 @@ node ..\webapp-kit\tools\stability-smoke.mjs desk-stand
 - 儲存庫：`https://github.com/peterkuo/desk-stand`（公開，分支 `main`）
 - Pages 來源：`main` 分支根目錄
 - 正式網址：`https://peterkuo.github.io/desk-stand/`
-- 發布提交 SHA：（建倉推送後更新）
+- 發布提交 SHA（`v001 · Beta`）：`d8fc508b5d2565f7f1bbbc0fb7db399f3a348d34`（Pages API `status: built`、`error: null`）
+- 正式站 HTTP 查核備註：自本機執行 `curl -4`／Node `fetch` 連線 `peterkuo.github.io` 發生逾時（同時測 `https://peterkuo.github.io/webApps/` 亦逾時，屬本機網路連線 GitHub Pages CDN 問題，非專案異常）；已透過 `gh api` 確認遠端 `main` 之 `version.js` 為 `const RELEASE = 'v001';` 且 `index.html` 含 `v001`、`· Beta`、`by TaiOne`，以及 Pages build `1502728015` 狀態為 `built`。
 - 注意：因目前本機 `gh` OAuth 權杖未含 `workflow` scope，已自初始提交移除範本內 `.github/workflows/verify.yml`（GitHub Pages 直接由 `main` 根目錄靜態部署，不依賴 Actions）。
 
 ## 如何查核線上版本與本機待發布內容
