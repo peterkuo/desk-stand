@@ -1,0 +1,4282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="Minimalist A4 foldable tent-card generator for temporary parking phone signs and guest Wi-Fi QR codes. 100% local, zero watermark.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Desk Stand">
+  <meta property="og:description" content="Minimalist A4 foldable tent-card generator for temporary parking phone signs and guest Wi-Fi QR codes. 100% local, zero watermark.">
+  <title>Desk Stand</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f4f2ec;
+  --surface: #fdfcf9;
+  --paper: #ffffff;
+  --ink: #262925;
+  --muted: #595e57;
+  --soft: #6e726a;
+  --accent: #2f4f42;
+  --accent-hover: #254035;
+  --accent-soft: #e6ebe7;
+  --line: #dad6cb;
+  --line-strong: #c2bdb0;
+  --danger: #8c372f;
+  --radius: 12px;
+  --tap-min: 44px;
+  --top-gap: 40px;
+  --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+  font: 100%/1.5 system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(18px, 3svh, 36px); }
+}
+@media (max-width: 860px) {
+  :root { --top-gap: clamp(40px, 6svh, 64px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 20px; }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(24px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.app-shell {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand-group strong {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+#version {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+  white-space: nowrap;
+}
+
+.version-beta {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.version-author {
+  color: var(--soft);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+button, select, input, #offline {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  min-height: var(--tap-min);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#help {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:active {
+  filter: brightness(0.94);
+}
+
+/* Error escape banner */
+.error-banner {
+  width: min(100%, 72rem);
+  margin: 0 auto 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: #fbf3f2;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.error-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.error-actions button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--danger);
+  cursor: pointer;
+}
+
+/* Main workspace grid */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(290px, 400px) minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 28px);
+  align-items: start;
+}
+
+/* Left controls panel */
+.controls-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.mode-tab {
+  min-height: var(--tap-min);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.mode-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(38, 41, 37, 0.08);
+  font-weight: 600;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.field input[type="text"],
+.field input[type="tel"],
+.field input[type="password"],
+.field select {
+  width: 100%;
+  min-height: var(--tap-min);
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.field input.mono-input {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.field input:disabled {
+  background: var(--bg);
+  color: var(--soft);
+  cursor: not-allowed;
+}
+
+.input-with-btn {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.input-with-btn input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.icon-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.chip {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: start;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.inline-warn {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fbf3f2;
+  border: 1px solid #e4bdb8;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+/* Action bar */
+.action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.primary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  min-height: var(--tap-min);
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  min-width: 0;
+  text-align: center;
+}
+
+.btn-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.86rem;
+  padding: 8px 8px;
+}
+
+.btn-ghost:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.btn-reset:hover {
+  color: var(--danger);
+  border-color: #d9b6b2;
+  background: #fbf3f2;
+}
+
+.privacy-caption {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--soft);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Preview Stage */
+.preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.preview-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.paper-frame {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 6px;
+}
+
+/* Exact A4 ratio 210:297 */
+.a4-sheet {
+  position: relative;
+  width: min(100%, 490px, calc((100dvh - 150px) * 210 / 297));
+  min-width: 240px;
+  aspect-ratio: 210 / 297;
+  background: var(--paper);
+  border: 1px solid #d7d3c8;
+  border-radius: 3px;
+  box-shadow: 0 12px 32px rgba(38, 41, 37, 0.08), 0 1px 3px rgba(38, 41, 37, 0.06);
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #1c1f1b;
+}
+
+/* Corner crop marks */
+.crop {
+  position: absolute;
+  width: 3.8cqw;
+  height: 3.8cqw;
+  pointer-events: none;
+  z-index: 3;
+}
+.crop-tl { top: 3cqw; left: 3cqw; border-top: 1px solid #b9b5aa; border-left: 1px solid #b9b5aa; }
+.crop-tr { top: 3cqw; right: 3cqw; border-top: 1px solid #b9b5aa; border-right: 1px solid #b9b5aa; }
+.crop-bl { bottom: 3cqw; left: 3cqw; border-bottom: 1px solid #b9b5aa; border-left: 1px solid #b9b5aa; }
+.crop-br { bottom: 3cqw; right: 3cqw; border-bottom: 1px solid #b9b5aa; border-right: 1px solid #b9b5aa; }
+
+/* Halves */
+.sheet-half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6.5cqw 7.5cqw;
+  text-align: center;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sheet-back {
+  transform: rotate(180deg);
+}
+
+/* Fold line */
+.fold-line {
+  position: relative;
+  height: 0;
+  border-top: 1px dashed #b4afa3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.fold-label {
+  background: var(--paper);
+  padding: 0 2.4cqw;
+  font-size: 2.05cqw;
+  color: #7c786e;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform: translateY(-0.1em);
+}
+
+.fold-tick {
+  position: absolute;
+  top: -1px;
+  width: 3.5cqw;
+  border-top: 1px solid #8a867c;
+}
+.fold-tick-l { left: 0; }
+.fold-tick-r { right: 0; }
+
+/* Stand typography inside A4 (container-query scaled so preview matches print 1:1) */
+.card-badge {
+  display: inline-block;
+  font-size: 2.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #545952;
+  text-transform: uppercase;
+  padding-bottom: 1.6cqw;
+  border-bottom: 0.35cqw solid #2f4f42;
+  margin-bottom: 4.5cqw;
+}
+
+.card-note {
+  margin: 0 0 3.2cqw;
+  font-size: 4.2cqw;
+  font-weight: 500;
+  color: #2c302b;
+  line-height: 1.38;
+  max-width: 92%;
+  overflow-wrap: anywhere;
+}
+
+.card-phone {
+  margin: 0;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 9.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #161816;
+  line-height: 1.15;
+  max-width: 96%;
+  overflow-wrap: anywhere;
+}
+
+.card-phone.is-long { font-size: 7.1cqw; }
+.card-phone.is-xlong { font-size: 5.5cqw; }
+
+.card-backup {
+  margin-top: 4cqw;
+  padding-top: 2.6cqw;
+  border-top: 1px solid #d9d6cc;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 3cqw;
+  color: #4b5049;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+
+.card-backup-label {
+  font-family: system-ui, sans-serif;
+  color: #6b7068;
+  margin-inline-end: 0.4em;
+}
+
+/* Privacy fold crease indicator */
+.privacy-crease {
+  position: absolute;
+  inset-inline: 7cqw;
+  bottom: 3.4cqw;
+  border-top: 1px dotted #a4a096;
+  padding-top: 0.8cqw;
+  font-size: 1.75cqw;
+  color: #7d7970;
+  letter-spacing: 0.08em;
+}
+
+.privacy-cover-box {
+  width: 82%;
+  padding: 6.5cqw 5cqw;
+  border: 1px dashed #c8c4b9;
+  border-radius: 1.8cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2cqw;
+}
+
+.privacy-cover-title {
+  margin: 0;
+  font-size: 5.2cqw;
+  font-weight: 600;
+  color: #2f332e;
+  letter-spacing: 0.06em;
+}
+
+.privacy-cover-sub {
+  margin: 0;
+  font-size: 2.6cqw;
+  color: #6d7068;
+  line-height: 1.5;
+  max-width: 88%;
+}
+
+/* Wi-Fi layout */
+.wifi-qr-box {
+  width: 34cqw;
+  height: 34cqw;
+  padding: 1.6cqw;
+  background: #ffffff;
+  border: 1px solid #e2dfd6;
+  border-radius: 1.2cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.4cqw;
+}
+
+.wifi-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  shape-rendering: crispEdges;
+}
+
+.wifi-qr-placeholder {
+  font-size: 2.3cqw;
+  color: #7b7d76;
+  padding: 2cqw;
+  line-height: 1.4;
+}
+
+.wifi-scan-hint {
+  margin: 0 0 3.2cqw;
+  font-size: 2.4cqw;
+  color: #60645d;
+  letter-spacing: 0.06em;
+}
+
+.wifi-creds {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+  width: 86%;
+  padding: 2.4cqw 3.2cqw;
+  border-top: 1px solid #d9d6cc;
+  border-bottom: 1px solid #d9d6cc;
+}
+
+.wifi-cred-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2.5cqw;
+  font-size: 3cqw;
+}
+
+.wifi-cred-key {
+  color: #6b7068;
+  font-size: 2.2cqw;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  flex: 0 0 auto;
+}
+
+.wifi-cred-val {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: #161816;
+  font-size: 3.3cqw;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+.wifi-note {
+  margin: 2.6cqw 0 0;
+  font-size: 2.5cqw;
+  color: #4f544d;
+  max-width: 88%;
+  overflow-wrap: anywhere;
+}
+
+/* Toast (fixed bottom, never shifts layout) */
+.toast {
+  position: fixed;
+  inset-block-end: max(20px, env(safe-area-inset-bottom, 0px) + 12px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  background: #232824;
+  color: #f7f6f1;
+  padding: 10px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  max-width: min(92vw, 32rem);
+}
+
+html[dir="rtl"] .toast {
+  transform: translateX(50%);
+}
+
+.toast-undo {
+  min-height: 30px;
+  padding: 2px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Help dialog */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop {
+  background: rgba(34, 38, 34, 0.35);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dialog-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+#close {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.help-body p {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+dialog h3 {
+  margin: 14px 0 4px;
+  font-size: 0.95rem;
+}
+
+dialog p {
+  margin: 4px 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+#update {
+  min-height: var(--tap-min);
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#update[hidden] { display: none; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.9rem; }
+
+#offline {
+  display: block;
+  margin-top: 12px;
+  padding: 11px 14px;
+  min-height: var(--tap-min);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+#offline small {
+  color: var(--muted);
+  margin-inline-start: 6px;
+}
+
+#versions {
+  margin-block: 14px;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#versions summary {
+  display: list-item;
+  margin: 0;
+  padding-block: 12px;
+  min-height: 46px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+#versions[open] { padding-bottom: 10px; }
+.current-version { font-weight: 600; font-size: 0.92rem; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--soft); }
+#pastVersions a, #allVersions {
+  display: flex; align-items: center; justify-content: center; font: inherit; color: inherit;
+  background: var(--bg); border: 1px solid var(--line); text-decoration: none;
+  padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; cursor: pointer;
+}
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#allVersions { width: 100%; margin-top: 6px; }
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.directory-wrap {
+  margin: 8px 0 10px;
+}
+
+.directory-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 500;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.78rem;
+}
+
+/* Mobile single-column layout */
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .a4-sheet {
+    width: min(100%, 380px);
+    min-width: 0;
+  }
+  .primary-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .controls-panel { padding: 14px; }
+  .secondary-actions { gap: 6px; }
+  .btn-ghost { font-size: 0.82rem; padding: 8px 4px; }
+  .brand-group { gap: 6px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Exact A4 Print Output — zero chrome, zero watermark */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .app-header,
+  .controls-panel,
+  .preview-bar,
+  .toast,
+  .error-banner,
+  dialog {
+    display: none !important;
+  }
+
+  .app-shell,
+  .workspace,
+  .preview-stage,
+  .paper-frame {
+    display: block !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    border: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+  <div id="errorBanner" class="error-banner no-print" role="alert" hidden>
+    <span data-text="errorBanner">Something went wrong. Reload or reset local data to recover.</span>
+    <div class="error-actions">
+      <button id="reloadBtn" type="button" data-text="reloadBtn">Reload</button>
+      <button id="wipeReloadBtn" type="button" data-text="wipeReloadBtn">Reset &amp; Reload</button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <header class="app-header no-print">
+      <div class="brand-group">
+        <strong id="appTitle" data-text="appName">Desk Stand</strong>
+        <small id="version" dir="ltr"><span id="versionNum">v001</span><span class="version-beta"> · Beta</span><span class="version-author"> by TaiOne</span></small>
+      </div>
+      <div class="header-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="controls-panel no-print" aria-label="Editor">
+        <div class="mode-tabs" role="tablist">
+          <button id="tabParking" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="parkingFields">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 16l1.5-5.2A2 2 0 0 1 8.4 9.3h7.2a2 2 0 0 1 1.9 1.5L19 16"/>
+              <rect x="3" y="14" width="18" height="5" rx="1.5"/>
+              <circle cx="7.5" cy="19.5" r="1.2"/>
+              <circle cx="16.5" cy="19.5" r="1.2"/>
+              <path d="M9 5h3.5a2 2 0 0 1 0 4H9z" opacity="0.7"/>
+            </svg>
+            <span data-text="tabParking">Parking</span>
+          </button>
+          <button id="tabWifi" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="wifiFields">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 9.5a14.5 14.5 0 0 1 19 0"/>
+              <path d="M6 13a9.5 9.5 0 0 1 12 0"/>
+              <path d="M9.5 16.5a4.5 4.5 0 0 1 5 0"/>
+              <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span data-text="tabWifi">Guest Wi-Fi</span>
+          </button>
+        </div>
+
+        <div id="parkingFields" class="field-group" role="tabpanel" aria-labelledby="tabParking">
+          <div class="field">
+            <label for="phoneInput" data-text="phoneLabel">Phone number</label>
+            <input id="phoneInput" class="mono-input" type="tel" autocomplete="off" inputmode="tel" maxlength="32">
+          </div>
+
+          <div class="field">
+            <label for="noteInput" data-text="noteLabel">Polite note</label>
+            <input id="noteInput" type="text" autocomplete="off" maxlength="80">
+            <div class="chip-row">
+              <button id="preset1" class="chip" type="button" data-text="preset1">Temporarily parked, back soon</button>
+              <button id="preset2" class="chip" type="button" data-text="preset2">Quick drop-off, please call</button>
+              <button id="preset3" class="chip" type="button" data-text="preset3">In your way? Please call</button>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="check-row" for="privacyFold">
+              <input id="privacyFold" type="checkbox">
+              <span data-text="privacyFold">Privacy fold back (hide number on rear)</span>
+            </label>
+            <label class="check-row" for="showBackup">
+              <input id="showBackup" type="checkbox">
+              <span data-text="showBackup">Show backup contact</span>
+            </label>
+          </div>
+
+          <div id="backupWrap" class="field" hidden>
+            <label for="backupInput" data-text="backupLabel">Backup contact</label>
+            <input id="backupInput" class="mono-input" type="tel" autocomplete="off" maxlength="40">
+          </div>
+        </div>
+
+        <div id="wifiFields" class="field-group" role="tabpanel" aria-labelledby="tabWifi" hidden>
+          <div class="field">
+            <label for="ssidInput" data-text="ssidLabel">Wi-Fi name (SSID)</label>
+            <input id="ssidInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+          </div>
+
+          <div class="field-split">
+            <div class="field">
+              <label for="encryptionSelect" data-text="encryptionLabel">Security</label>
+              <select id="encryptionSelect">
+                <option value="WPA" data-text="encWpa">WPA / WPA2 / WPA3</option>
+                <option value="WEP" data-text="encWep">WEP</option>
+                <option value="nopass" data-text="encNone">Open (no password)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="passwordWrap">
+            <label for="passwordInput" data-text="passwordLabel">Password</label>
+            <div class="input-with-btn">
+              <input id="passwordInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+              <button id="togglePwdBtn" class="icon-btn" type="button" aria-label="Hide password" aria-pressed="true">
+                <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wifiNoteInput" data-text="wifiNoteLabel">Welcome note (optional)</label>
+            <input id="wifiNoteInput" type="text" autocomplete="off" maxlength="80">
+          </div>
+
+          <div class="toggle-list">
+            <label class="check-row" for="hiddenNetwork">
+              <input id="hiddenNetwork" type="checkbox">
+              <span data-text="hiddenNetwork">Hidden network</span>
+            </label>
+          </div>
+          <p id="qrError" class="inline-warn" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <div class="primary-actions">
+            <button id="printBtn" class="btn-primary" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9V3.5h12V9"/>
+                <rect x="3" y="9" width="18" height="8" rx="2"/>
+                <path d="M6 14h12v6.5H6z"/>
+              </svg>
+              <span data-text="printBtn">Print A4</span>
+            </button>
+            <button id="exportPngBtn" class="btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11"/>
+                <path d="m7.5 11.5 4.5 4.5 4.5-4.5"/>
+                <path d="M4 19.5h16"/>
+              </svg>
+              <span data-text="exportBtn">Export PNG</span>
+            </button>
+          </div>
+          <div class="secondary-actions">
+            <button id="copyBtn" class="btn-ghost" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+              </svg>
+              <span data-text="copyBtn">Copy</span>
+            </button>
+            <button id="shareBtn" class="btn-ghost" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="2.5"/>
+                <circle cx="6" cy="12" r="2.5"/>
+                <circle cx="18" cy="19" r="2.5"/>
+                <path d="m8.2 10.7 7.6-4.4M8.2 13.3l7.6 4.4"/>
+              </svg>
+              <span data-text="shareBtn">Share</span>
+            </button>
+            <button id="resetBtn" class="btn-ghost btn-reset" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span data-text="resetBtn">Reset</span>
+            </button>
+          </div>
+          <p class="privacy-caption" data-text="privacyNote">100% local · Zero watermark · Nothing uploaded</p>
+        </div>
+      </section>
+
+      <section class="preview-stage" aria-label="A4 Preview">
+        <div class="preview-bar no-print">
+          <span class="preview-meta" data-text="previewMeta">A4 · 210 × 297 mm · Top half rotated 180°</span>
+        </div>
+        <div class="paper-frame">
+          <div id="a4Sheet" class="a4-sheet">
+            <span class="crop crop-tl" aria-hidden="true"></span>
+            <span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span>
+            <span class="crop crop-br" aria-hidden="true"></span>
+
+            <div id="sheetBack" class="sheet-half sheet-back"></div>
+
+            <div class="fold-line" aria-hidden="true">
+              <span class="fold-tick fold-tick-l"></span>
+              <span id="foldHintLabel" class="fold-label" data-text="foldHint">Fold along dashed line · A4</span>
+              <span class="fold-tick fold-tick-r"></span>
+            </div>
+
+            <div id="sheetFront" class="sheet-half sheet-front"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button id="undoBtn" class="toast-undo" type="button" data-text="undoBtn" hidden>Undo</button>
+  </div>
+
+  <dialog aria-labelledby="guide" class="no-print">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="help-body">
+      <p data-rich="helpIntro"></p>
+      <p data-rich="helpPrint"></p>
+      <p data-rich="helpPrivacy"></p>
+    </div>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <p class="directory-wrap"><a id="otherApps" class="directory-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">More apps by TaiOne ↗</a></p>
+      <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+    </footer>
+  </dialog>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// Zero-dependency ISO/IEC 18004 QR Code encoder (Byte mode, UTF-8, Versions 1-10, ECC L/M/Q/H).
+// Written from scratch for 100% offline, local Wi-Fi QR generation.
+(function (root) {
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  }
+
+  function gfMul(a, b) {
+    return a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]];
+  }
+
+  function rsGeneratorPoly(degree) {
+    let poly = [1];
+    for (let i = 0; i < degree; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      const factor = EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsRemainder(data, ecLen) {
+    const gen = rsGeneratorPoly(ecLen);
+    const res = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ res[0];
+      res.copyWithin(0, 1);
+      res[ecLen - 1] = 0;
+      if (factor !== 0) {
+        for (let j = 0; j < ecLen; j++) {
+          res[j] ^= gfMul(gen[j + 1], factor);
+        }
+      }
+    }
+    return res;
+  }
+
+  // [ecPerBlock, g1Count, g1Data, g2Count, g2Data]
+  const RS_TABLE = {
+    L: [
+      null,
+      [7, 1, 19, 0, 0],
+      [10, 1, 34, 0, 0],
+      [15, 1, 55, 0, 0],
+      [20, 1, 80, 0, 0],
+      [26, 1, 108, 0, 0],
+      [18, 2, 68, 0, 0],
+      [20, 2, 78, 0, 0],
+      [24, 2, 97, 0, 0],
+      [30, 2, 116, 0, 0],
+      [18, 2, 68, 2, 69]
+    ],
+    M: [
+      null,
+      [10, 1, 16, 0, 0],
+      [16, 1, 28, 0, 0],
+      [26, 1, 44, 0, 0],
+      [18, 2, 32, 0, 0],
+      [24, 2, 43, 0, 0],
+      [16, 4, 27, 0, 0],
+      [18, 4, 31, 0, 0],
+      [22, 2, 38, 2, 39],
+      [22, 3, 36, 2, 37],
+      [26, 4, 43, 1, 44]
+    ],
+    Q: [
+      null,
+      [13, 1, 13, 0, 0],
+      [22, 1, 22, 0, 0],
+      [18, 2, 17, 0, 0],
+      [26, 2, 24, 0, 0],
+      [18, 2, 15, 2, 16],
+      [24, 4, 19, 0, 0],
+      [18, 2, 14, 4, 15],
+      [22, 4, 18, 2, 19],
+      [20, 4, 16, 4, 17],
+      [24, 6, 19, 2, 20]
+    ],
+    H: [
+      null,
+      [17, 1, 9, 0, 0],
+      [28, 1, 16, 0, 0],
+      [22, 2, 13, 0, 0],
+      [16, 4, 9, 0, 0],
+      [22, 2, 11, 2, 12],
+      [28, 4, 15, 0, 0],
+      [26, 4, 13, 1, 14],
+      [26, 4, 14, 2, 15],
+      [24, 4, 12, 4, 13],
+      [28, 6, 15, 2, 16]
+    ]
+  };
+
+  const ECC_FORMAT_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+  const ALIGN_POS = [
+    [],
+    [],
+    [6, 18],
+    [6, 22],
+    [6, 26],
+    [6, 30],
+    [6, 34],
+    [6, 22, 38],
+    [6, 24, 42],
+    [6, 26, 46],
+    [6, 28, 50]
+  ];
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        const c2 = str.charCodeAt(++i);
+        const cp = 0x10000 + (((c - 0xd800) << 10) | (c2 - 0xdc00));
+        out.push(
+          0xf0 | (cp >> 18),
+          0x80 | ((cp >> 12) & 0x3f),
+          0x80 | ((cp >> 6) & 0x3f),
+          0x80 | (cp & 0x3f)
+        );
+      } else {
+        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function dataCapacityBytes(version, ecc) {
+    const [, g1c, g1d, g2c, g2d] = RS_TABLE[ecc][version];
+    return g1c * g1d + g2c * g2d;
+  }
+
+  function chooseVersion(byteLen, ecc) {
+    for (let v = 1; v <= 10; v++) {
+      const countBits = v <= 9 ? 8 : 16;
+      const totalBits = 4 + countBits + byteLen * 8;
+      if (Math.ceil(totalBits / 8) <= dataCapacityBytes(v, ecc)) return v;
+    }
+    return -1;
+  }
+
+  function encodeDataCodewords(bytes, version, ecc) {
+    const capacity = dataCapacityBytes(version, ecc);
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+    };
+    pushBits(0b0100, 4); // Byte mode indicator
+    pushBits(bytes.length, version <= 9 ? 8 : 16);
+    for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+    const maxBits = capacity * 8;
+    const terminator = Math.min(4, maxBits - bits.length);
+    pushBits(0, terminator);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const out = new Uint8Array(capacity);
+    let idx = 0;
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      out[idx++] = b;
+    }
+    let padToggle = 0;
+    while (idx < capacity) {
+      out[idx++] = padToggle ? 0x11 : 0xec;
+      padToggle ^= 1;
+    }
+    return out;
+  }
+
+  function interleaveBlocks(data, version, ecc) {
+    const [ecLen, g1c, g1d, g2c, g2d] = RS_TABLE[ecc][version];
+    const dataBlocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < g1c; i++) {
+      const blk = data.slice(offset, offset + g1d);
+      offset += g1d;
+      dataBlocks.push(blk);
+      ecBlocks.push(rsRemainder(blk, ecLen));
+    }
+    for (let i = 0; i < g2c; i++) {
+      const blk = data.slice(offset, offset + g2d);
+      offset += g2d;
+      dataBlocks.push(blk);
+      ecBlocks.push(rsRemainder(blk, ecLen));
+    }
+    const maxDataLen = Math.max(g1d, g2d);
+    const out = [];
+    for (let i = 0; i < maxDataLen; i++) {
+      for (const blk of dataBlocks) if (i < blk.length) out.push(blk[i]);
+    }
+    for (let i = 0; i < ecLen; i++) {
+      for (const blk of ecBlocks) out.push(blk[i]);
+    }
+    return out;
+  }
+
+  function bchFormat(ecc, mask) {
+    const data = (ECC_FORMAT_BITS[ecc] << 3) | mask;
+    let rem = data << 10;
+    const gen = 0x537;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >>> i) & 1) rem ^= gen << (i - 10);
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+
+  function bchVersion(version) {
+    let rem = version << 12;
+    const gen = 0x1f25;
+    for (let i = 17; i >= 12; i--) {
+      if ((rem >>> i) & 1) rem ^= gen << (i - 12);
+    }
+    return (version << 12) | rem;
+  }
+
+  function createMatrix(size) {
+    const modules = Array.from({ length: size }, () => new Uint8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    return { modules, isFunc };
+  }
+
+  function setFunc(grid, r, c, dark) {
+    grid.modules[r][c] = dark ? 1 : 0;
+    grid.isFunc[r][c] = 1;
+  }
+
+  function drawFinder(grid, size, row, col) {
+    for (let dr = -1; dr <= 7; dr++) {
+      for (let dc = -1; dc <= 7; dc++) {
+        const r = row + dr;
+        const c = col + dc;
+        if (r < 0 || c < 0 || r >= size || c >= size) continue;
+        const inCore = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+        const dark = inCore && (
+          dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+          (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+        );
+        setFunc(grid, r, c, dark);
+      }
+    }
+  }
+
+  function drawAlignment(grid, row, col) {
+    for (let dr = -2; dr <= 2; dr++) {
+      for (let dc = -2; dc <= 2; dc++) {
+        const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+        setFunc(grid, row + dr, col + dc, dark);
+      }
+    }
+  }
+
+  function drawFormatInfo(grid, size, ecc, mask) {
+    const bits = bchFormat(ecc, mask);
+    const bit = i => ((bits >>> i) & 1) === 1;
+    // Around top-left finder
+    for (let i = 0; i <= 5; i++) setFunc(grid, 8, i, bit(14 - i));
+    setFunc(grid, 8, 7, bit(8));
+    setFunc(grid, 8, 8, bit(7));
+    setFunc(grid, 7, 8, bit(6));
+    for (let i = 0; i <= 5; i++) setFunc(grid, 5 - i, 8, bit(5 - i));
+    // Bottom-left and top-right
+    for (let i = 0; i <= 6; i++) setFunc(grid, size - 1 - i, 8, bit(14 - i));
+    for (let i = 0; i <= 7; i++) setFunc(grid, 8, size - 8 + i, bit(7 - i));
+    // Dark module
+    setFunc(grid, size - 8, 8, true);
+  }
+
+  function drawVersionInfo(grid, size, version) {
+    if (version < 7) return;
+    const bits = bchVersion(version);
+    for (let i = 0; i < 18; i++) {
+      const dark = ((bits >>> i) & 1) === 1;
+      const a = size - 11 + (i % 3);
+      const b = Math.floor(i / 3);
+      setFunc(grid, a, b, dark);
+      setFunc(grid, b, a, dark);
+    }
+  }
+
+  function buildBaseGrid(version, ecc) {
+    const size = version * 4 + 17;
+    const grid = createMatrix(size);
+    drawFinder(grid, size, 0, 0);
+    drawFinder(grid, size, 0, size - 7);
+    drawFinder(grid, size, size - 7, 0);
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      const dark = i % 2 === 0;
+      setFunc(grid, 6, i, dark);
+      setFunc(grid, i, 6, dark);
+    }
+
+    // Alignment patterns
+    const pos = ALIGN_POS[version];
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = 0; j < pos.length; j++) {
+        const last = pos.length - 1;
+        if ((i === 0 && j === 0) || (i === 0 && j === last) || (i === last && j === 0)) continue;
+        drawAlignment(grid, pos[i], pos[j]);
+      }
+    }
+
+    // Reserve format info (drawn per mask) and version info
+    drawFormatInfo(grid, size, ecc, 0);
+    drawVersionInfo(grid, size, version);
+    return { grid, size };
+  }
+
+  function placeDataBits(grid, size, codewords) {
+    const bits = [];
+    for (const cw of codewords) {
+      for (let i = 7; i >= 0; i--) bits.push((cw >>> i) & 1);
+    }
+    let idx = 0;
+    let upward = true;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? size - 1 - step : step;
+        for (let lr = 0; lr < 2; lr++) {
+          const c = right - lr;
+          if (!grid.isFunc[r][c]) {
+            grid.modules[r][c] = idx < bits.length ? bits[idx++] : 0;
+          }
+        }
+      }
+      upward = !upward;
+    }
+  }
+
+  function maskBit(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return false;
+    }
+  }
+
+  function penaltyScore(modules, size) {
+    let score = 0;
+    // N1: 5+ consecutive same color in rows and columns
+    for (let r = 0; r < size; r++) {
+      let runLen = 1;
+      for (let c = 1; c < size; c++) {
+        if (modules[r][c] === modules[r][c - 1]) {
+          runLen++;
+          if (runLen === 5) score += 3;
+          else if (runLen > 5) score += 1;
+        } else runLen = 1;
+      }
+    }
+    for (let c = 0; c < size; c++) {
+      let runLen = 1;
+      for (let r = 1; r < size; r++) {
+        if (modules[r][c] === modules[r - 1][c]) {
+          runLen++;
+          if (runLen === 5) score += 3;
+          else if (runLen > 5) score += 1;
+        } else runLen = 1;
+      }
+    }
+    // N2: 2x2 blocks
+    for (let r = 0; r < size - 1; r++) {
+      for (let c = 0; c < size - 1; c++) {
+        const v = modules[r][c];
+        if (v === modules[r][c + 1] && v === modules[r + 1][c] && v === modules[r + 1][c + 1]) {
+          score += 3;
+        }
+      }
+    }
+    // N3: finder-like patterns
+    const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+    const p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    const matchAt = (arr, start, pat) => {
+      for (let i = 0; i < 11; i++) if (arr[start + i] !== pat[i]) return false;
+      return true;
+    };
+    for (let r = 0; r < size; r++) {
+      const row = modules[r];
+      for (let c = 0; c <= size - 11; c++) {
+        if (matchAt(row, c, p1) || matchAt(row, c, p2)) score += 40;
+      }
+    }
+    const col = new Uint8Array(size);
+    for (let c = 0; c < size; c++) {
+      for (let r = 0; r < size; r++) col[r] = modules[r][c];
+      for (let r = 0; r <= size - 11; r++) {
+        if (matchAt(col, r, p1) || matchAt(col, r, p2)) score += 40;
+      }
+    }
+    // N4: dark module balance
+    let dark = 0;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) dark += modules[r][c];
+    }
+    const pct = (dark * 100) / (size * size);
+    const prev5 = Math.floor(Math.abs(pct - 50) / 5);
+    score += prev5 * 10;
+    return score;
+  }
+
+  function QrEncode(text, ecc = 'M') {
+    const level = Object.hasOwn(RS_TABLE, ecc) ? ecc : 'M';
+    const bytes = utf8Bytes(String(text ?? ''));
+    let chosenEcc = level;
+    let version = chooseVersion(bytes.length, chosenEcc);
+    if (version < 0 && chosenEcc !== 'L') {
+      chosenEcc = 'L';
+      version = chooseVersion(bytes.length, 'L');
+    }
+    if (version < 0) {
+      throw Error('Text is too long for QR Code (max 271 UTF-8 bytes at level L).');
+    }
+
+    const data = encodeDataCodewords(bytes, version, chosenEcc);
+    const codewords = interleaveBlocks(data, version, chosenEcc);
+    const { grid: base, size } = buildBaseGrid(version, chosenEcc);
+    placeDataBits(base, size, codewords);
+
+    let bestMask = 0;
+    let bestScore = Infinity;
+    let bestModules = null;
+
+    for (let mask = 0; mask < 8; mask++) {
+      const candidate = {
+        modules: base.modules.map(row => new Uint8Array(row)),
+        isFunc: base.isFunc
+      };
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!candidate.isFunc[r][c] && maskBit(mask, r, c)) {
+            candidate.modules[r][c] ^= 1;
+          }
+        }
+      }
+      drawFormatInfo(candidate, size, chosenEcc, mask);
+      const score = penaltyScore(candidate.modules, size);
+      if (score < bestScore) {
+        bestScore = score;
+        bestMask = mask;
+        bestModules = candidate.modules;
+      }
+    }
+
+    return {
+      version,
+      size,
+      ecc: chosenEcc,
+      mask: bestMask,
+      modules: bestModules.map(row => Array.from(row, v => v === 1))
+    };
+  }
+
+  function escapeWifiField(value) {
+    return String(value ?? '').replace(/([\\;,:"])/g, '\\$1');
+  }
+
+  function buildWifiPayload(options) {
+    const rawType = String(options?.encryption || 'WPA').toUpperCase();
+    const type = rawType === 'WEP' || rawType === 'NOPASS' ? rawType : 'WPA';
+    const typeToken = type === 'NOPASS' ? 'nopass' : type;
+    const ssid = escapeWifiField(options?.ssid || '');
+    const password = escapeWifiField(options?.password || '');
+    const hidden = Boolean(options?.hidden);
+    let out = 'WIFI:T:' + typeToken + ';S:' + ssid + ';';
+    if (typeToken !== 'nopass' && password) out += 'P:' + password + ';';
+    if (hidden) out += 'H:true;';
+    out += ';';
+    return out;
+  }
+
+  root.QrEncode = QrEncode;
+  root.escapeWifiField = escapeWifiField;
+  root.buildWifiPayload = buildWifiPayload;
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { QrEncode, escapeWifiField, buildWifiPayload };
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "name": "English",
+    "appName": "Desk Stand",
+    "appDesc": "Minimalist A4 foldable tent-card generator for temporary parking phone signs and guest Wi-Fi QR codes. 100% local, zero watermark.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "clear": "Clear",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "tabParking": "Parking",
+    "tabWifi": "Guest Wi-Fi",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "0900-000-000",
+    "noteLabel": "Polite note",
+    "preset1": "Temporarily parked, back soon",
+    "preset2": "Quick drop-off, please call",
+    "preset3": "In your way? Please call",
+    "privacyFold": "Privacy fold back (hide number on rear)",
+    "showBackup": "Show backup contact",
+    "backupLabel": "Backup contact",
+    "backupPlaceholder": "0900-000-001",
+    "backupPrefix": "Backup",
+    "ssidLabel": "Wi-Fi name (SSID)",
+    "passwordLabel": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "encryptionLabel": "Security",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Open (no password)",
+    "hiddenNetwork": "Hidden network",
+    "wifiNoteLabel": "Welcome note (optional)",
+    "wifiNoteDefault": "Welcome — scan to connect",
+    "openNetworkTag": "Open network — no password",
+    "scanToJoin": "Scan QR Code to join",
+    "foldHint": "Fold along dashed line · A4",
+    "privacyBackTitle": "Temporarily parked",
+    "privacyBackSub": "Privacy back — phone number is printed on the front side only.",
+    "privacyCreaseHint": "Privacy fold crease",
+    "parkingBadge": "TEMPORARY PARKING",
+    "wifiBadge": "GUEST WI-FI",
+    "previewMeta": "A4 · 210 × 297 mm · Top half rotated 180°",
+    "printBtn": "Print A4",
+    "exportBtn": "Export PNG",
+    "copyBtn": "Copy",
+    "shareBtn": "Share",
+    "resetBtn": "Reset",
+    "undoBtn": "Undo",
+    "copiedToast": "Copied to clipboard.",
+    "copyFailed": "Copy unavailable. Select text manually.",
+    "exportedToast": "Saved 300 dpi A4 PNG.",
+    "exportFailed": "Export failed. Try again.",
+    "sharedToast": "Clean tool link copied (no personal data).",
+    "resetToast": "Reset to sample values.",
+    "undoneToast": "Previous values restored.",
+    "qrTooLong": "Wi-Fi details exceed QR capacity.",
+    "qrEmptySsid": "Enter a Wi-Fi name to generate QR Code.",
+    "privacyNote": "100% local · Zero watermark · Nothing uploaded",
+    "helpIntro": "Design clean A4 folded tent cards for **Temporary Parking** or **Guest Wi-Fi** with instant mirrored preview.",
+    "helpPrint": "Choose **Print A4** at **100% scale** with headers/footers off, or export a **300 dpi PNG**. Fold along the center dashed line to stand upright.",
+    "helpPrivacy": "Everything runs **100% locally** in your browser with **zero watermarks**. Sharing copies only the clean tool URL—never your phone number or Wi-Fi password.",
+    "otherApps": "More apps by TaiOne ↗",
+    "otherAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "errorBanner": "Something went wrong. Reload or reset local data to recover.",
+    "reloadBtn": "Reload",
+    "wipeReloadBtn": "Reset & Reload"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "appName": "極簡立牌印製",
+    "appDesc": "極簡無印風 A4 對折立牌生成器，支援臨時停車電話牌與訪客 Wi-Fi QR Code。100% 本機處理、零浮水印。",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "clear": "清除",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "tabParking": "臨時停車牌",
+    "tabWifi": "訪客 Wi-Fi",
+    "phoneLabel": "聯絡手機號碼",
+    "phonePlaceholder": "0900-000-000",
+    "noteLabel": "客氣提示語",
+    "preset1": "暫停一下，馬上移車",
+    "preset2": "臨停卸貨，請致電通知",
+    "preset3": "抱歉擋道，請撥打電話",
+    "privacyFold": "折線防窺設計（背面隱藏號碼）",
+    "showBackup": "顯示備用聯絡方式",
+    "backupLabel": "備用聯絡方式",
+    "backupPlaceholder": "0900-000-001",
+    "backupPrefix": "備用聯絡",
+    "ssidLabel": "Wi-Fi 名稱（SSID）",
+    "passwordLabel": "Wi-Fi 密碼",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
+    "encryptionLabel": "加密類型",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "開放網路（無密碼）",
+    "hiddenNetwork": "隱藏網路",
+    "wifiNoteLabel": "迎賓短句（選填）",
+    "wifiNoteDefault": "歡迎使用訪客 Wi-Fi，掃碼即可連線",
+    "openNetworkTag": "開放網路，無需密碼",
+    "scanToJoin": "掃描 QR Code 自動連線",
+    "foldHint": "沿此虛線對折站立 · A4",
+    "privacyBackTitle": "臨時停車中",
+    "privacyBackSub": "防窺背面，聯絡電話僅顯示於正面。",
+    "privacyCreaseHint": "防窺折線（不用時可向內折）",
+    "parkingBadge": "臨時停車",
+    "wifiBadge": "訪客 Wi-Fi",
+    "previewMeta": "A4 · 210 × 297 mm · 上半翻轉 180°",
+    "printBtn": "列印 A4",
+    "exportBtn": "匯出 300 dpi PNG",
+    "copyBtn": "複製文字",
+    "shareBtn": "分享工具",
+    "resetBtn": "重置",
+    "undoBtn": "復原",
+    "copiedToast": "已複製到剪貼簿",
+    "copyFailed": "無法自動複製，請手動選取",
+    "exportedToast": "已匯出 300 dpi 高清 A4 PNG",
+    "exportFailed": "匯出失敗，請再試一次",
+    "sharedToast": "已複製工具連結（不含個人資料）",
+    "resetToast": "已重置為範例內容",
+    "undoneToast": "已復原剛才的內容",
+    "qrTooLong": "Wi-Fi 名稱或密碼過長，超出 QR Code 容量。",
+    "qrEmptySsid": "請輸入 Wi-Fi 名稱以產生 QR Code。",
+    "privacyNote": "100% 本機處理 · 零網站浮水印 · 資料不上傳",
+    "helpIntro": "快速製作無印風 **臨時停車電話牌** 與 **訪客 Wi-Fi 立牌**，畫面即時呈現上下翻轉對稱的 A4 對折版面。",
+    "helpPrint": "點 **列印 A4** 時，請選擇 **實際大小（100%）** 並關閉頁首頁尾；亦可匯出 **300 dpi 高清 PNG**。沿中央淡灰色虛線對折即可穩固站立。",
+    "helpPrivacy": "所有輸入與 QR Code 運算皆 **100% 在本機完成**，成品 **零網站浮水印**。按 **分享工具** 只會分享乾淨的工具網址，絕不會帶入電話或 Wi-Fi 密碼。",
+    "otherApps": "查看 TaiOne 的其他應用程式 ↗",
+    "otherAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
+    "errorBanner": "發生預期外錯誤，您可以重新載入或重設資料。",
+    "reloadBtn": "重新載入",
+    "wipeReloadBtn": "重設並重新載入"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "appName": "极简立牌印制",
+    "appDesc": "极简无印风 A4 对折立牌生成器，支持临时停车电话牌与访客 Wi-Fi 二维码。100% 本地处理、零水印。",
+    "pastTitle": "历史版本",
+    "pastCurrent": "当前版本",
+    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+    "openPast": "打开",
+    "savePast": "下载",
+    "pastAll": "显示全部版本",
+    "pastLoading": "正在加载…",
+    "pastEmpty": "暂无可用的旧版。",
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+    "language": "语言",
+    "auto": "自动检测",
+    "help": "使用说明",
+    "close": "关闭",
+    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+    "download": "下载离线版 HTML",
+    "browserUpdates": "浏览器每次打开时自动检查并更新。",
+    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
+    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
+    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "clear": "清除",
+    "checkUpdate": "检查更新并安装",
+    "checking": "检查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下载，下次打开时生效。",
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "tabParking": "临时停车牌",
+    "tabWifi": "访客 Wi-Fi",
+    "phoneLabel": "联系手机号",
+    "phonePlaceholder": "138-0000-0000",
+    "noteLabel": "客气提示语",
+    "preset1": "暂停一下，马上移车",
+    "preset2": "临停卸货，请致电通知",
+    "preset3": "抱歉挡道，请拨打电话",
+    "privacyFold": "折线防窥设计（背面隐藏号码）",
+    "showBackup": "显示备用联系方式",
+    "backupLabel": "备用联系方式",
+    "backupPlaceholder": "139-0000-0000",
+    "backupPrefix": "备用联系",
+    "ssidLabel": "Wi-Fi 名称（SSID）",
+    "passwordLabel": "Wi-Fi 密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "encryptionLabel": "加密类型",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "开放网络（无密码）",
+    "hiddenNetwork": "隐藏网络",
+    "wifiNoteLabel": "迎宾短句（选填）",
+    "wifiNoteDefault": "欢迎使用访客 Wi-Fi，扫码即可连接",
+    "openNetworkTag": "开放网络，无需密码",
+    "scanToJoin": "扫描二维码自动连接",
+    "foldHint": "沿此虚线对折站立 · A4",
+    "privacyBackTitle": "临时停车中",
+    "privacyBackSub": "防窥背面，联系电话仅显示于正面。",
+    "privacyCreaseHint": "防窥折线（不用时可向内折）",
+    "parkingBadge": "临时停车",
+    "wifiBadge": "访客 Wi-Fi",
+    "previewMeta": "A4 · 210 × 297 mm · 上半翻转 180°",
+    "printBtn": "打印 A4",
+    "exportBtn": "导出 300 dpi PNG",
+    "copyBtn": "复制文字",
+    "shareBtn": "分享工具",
+    "resetBtn": "重置",
+    "undoBtn": "撤销",
+    "copiedToast": "已复制到剪贴板",
+    "copyFailed": "无法自动复制，请手动选取",
+    "exportedToast": "已导出 300 dpi 高清 A4 PNG",
+    "exportFailed": "导出失败，请再试一次",
+    "sharedToast": "已复制工具链接（不含个人数据）",
+    "resetToast": "已重置为示例内容",
+    "undoneToast": "已撤销刚才的内容",
+    "qrTooLong": "Wi-Fi 名称或密码过长，超出二维码容量。",
+    "qrEmptySsid": "请输入 Wi-Fi 名称以生成二维码。",
+    "privacyNote": "100% 本地处理 · 零网站水印 · 数据不上传",
+    "helpIntro": "快速制作无印风 **临时停车电话牌** 与 **访客 Wi-Fi 立牌**，实时预览上下翻转对称的 A4 对折版面。",
+    "helpPrint": "点击 **打印 A4** 时选择 **实际大小（100%）** 并关闭页眉页脚；也可导出 **300 dpi 高清 PNG**。沿中央浅灰虚线对折即可站立。",
+    "helpPrivacy": "所有输入与二维码生成均 **100% 在本地完成**，成品 **零水印**。分享按钮仅复制工具链接，不含电话或密码。",
+    "otherApps": "查看 TaiOne 的其他应用 ↗",
+    "otherAppsAria": "查看 TaiOne 的其他应用（在新标签页中打开）",
+    "errorBanner": "发生意外错误，您可以重新加载或重置数据。",
+    "reloadBtn": "重新加载",
+    "wipeReloadBtn": "重置并重新加载"
+  },
+  "ja": {
+    "name": "日本語",
+    "appName": "卓上スタンド印刷",
+    "appDesc": "一時駐車連絡プレートとゲスト Wi-Fi QR スタンドを作る A4 二つ折りツール。完全ローカル・透かしなし。",
+    "pastTitle": "バージョン履歴",
+    "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く",
+    "savePast": "ダウンロード",
+    "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…",
+    "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "language": "言語",
+    "auto": "自動",
+    "help": "使い方",
+    "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存",
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "clear": "クリア",
+    "checkUpdate": "更新を確認してインストール",
+    "checking": "確認中…",
+    "latest": "最新のバージョンです。",
+    "updated": "次回起動時に新しいバージョンが適用されます。",
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "tabParking": "一時駐車プレート",
+    "tabWifi": "ゲスト Wi-Fi",
+    "phoneLabel": "携帯電話番号",
+    "phonePlaceholder": "090-0000-0000",
+    "noteLabel": "メッセージ",
+    "preset1": "すぐ戻ります。お電話ください",
+    "preset2": "荷降ろし中です。ご連絡ください",
+    "preset3": "お邪魔でしたらお電話ください",
+    "privacyFold": "目隠し折り設計（裏面に番号を出さない）",
+    "showBackup": "予備の連絡先を表示",
+    "backupLabel": "予備の連絡先",
+    "backupPlaceholder": "080-0000-0000",
+    "backupPrefix": "予備",
+    "ssidLabel": "Wi-Fi 名（SSID）",
+    "passwordLabel": "パスワード",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す",
+    "encryptionLabel": "暗号化",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "なし（オープン）",
+    "hiddenNetwork": "非公開ネットワーク",
+    "wifiNoteLabel": "案内メッセージ（任意）",
+    "wifiNoteDefault": "ゲスト Wi-Fi へようこそ",
+    "openNetworkTag": "パスワード不要",
+    "scanToJoin": "QR コードで接続",
+    "foldHint": "点線で谷折り · A4",
+    "privacyBackTitle": "一時駐車中",
+    "privacyBackSub": "目隠し面です。電話番号は表面のみに記載されます。",
+    "privacyCreaseHint": "目隠し用折り線",
+    "parkingBadge": "一時駐車",
+    "wifiBadge": "ゲスト Wi-Fi",
+    "previewMeta": "A4 · 210 × 297 mm · 上面は 180° 反転",
+    "printBtn": "A4 印刷",
+    "exportBtn": "PNG 保存 (300 dpi)",
+    "copyBtn": "コピー",
+    "shareBtn": "共有",
+    "resetBtn": "リセット",
+    "undoBtn": "元に戻す",
+    "copiedToast": "クリップボードにコピーしました",
+    "copyFailed": "コピーできませんでした",
+    "exportedToast": "300 dpi PNG を保存しました",
+    "exportFailed": "PNG 出力に失敗しました",
+    "sharedToast": "ツールの URL をコピーしました（個人情報は含みません）",
+    "resetToast": "サンプルに戻しました",
+    "undoneToast": "元の内容に戻しました",
+    "qrTooLong": "文字数が QR コードの上限を超えています。",
+    "qrEmptySsid": "Wi-Fi 名を入力してください。",
+    "privacyNote": "100% ローカル処理 · 透かしなし · 送信ゼロ",
+    "helpIntro": "**一時駐車プレート** と **ゲスト Wi-Fi スタンド** を A4 二つ折り形式で作成できます。",
+    "helpPrint": "**A4 印刷** では **倍率 100%** を選び、ヘッダー・フッターをオフにしてください。中央の点線で折ると自立します。",
+    "helpPrivacy": "入力と QR 生成はすべて **端末内のみ** で完結し、**透かしは入りません**。共有ボタンはツール URL のみをコピーします。",
+    "otherApps": "TaiOne の他のアプリを見る ↗",
+    "otherAppsAria": "TaiOne の他のアプリを見る（新しいタブで開く）",
+    "errorBanner": "問題が発生しました。再読み込みまたはリセットしてください。",
+    "reloadBtn": "再読み込み",
+    "wipeReloadBtn": "リセットして再読み込み"
+  },
+  "ko": {
+    "name": "한국어",
+    "appName": "탁상 스탠드 인쇄",
+    "appDesc": "임시 주차 연락처와 게스트 Wi-Fi QR 코드를 위한 A4 접이식 스탠드 생성기. 100% 로컬, 워터마크 없음.",
+    "pastTitle": "버전 기록",
+    "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기",
+    "savePast": "다운로드",
+    "pastAll": "모든 버전 표시",
+    "pastLoading": "불러오는 중…",
+    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "language": "언어",
+    "auto": "자동",
+    "help": "도움말",
+    "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드",
+    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
+    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "clear": "초기화",
+    "checkUpdate": "업데이트 확인 및 설치",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다.",
+    "updated": "새 버전은 다음에 열 때 적용됩니다.",
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "tabParking": "임시 주차",
+    "tabWifi": "게스트 Wi-Fi",
+    "phoneLabel": "휴대폰 번호",
+    "phonePlaceholder": "010-0000-0000",
+    "noteLabel": "안내 문구",
+    "preset1": "잠시 주차 중, 곧 이동합니다",
+    "preset2": "하차 중, 전화 부탁드립니다",
+    "preset3": "불편하시면 연락 주세요",
+    "privacyFold": "프라이버시 접기(뒷면 번호 숨김)",
+    "showBackup": "예비 연락처 표시",
+    "backupLabel": "예비 연락처",
+    "backupPlaceholder": "010-0000-0001",
+    "backupPrefix": "예비",
+    "ssidLabel": "Wi-Fi 이름(SSID)",
+    "passwordLabel": "비밀번호",
+    "showPassword": "비밀번호 보기",
+    "hidePassword": "비밀번호 숨기기",
+    "encryptionLabel": "보안 유형",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "개방형(비밀번호 없음)",
+    "hiddenNetwork": "숨겨진 네트워크",
+    "wifiNoteLabel": "환영 문구(선택)",
+    "wifiNoteDefault": "스캔하여 Wi-Fi에 연결하세요",
+    "openNetworkTag": "비밀번호 없음",
+    "scanToJoin": "QR 코드로 자동 연결",
+    "foldHint": "점선을 따라 접기 · A4",
+    "privacyBackTitle": "임시 주차 중",
+    "privacyBackSub": "보호 뒷면입니다. 번호는 앞면에만 표시됩니다.",
+    "privacyCreaseHint": "프라이버시 접힘선",
+    "parkingBadge": "임시 주차",
+    "wifiBadge": "게스트 Wi-Fi",
+    "previewMeta": "A4 · 210 × 297 mm · 상단 180° 회전",
+    "printBtn": "A4 인쇄",
+    "exportBtn": "PNG 저장 (300 dpi)",
+    "copyBtn": "복사",
+    "shareBtn": "공유",
+    "resetBtn": "초기화",
+    "undoBtn": "되돌리기",
+    "copiedToast": "복사했습니다",
+    "copyFailed": "복사할 수 없습니다",
+    "exportedToast": "300 dpi PNG로 저장했습니다",
+    "exportFailed": "내보내기에 실패했습니다",
+    "sharedToast": "도구 링크만 복사했습니다",
+    "resetToast": "예시 내용으로 초기화했습니다",
+    "undoneToast": "이전 내용으로 복원했습니다",
+    "qrTooLong": "QR 코드 용량을 초과했습니다.",
+    "qrEmptySsid": "Wi-Fi 이름을 입력하세요.",
+    "privacyNote": "100% 로컬 처리 · 워터마크 없음 · 업로드 없음",
+    "helpIntro": "**임시 주차 표지판** 과 **게스트 Wi-Fi 스탠드** 를 A4 접이식 레이아웃으로 제작합니다.",
+    "helpPrint": "**A4 인쇄** 시 **실제 크기(100%)** 로 출력하고 가운데 점선을 따라 접으세요.",
+    "helpPrivacy": "모든 입력과 QR 생성은 **기기 내부에서만** 실행되며 **워터마크가 없습니다**.",
+    "otherApps": "TaiOne의 다른 앱 보기 ↗",
+    "otherAppsAria": "TaiOne의 다른 앱 보기(새 탭에서 열림)",
+    "errorBanner": "오류가 발생했습니다. 새로 고치거나 초기화하세요.",
+    "reloadBtn": "새로 고침",
+    "wipeReloadBtn": "초기화 후 새로 고침"
+  },
+  "es": {
+    "name": "Español",
+    "appName": "Cartel plegable A4",
+    "appDesc": "Generador local de carteles A4 plegables para estacionamiento temporal y Wi-Fi de invitados. Sin marca de agua.",
+    "pastTitle": "Historial de versiones",
+    "pastCurrent": "Versión actual",
+    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
+    "openPast": "Abrir",
+    "savePast": "Descargar",
+    "pastAll": "Ver todas las versiones",
+    "pastLoading": "Cargando…",
+    "pastEmpty": "No hay versiones anteriores disponibles.",
+    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ayuda",
+    "close": "Cerrar",
+    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
+    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
+    "download": "Descargar HTML sin conexión",
+    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
+    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
+    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
+    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "clear": "Borrar",
+    "checkUpdate": "Buscar e instalar actualizaciones",
+    "checking": "Buscando…",
+    "latest": "Ya tienes la última versión.",
+    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "tabParking": "Estacionamiento",
+    "tabWifi": "Wi-Fi invitados",
+    "phoneLabel": "Teléfono",
+    "phonePlaceholder": "600-000-000",
+    "noteLabel": "Nota amable",
+    "preset1": "Estacionado brevemente, vuelvo enseguida",
+    "preset2": "Descarga rápida, llámame si molesta",
+    "preset3": "¿Te estorbo? Por favor llámame",
+    "privacyFold": "Reverso privado (ocultar número atrás)",
+    "showBackup": "Mostrar contacto alternativo",
+    "backupLabel": "Contacto alternativo",
+    "backupPlaceholder": "600-000-001",
+    "backupPrefix": "Alternativo",
+    "ssidLabel": "Nombre Wi-Fi (SSID)",
+    "passwordLabel": "Contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "encryptionLabel": "Seguridad",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Abierta (sin contraseña)",
+    "hiddenNetwork": "Red oculta",
+    "wifiNoteLabel": "Mensaje breve (opcional)",
+    "wifiNoteDefault": "Escanea para conectarte al Wi-Fi",
+    "openNetworkTag": "Red abierta sin contraseña",
+    "scanToJoin": "Escanea el QR para conectar",
+    "foldHint": "Doblar por la línea discontinua · A4",
+    "privacyBackTitle": "Estacionamiento temporal",
+    "privacyBackSub": "Reverso privado: el teléfono solo aparece en el frente.",
+    "privacyCreaseHint": "Pliegue de privacidad",
+    "parkingBadge": "ESTACIONAMIENTO",
+    "wifiBadge": "WI-FI INVITADOS",
+    "previewMeta": "A4 · 210 × 297 mm · Mitad superior girada 180°",
+    "printBtn": "Imprimir A4",
+    "exportBtn": "Exportar PNG",
+    "copyBtn": "Copiar",
+    "shareBtn": "Compartir",
+    "resetBtn": "Restablecer",
+    "undoBtn": "Deshacer",
+    "copiedToast": "Copiado al portapapeles.",
+    "copyFailed": "No se pudo copiar.",
+    "exportedToast": "PNG A4 de 300 dpi guardado.",
+    "exportFailed": "Error al exportar.",
+    "sharedToast": "Enlace de la herramienta copiado (sin datos).",
+    "resetToast": "Restablecido a ejemplos.",
+    "undoneToast": "Cambios restaurados.",
+    "qrTooLong": "Demasiado texto para el código QR.",
+    "qrEmptySsid": "Introduce el nombre Wi-Fi.",
+    "privacyNote": "100% local · Sin marca de agua · Sin subidas",
+    "helpIntro": "Crea carteles A4 plegables para **Estacionamiento temporal** o **Wi-Fi de invitados**.",
+    "helpPrint": "Usa **Imprimir A4** al **100%** sin encabezados y dobla por la línea central.",
+    "helpPrivacy": "Todo ocurre en tu **navegador**, sin subir datos ni añadir marcas de agua.",
+    "otherApps": "Más apps de TaiOne ↗",
+    "otherAppsAria": "Más apps de TaiOne (se abre en otra pestaña)",
+    "errorBanner": "Ocurrió un error. Recarga o restablece la página.",
+    "reloadBtn": "Recargar",
+    "wipeReloadBtn": "Restablecer y recargar"
+  },
+  "pt": {
+    "name": "Português",
+    "appName": "Placa dobrável A4",
+    "appDesc": "Gerador local de placas A4 dobráveis para estacionamento temporário e Wi-Fi de visitantes. Sem marca d'água.",
+    "pastTitle": "Histórico de versões",
+    "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
+    "openPast": "Abrir",
+    "savePast": "Baixar",
+    "pastAll": "Ver todas as versões",
+    "pastLoading": "Carregando…",
+    "pastEmpty": "Não há versões anteriores disponíveis.",
+    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ajuda",
+    "close": "Fechar",
+    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
+    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
+    "download": "Baixar HTML para uso offline",
+    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
+    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
+    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
+    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "clear": "Limpar",
+    "checkUpdate": "Verificar e instalar atualizações",
+    "checking": "Verificando…",
+    "latest": "Você já tem a versão mais recente.",
+    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "tabParking": "Estacionamento",
+    "tabWifi": "Wi-Fi visitantes",
+    "phoneLabel": "Telefone",
+    "phonePlaceholder": "11-90000-0000",
+    "noteLabel": "Aviso educado",
+    "preset1": "Volto já, é só um minuto",
+    "preset2": "Descarga rápida, favor ligar",
+    "preset3": "Atrapalhei? Por favor ligue",
+    "privacyFold": "Verso discreto (ocultar número atrás)",
+    "showBackup": "Mostrar contato reserva",
+    "backupLabel": "Contato reserva",
+    "backupPlaceholder": "11-90000-0001",
+    "backupPrefix": "Reserva",
+    "ssidLabel": "Nome Wi-Fi (SSID)",
+    "passwordLabel": "Senha",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "encryptionLabel": "Segurança",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Aberta (sem senha)",
+    "hiddenNetwork": "Rede oculta",
+    "wifiNoteLabel": "Mensagem curta (opcional)",
+    "wifiNoteDefault": "Escaneie para conectar ao Wi-Fi",
+    "openNetworkTag": "Rede aberta sem senha",
+    "scanToJoin": "Escaneie o QR para entrar",
+    "foldHint": "Dobre na linha tracejada · A4",
+    "privacyBackTitle": "Estacionamento rápido",
+    "privacyBackSub": "Verso privado: o telefone aparece apenas na frente.",
+    "privacyCreaseHint": "Dobra de privacidade",
+    "parkingBadge": "ESTACIONAMENTO",
+    "wifiBadge": "WI-FI VISITANTES",
+    "previewMeta": "A4 · 210 × 297 mm · Topo girado 180°",
+    "printBtn": "Imprimir A4",
+    "exportBtn": "Exportar PNG",
+    "copyBtn": "Copiar",
+    "shareBtn": "Compartilhar",
+    "resetBtn": "Redefinir",
+    "undoBtn": "Desfazer",
+    "copiedToast": "Copiado.",
+    "copyFailed": "Não foi possível copiar.",
+    "exportedToast": "PNG A4 300 dpi salvo.",
+    "exportFailed": "Falha ao exportar.",
+    "sharedToast": "Link da ferramenta copiado (sem dados).",
+    "resetToast": "Restaurado para exemplos.",
+    "undoneToast": "Alterações restauradas.",
+    "qrTooLong": "Texto longo demais para QR Code.",
+    "qrEmptySsid": "Informe o nome do Wi-Fi.",
+    "privacyNote": "100% local · Sem marca d'água · Sem envio",
+    "helpIntro": "Crie placas A4 dobráveis para **Estacionamento** ou **Wi-Fi de visitantes**.",
+    "helpPrint": "Use **Imprimir A4** em **100%** e dobre na linha tracejada central.",
+    "helpPrivacy": "Tudo fica **100% no seu navegador**, sem marca d'água e sem enviar senhas.",
+    "otherApps": "Mais apps de TaiOne ↗",
+    "otherAppsAria": "Mais apps de TaiOne (abre em nova aba)",
+    "errorBanner": "Algo deu errado. Recarregue ou redefina os dados.",
+    "reloadBtn": "Recarregar",
+    "wipeReloadBtn": "Redefinir e recarregar"
+  },
+  "fr": {
+    "name": "Français",
+    "appName": "Chevalet A4 minimal",
+    "appDesc": "Générateur local de chevalets A4 pliables pour stationnement temporaire et Wi-Fi invité. Sans filigrane.",
+    "pastTitle": "Historique des versions",
+    "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir",
+    "savePast": "Télécharger",
+    "pastAll": "Voir toutes les versions",
+    "pastLoading": "Chargement…",
+    "pastEmpty": "Aucune version antérieure disponible.",
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "language": "Langue",
+    "auto": "Automatique",
+    "help": "Aide",
+    "close": "Fermer",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne",
+    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
+    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
+    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "clear": "Effacer",
+    "checkUpdate": "Rechercher et installer les mises à jour",
+    "checking": "Vérification…",
+    "latest": "La version est à jour.",
+    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "tabParking": "Stationnement",
+    "tabWifi": "Wi-Fi invité",
+    "phoneLabel": "Téléphone",
+    "phonePlaceholder": "06-00-00-00-00",
+    "noteLabel": "Message",
+    "preset1": "Arrêt court, je reviens tout de suite",
+    "preset2": "Livraison rapide, appelez-moi",
+    "preset3": "Je gêne ? Merci de m’appeler",
+    "privacyFold": "Verso discret (masquer le numéro)",
+    "showBackup": "Afficher un contact secondaire",
+    "backupLabel": "Contact secondaire",
+    "backupPlaceholder": "06-00-00-00-01",
+    "backupPrefix": "Secours",
+    "ssidLabel": "Nom Wi-Fi (SSID)",
+    "passwordLabel": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "encryptionLabel": "Sécurité",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Ouvert (sans mot de passe)",
+    "hiddenNetwork": "Réseau masqué",
+    "wifiNoteLabel": "Mot d’accueil (optionnel)",
+    "wifiNoteDefault": "Scannez pour rejoindre le Wi-Fi",
+    "openNetworkTag": "Réseau ouvert sans mot de passe",
+    "scanToJoin": "Scanner le QR pour se connecter",
+    "foldHint": "Plier sur les pointillés · A4",
+    "privacyBackTitle": "Arrêt temporaire",
+    "privacyBackSub": "Verso privé : numéro imprimé uniquement devant.",
+    "privacyCreaseHint": "Pli de confidentialité",
+    "parkingBadge": "STATIONNEMENT",
+    "wifiBadge": "WI-FI INVITÉ",
+    "previewMeta": "A4 · 210 × 297 mm · Haut tourné à 180°",
+    "printBtn": "Imprimer A4",
+    "exportBtn": "Exporter PNG",
+    "copyBtn": "Copier",
+    "shareBtn": "Partager",
+    "resetBtn": "Réinitialiser",
+    "undoBtn": "Annuler",
+    "copiedToast": "Copié.",
+    "copyFailed": "Copie impossible.",
+    "exportedToast": "PNG A4 300 dpi enregistré.",
+    "exportFailed": "Échec de l’export.",
+    "sharedToast": "Lien de l’outil copié (sans données).",
+    "resetToast": "Exemples restaurés.",
+    "undoneToast": "Modifications restaurées.",
+    "qrTooLong": "Texte trop long pour le QR Code.",
+    "qrEmptySsid": "Saisissez un nom Wi-Fi.",
+    "privacyNote": "100% local · Sans filigrane · Aucun envoi",
+    "helpIntro": "Créez des chevalets A4 pliables pour **Stationnement** ou **Wi-Fi invité**.",
+    "helpPrint": "Choisissez **Imprimer A4** à **100 %** puis pliez sur la ligne centrale.",
+    "helpPrivacy": "Tout reste **local** dans votre navigateur, **sans filigrane** ni envoi.",
+    "otherApps": "Plus d’applis de TaiOne ↗",
+    "otherAppsAria": "Plus d’applis de TaiOne (nouvel onglet)",
+    "errorBanner": "Erreur inattendue. Rechargez ou réinitialisez.",
+    "reloadBtn": "Recharger",
+    "wipeReloadBtn": "Réinitialiser"
+  },
+  "de": {
+    "name": "Deutsch",
+    "appName": "Tischaufsteller A4",
+    "appDesc": "Minimalistischer A4-Faltaufsteller für Kurzparken und Gäste-WLAN QR-Codes. 100 % lokal, ohne Wasserzeichen.",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe",
+    "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden",
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "clear": "Löschen",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "tabParking": "Kurzparken",
+    "tabWifi": "Gäste-WLAN",
+    "phoneLabel": "Telefonnummer",
+    "phonePlaceholder": "0170-0000000",
+    "noteLabel": "Freundlicher Hinweis",
+    "preset1": "Kurz geparkt, bin gleich zurück",
+    "preset2": "Kurz zum Entladen, bitte anrufen",
+    "preset3": "Im Weg? Bitte kurz anrufen",
+    "privacyFold": "Sichtschutz-Rückseite (Nummer verbergen)",
+    "showBackup": "Ersatzkontakt anzeigen",
+    "backupLabel": "Ersatzkontakt",
+    "backupPlaceholder": "0170-0000001",
+    "backupPrefix": "Ersatz",
+    "ssidLabel": "WLAN-Name (SSID)",
+    "passwordLabel": "Passwort",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "encryptionLabel": "Verschlüsselung",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Offen (kein Passwort)",
+    "hiddenNetwork": "Verstecktes Netzwerk",
+    "wifiNoteLabel": "Begrüßungstext (optional)",
+    "wifiNoteDefault": "Scannen, um das WLAN zu verbinden",
+    "openNetworkTag": "Offenes Netzwerk ohne Passwort",
+    "scanToJoin": "QR-Code scannen zum Verbinden",
+    "foldHint": "An der gestrichelten Linie falten · A4",
+    "privacyBackTitle": "Kurzparken",
+    "privacyBackSub": "Sichtschutz-Rückseite: Nummer nur vorne sichtbar.",
+    "privacyCreaseHint": "Sichtschutz-Faltkante",
+    "parkingBadge": "KURZPARKEN",
+    "wifiBadge": "GÄSTE-WLAN",
+    "previewMeta": "A4 · 210 × 297 mm · Oben um 180° gedreht",
+    "printBtn": "A4 drucken",
+    "exportBtn": "PNG exportieren",
+    "copyBtn": "Kopieren",
+    "shareBtn": "Teilen",
+    "resetBtn": "Zurücksetzen",
+    "undoBtn": "Rückgängig",
+    "copiedToast": "In Zwischenablage kopiert.",
+    "copyFailed": "Kopieren fehlgeschlagen.",
+    "exportedToast": "300-dpi-PNG gespeichert.",
+    "exportFailed": "Export fehlgeschlagen.",
+    "sharedToast": "Werkzeug-Link kopiert (ohne Daten).",
+    "resetToast": "Auf Beispielwerte zurückgesetzt.",
+    "undoneToast": "Vorherige Werte wiederhergestellt.",
+    "qrTooLong": "Text ist für einen QR-Code zu lang.",
+    "qrEmptySsid": "Bitte WLAN-Namen eingeben.",
+    "privacyNote": "100 % lokal · Ohne Wasserzeichen · Kein Upload",
+    "helpIntro": "Erstelle schlichte A4-Faltaufsteller für **Kurzparken** oder **Gäste-WLAN**.",
+    "helpPrint": "Wähle **A4 drucken** mit **100 % Skalierung** und falte entlang der Mittellinie.",
+    "helpPrivacy": "Alle Daten bleiben **lokal im Browser** – **ohne Wasserzeichen** und ohne Upload.",
+    "otherApps": "Weitere Apps von TaiOne ↗",
+    "otherAppsAria": "Weitere Apps von TaiOne (neuer Tab)",
+    "errorBanner": "Unerwarteter Fehler. Bitte neu laden.",
+    "reloadBtn": "Neu laden",
+    "wipeReloadBtn": "Zurücksetzen"
+  },
+  "it": {
+    "name": "Italiano",
+    "appName": "Cartello pieghevole A4",
+    "appDesc": "Generatore locale di cartelli A4 pieghevoli per sosta breve e Wi-Fi ospiti. Senza filigrana.",
+    "pastTitle": "Cronologia versioni",
+    "pastCurrent": "Versione attuale",
+    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
+    "openPast": "Apri",
+    "savePast": "Scarica",
+    "pastAll": "Mostra tutte le versioni",
+    "pastLoading": "Caricamento…",
+    "pastEmpty": "Nessuna versione precedente disponibile.",
+    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
+    "language": "Lingua",
+    "auto": "Automatica",
+    "help": "Guida",
+    "close": "Chiudi",
+    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
+    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
+    "download": "Scarica HTML per l’uso offline",
+    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
+    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
+    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
+    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "clear": "Azzera",
+    "checkUpdate": "Cerca e installa aggiornamenti",
+    "checking": "Verifica in corso…",
+    "latest": "Hai già la versione più recente.",
+    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "tabParking": "Sosta breve",
+    "tabWifi": "Wi-Fi ospiti",
+    "phoneLabel": "Telefono",
+    "phonePlaceholder": "300-000-0000",
+    "noteLabel": "Nota cortese",
+    "preset1": "Sosta breve, torno subito",
+    "preset2": "Scarico rapido, chiamami",
+    "preset3": "Disturbo? Chiamami pure",
+    "privacyFold": "Retro privato (nascondi numero)",
+    "showBackup": "Mostra contatto di riserva",
+    "backupLabel": "Contatto di riserva",
+    "backupPlaceholder": "300-000-0001",
+    "backupPrefix": "Riserva",
+    "ssidLabel": "Nome Wi-Fi (SSID)",
+    "passwordLabel": "Password",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
+    "encryptionLabel": "Sicurezza",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Aperta (senza password)",
+    "hiddenNetwork": "Rete nascosta",
+    "wifiNoteLabel": "Messaggio breve (opzionale)",
+    "wifiNoteDefault": "Scansiona per collegarti al Wi-Fi",
+    "openNetworkTag": "Rete aperta senza password",
+    "scanToJoin": "Scansiona il QR per connetterti",
+    "foldHint": "Piega lungo la linea tratteggiata · A4",
+    "privacyBackTitle": "Sosta temporanea",
+    "privacyBackSub": "Retro privato: il numero appare solo sul davanti.",
+    "privacyCreaseHint": "Piega di privacy",
+    "parkingBadge": "SOSTA BREVE",
+    "wifiBadge": "WI-FI OSPITI",
+    "previewMeta": "A4 · 210 × 297 mm · Alto ruotato di 180°",
+    "printBtn": "Stampa A4",
+    "exportBtn": "Esporta PNG",
+    "copyBtn": "Copia",
+    "shareBtn": "Condividi",
+    "resetBtn": "Reimposta",
+    "undoBtn": "Annulla",
+    "copiedToast": "Copiato.",
+    "copyFailed": "Copia non riuscita.",
+    "exportedToast": "PNG A4 300 dpi salvato.",
+    "exportFailed": "Esportazione fallita.",
+    "sharedToast": "Link dello strumento copiato.",
+    "resetToast": "Ripristinati i valori di esempio.",
+    "undoneToast": "Valori precedenti ripristinati.",
+    "qrTooLong": "Testo troppo lungo per il QR Code.",
+    "qrEmptySsid": "Inserisci il nome Wi-Fi.",
+    "privacyNote": "100% locale · Senza filigrana · Nessun invio",
+    "helpIntro": "Crea cartelli A4 pieghevoli per **Sosta breve** o **Wi-Fi ospiti**.",
+    "helpPrint": "Usa **Stampa A4** al **100%** e piega lungo la linea tratteggiata.",
+    "helpPrivacy": "Tutto resta **locale** nel browser, **senza filigrana**.",
+    "otherApps": "Altre app di TaiOne ↗",
+    "otherAppsAria": "Altre app di TaiOne (nuova scheda)",
+    "errorBanner": "Errore imprevisto. Ricarica la pagina.",
+    "reloadBtn": "Ricarica",
+    "wipeReloadBtn": "Reimposta"
+  },
+  "ru": {
+    "name": "Русский",
+    "appName": "Настольная табличка A4",
+    "appDesc": "Локальный генератор складных табличек A4 для парковки и гостевого Wi-Fi. Без водяных знаков.",
+    "pastTitle": "История версий",
+    "pastCurrent": "Текущая версия",
+    "pastHint": "Откройте версию без автообновлений в новой вкладке с отдельными настройками или скачайте HTML-файл. Текущая версия не изменится.",
+    "openPast": "Открыть",
+    "savePast": "Скачать",
+    "pastAll": "Все версии",
+    "pastLoading": "Загрузка…",
+    "pastEmpty": "Нет доступных предыдущих версий.",
+    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
+    "language": "Язык",
+    "auto": "Автоматически",
+    "help": "Справка",
+    "close": "Закрыть",
+    "installApple": "В Safari нажмите «Поделиться» → «На экран Домой» → «Добавить».",
+    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
+    "download": "Скачать HTML для работы офлайн",
+    "browserUpdates": "При каждом открытии браузер проверяет обновления.",
+    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Новая версия откроется при следующем запуске.",
+    "downloadHelp": "Сохраните текущую версию в автономный HTML-файл. Скачивание не обновляет установленное приложение. После обновления скачайте файл снова.",
+    "fixedVersion": "HTML-файл не обновляется автоматически даже при подключении к интернету. Чтобы получить новую версию, скачайте файл ещё раз.",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "clear": "Сброс",
+    "checkUpdate": "Проверить и установить обновления",
+    "checking": "Проверка…",
+    "latest": "У вас последняя версия.",
+    "updated": "Новая версия будет доступна при следующем запуске.",
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "tabParking": "Парковка",
+    "tabWifi": "Гостевой Wi-Fi",
+    "phoneLabel": "Номер телефона",
+    "phonePlaceholder": "+7-900-000-0000",
+    "noteLabel": "Вежливая заметка",
+    "preset1": "Скоро вернусь, позвоните",
+    "preset2": "Разгрузка, позвоните мне",
+    "preset3": "Мешаю проезду? Позвоните",
+    "privacyFold": "Скрытая обратная сторона",
+    "showBackup": "Показать запасной контакт",
+    "backupLabel": "Запасной контакт",
+    "backupPlaceholder": "+7-900-000-0001",
+    "backupPrefix": "Запасной",
+    "ssidLabel": "Имя Wi-Fi (SSID)",
+    "passwordLabel": "Пароль",
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль",
+    "encryptionLabel": "Шифрование",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Открытая (без пароля)",
+    "hiddenNetwork": "Скрытая сеть",
+    "wifiNoteLabel": "Подпись (необязательно)",
+    "wifiNoteDefault": "Сканируйте для подключения",
+    "openNetworkTag": "Без пароля",
+    "scanToJoin": "Сканируйте QR-код",
+    "foldHint": "Согнуть по пунктиру · A4",
+    "privacyBackTitle": "Временная стоянка",
+    "privacyBackSub": "Обратная сторона без номера телефона.",
+    "privacyCreaseHint": "Линия приватного сгиба",
+    "parkingBadge": "ПАРКОВКА",
+    "wifiBadge": "ГОСТЕВОЙ WI-FI",
+    "previewMeta": "A4 · 210 × 297 мм · Верх повёрнут на 180°",
+    "printBtn": "Печать A4",
+    "exportBtn": "Экспорт PNG",
+    "copyBtn": "Копировать",
+    "shareBtn": "Поделиться",
+    "resetBtn": "Сброс",
+    "undoBtn": "Отменить",
+    "copiedToast": "Скопировано.",
+    "copyFailed": "Не удалось скопировать.",
+    "exportedToast": "PNG 300 dpi сохранён.",
+    "exportFailed": "Ошибка экспорта.",
+    "sharedToast": "Ссылка скопирована (без данных).",
+    "resetToast": "Сброшено к примерам.",
+    "undoneToast": "Изменения возвращены.",
+    "qrTooLong": "Слишком длинный текст для QR-кода.",
+    "qrEmptySsid": "Введите имя Wi-Fi.",
+    "privacyNote": "100% локально · Без водяных знаков",
+    "helpIntro": "Создавайте таблички A4 для **парковки** и **гостевого Wi-Fi**.",
+    "helpPrint": "Нажмите **Печать A4** в масштабе **100%** и сложите по линии.",
+    "helpPrivacy": "Всё обрабатывается **локально**, без отправки данных и водяных знаков.",
+    "otherApps": "Другие приложения TaiOne ↗",
+    "otherAppsAria": "Другие приложения TaiOne (новая вкладка)",
+    "errorBanner": "Произошла ошибка. Перезагрузите страницу.",
+    "reloadBtn": "Перезагрузить",
+    "wipeReloadBtn": "Сбросить"
+  },
+  "tr": {
+    "name": "Türkçe",
+    "appName": "Katlanır masa kartı",
+    "appDesc": "Geçici park numarası ve misafir Wi-Fi QR kodu için yerel A4 katlanır kart oluşturucu.",
+    "pastTitle": "Sürüm geçmişi",
+    "pastCurrent": "Geçerli sürüm",
+    "pastHint": "Ayarları ayrı tutulan sabit bir sürümü yeni sekmede açın veya HTML dosyasını indirin. Geçerli sürüm değişmez.",
+    "openPast": "Aç",
+    "savePast": "İndir",
+    "pastAll": "Tüm sürümleri göster",
+    "pastLoading": "Yükleniyor…",
+    "pastEmpty": "Önceki sürüm yok.",
+    "pastUnavailable": "Bağlantıyı kontrol edip sürüm geçmişini yeniden açın.",
+    "language": "Dil",
+    "auto": "Otomatik",
+    "help": "Yardım",
+    "close": "Kapat",
+    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle seçeneklerine dokunun.",
+    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğine dokunun ve talimatları izleyin.",
+    "download": "Çevrimdışı HTML dosyasını indir",
+    "browserUpdates": "Tarayıcı her açılışta güncellemeleri denetler.",
+    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri denetle ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
+    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. Yüklü uygulama güncellenmez. Güncellemeden sonra dosyayı yeniden indirin.",
+    "fixedVersion": "HTML dosyası internete bağlıyken bile otomatik olarak güncellenmez. Yeni sürüm için dosyayı yeniden indirin.",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "clear": "Sıfırla",
+    "checkUpdate": "Güncellemeleri denetle ve yükle",
+    "checking": "Kontrol ediliyor…",
+    "latest": "Sürüm güncel.",
+    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "tabParking": "Geçici Park",
+    "tabWifi": "Misafir Wi-Fi",
+    "phoneLabel": "Telefon numarası",
+    "phonePlaceholder": "0500-000-0000",
+    "noteLabel": "Kısa not",
+    "preset1": "Kısa süreli park, hemen geliyorum",
+    "preset2": "Yükleme yapıyorum, lütfen arayın",
+    "preset3": "Engel oluyorsam lütfen arayın",
+    "privacyFold": "Gizli arka yüz (numarayı gizle)",
+    "showBackup": "Yedek iletişim göster",
+    "backupLabel": "Yedek iletişim",
+    "backupPlaceholder": "0500-000-0001",
+    "backupPrefix": "Yedek",
+    "ssidLabel": "Wi-Fi adı (SSID)",
+    "passwordLabel": "Şifre",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "encryptionLabel": "Güvenlik",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Açık (şifresiz)",
+    "hiddenNetwork": "Gizli ağ",
+    "wifiNoteLabel": "Karşılama notu",
+    "wifiNoteDefault": "Wi-Fi için kodu tarayın",
+    "openNetworkTag": "Şifresiz açık ağ",
+    "scanToJoin": "Bağlanmak için QR tarayın",
+    "foldHint": "Kesikli çizgiden katlayın · A4",
+    "privacyBackTitle": "Geçici park",
+    "privacyBackSub": "Gizli arka yüz: numara yalnızca önde yer alır.",
+    "privacyCreaseHint": "Gizlilik kat çizgisi",
+    "parkingBadge": "GEÇİCİ PARK",
+    "wifiBadge": "MİSAFİR WI-FI",
+    "previewMeta": "A4 · 210 × 297 mm · Üst kısım 180° döndürüldü",
+    "printBtn": "A4 Yazdır",
+    "exportBtn": "PNG İndir",
+    "copyBtn": "Kopyala",
+    "shareBtn": "Paylaş",
+    "resetBtn": "Sıfırla",
+    "undoBtn": "Geri al",
+    "copiedToast": "Kopyalandı.",
+    "copyFailed": "Kopyalanamadı.",
+    "exportedToast": "300 dpi PNG kaydedildi.",
+    "exportFailed": "Dışa aktarılamadı.",
+    "sharedToast": "Araç bağlantısı kopyalandı.",
+    "resetToast": "Örnek değerlere dönüldü.",
+    "undoneToast": "Geri alındı.",
+    "qrTooLong": "QR kodu için çok uzun.",
+    "qrEmptySsid": "Wi-Fi adını girin.",
+    "privacyNote": "100% yerel · Filigransız",
+    "helpIntro": "**Geçici park** ve **misafir Wi-Fi** için katlanır A4 kartlar hazırlayın.",
+    "helpPrint": "**A4 Yazdır** ile **%100 ölçek** seçin ve ortadaki çizgiden katlayın.",
+    "helpPrivacy": "Tüm veriler **tarayıcınızda** kalır, **filigran eklenmez**.",
+    "otherApps": "TaiOne’ın diğer uygulamaları ↗",
+    "otherAppsAria": "TaiOne’ın diğer uygulamaları (yeni sekme)",
+    "errorBanner": "Bir hata oluştu. Sayfayı yenileyin.",
+    "reloadBtn": "Yenile",
+    "wipeReloadBtn": "Sıfırla"
+  },
+  "ar": {
+    "name": "العربية",
+    "appName": "بطاقة طاولة A4",
+    "appDesc": "منشئ محلي لبطاقات A4 المطوية لرقم الهاتف عند التوقف المؤقت ورمز QR لشبكة Wi-Fi للضيوف.",
+    "pastTitle": "سجل الإصدارات",
+    "pastCurrent": "الإصدار الحالي",
+    "pastHint": "افتح إصدارًا ثابتًا بإعدادات مستقلة في علامة تبويب جديدة أو نزّل ملف HTML. لن يتغير الإصدار الحالي.",
+    "openPast": "فتح",
+    "savePast": "تنزيل",
+    "pastAll": "عرض كل الإصدارات",
+    "pastLoading": "جارٍ التحميل…",
+    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
+    "pastUnavailable": "تحقق من الاتصال بالإنترنت وافتح سجل الإصدارات مجددًا.",
+    "language": "اللغة",
+    "auto": "تلقائي",
+    "help": "المساعدة",
+    "close": "إغلاق",
+    "installApple": "في Safari اختر مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
+    "installAndroid": "في Chrome، افتح قائمة ⋮ واختر «تثبيت» أو «إضافة إلى الشاشة الرئيسية»، ثم اتبع التعليمات.",
+    "download": "تنزيل ملف HTML للعمل دون اتصال",
+    "browserUpdates": "يتحقق المتصفح من التحديثات عند كل فتح.",
+    "updates": "لتحديث التطبيق المثبّت، اختر «التحقق من التحديثات وتثبيتها». يسري التحديث عند فتح التطبيق مجددًا.",
+    "downloadHelp": "احفظ الإصدار الحالي كملف HTML للاستخدام دون اتصال. لا يؤدي التنزيل إلى تحديث التطبيق المثبّت. نزّل الملف مجددًا بعد التحديث.",
+    "fixedVersion": "لا يتحدّث ملف HTML تلقائيًا حتى عند الاتصال بالإنترنت. نزّله مرة أخرى للحصول على إصدار أحدث.",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "clear": "مسح",
+    "checkUpdate": "التحقق من التحديثات وتثبيتها",
+    "checking": "جارٍ التحقّق…",
+    "latest": "لديك أحدث إصدار.",
+    "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "tabParking": "توقف مؤقت",
+    "tabWifi": "واي فاي ضيوف",
+    "phoneLabel": "رقم الهاتف",
+    "phonePlaceholder": "0500-000-000",
+    "noteLabel": "رسالة لطيفة",
+    "preset1": "توقف مؤقت وسأعود فورًا",
+    "preset2": "تفريغ سريع، يُرجى الاتصال",
+    "preset3": "إن كنت أعترض الطريق يُرجى الاتصال",
+    "privacyFold": "خلفية للخصوصية (إخفاء الرقم)",
+    "showBackup": "إظهار رقم بديل",
+    "backupLabel": "جهة اتصال بديلة",
+    "backupPlaceholder": "0500-000-001",
+    "backupPrefix": "بديل",
+    "ssidLabel": "اسم الشبكة (SSID)",
+    "passwordLabel": "كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "encryptionLabel": "الأمان",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "مفتوحة (بدون كلمة مرور)",
+    "hiddenNetwork": "شبكة مخفية",
+    "wifiNoteLabel": "رسالة ترحيب (اختياري)",
+    "wifiNoteDefault": "امسح الرمز للاتصال بالشبكة",
+    "openNetworkTag": "شبكة مفتوحة بدون كلمة مرور",
+    "scanToJoin": "امسح رمز QR للاتصال",
+    "foldHint": "اطوِ عند الخط المتقطع · A4",
+    "privacyBackTitle": "توقف مؤقت",
+    "privacyBackSub": "جهة الخصوصية: الرقم مطبوع على الواجهة فقط.",
+    "privacyCreaseHint": "خط طي الخصوصية",
+    "parkingBadge": "توقف مؤقت",
+    "wifiBadge": "واي فاي ضيوف",
+    "previewMeta": "A4 · 210 × 297 مم · النصف العلوي مقلوب 180°",
+    "printBtn": "طباعة A4",
+    "exportBtn": "تصدير PNG",
+    "copyBtn": "نسخ",
+    "shareBtn": "مشاركة",
+    "resetBtn": "إعادة ضبط",
+    "undoBtn": "تراجع",
+    "copiedToast": "تم النسخ.",
+    "copyFailed": "تعذّر النسخ.",
+    "exportedToast": "تم حفظ PNG بدقة 300 dpi.",
+    "exportFailed": "فشل التصدير.",
+    "sharedToast": "تم نسخ رابط الأداة فقط.",
+    "resetToast": "تمت إعادة القيم التجريبية.",
+    "undoneToast": "تمت الاستعادة.",
+    "qrTooLong": "النص طويل جدًا لرمز QR.",
+    "qrEmptySsid": "أدخل اسم الشبكة.",
+    "privacyNote": "محلي 100% · بدون علامة مائية",
+    "helpIntro": "أنشئ بطاقات A4 مطوية لـ **التوقف المؤقت** أو **واي فاي الضيوف**.",
+    "helpPrint": "اختر **طباعة A4** بمقياس **100%** ثم اطوِ عند الخط المتقطع.",
+    "helpPrivacy": "تعمل الأداة **محليًا بالكامل** دون رفع البيانات أو علامات مائية.",
+    "otherApps": "تطبيقات أخرى من TaiOne ↗",
+    "otherAppsAria": "تطبيقات أخرى من TaiOne (علامة تبويب جديدة)",
+    "errorBanner": "حدث خطأ غير متوقع. أعد التحميل.",
+    "reloadBtn": "إعادة تحميل",
+    "wipeReloadBtn": "إعادة ضبط"
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "appName": "फोल्डिंग डेस्क स्टैंड",
+    "appDesc": "अस्थायी पार्किंग नंबर और गेस्ट Wi-Fi QR के लिए A4 फ़ोल्डिंग स्टैंड जनरेटर। 100% लोकल।",
+    "pastTitle": "संस्करण इतिहास",
+    "pastCurrent": "मौजूदा संस्करण",
+    "pastHint": "अलग सेटिंग वाला पुराना संस्करण नए टैब में खोलें या HTML फ़ाइल डाउनलोड करें। यह अपने आप अपडेट नहीं होगा और मौजूदा संस्करण नहीं बदलेगा।",
+    "openPast": "खोलें",
+    "savePast": "डाउनलोड करें",
+    "pastAll": "सभी संस्करण दिखाएँ",
+    "pastLoading": "लोड हो रहा है…",
+    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
+    "pastUnavailable": "इंटरनेट कनेक्शन जाँचें और इतिहास फिर से खोलें।",
+    "language": "भाषा",
+    "auto": "स्वचालित",
+    "help": "सहायता",
+    "close": "बंद करें",
+    "installApple": "Safari में शेयर करें → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
+    "installAndroid": "Chrome में ⋮ मेन्यू खोलें, इंस्टॉल करें या होम स्क्रीन पर जोड़ें चुनें और निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन इस्तेमाल के लिए HTML डाउनलोड करें",
+    "browserUpdates": "ब्राउज़र हर बार खोलने पर अपडेट जाँचता है।",
+    "updates": "इंस्टॉल किए गए ऐप को अपडेट करने के लिए “अपडेट देखें और इंस्टॉल करें” चुनें। अगली बार खोलने पर नया संस्करण चलेगा।",
+    "downloadHelp": "मौजूदा संस्करण को ऑफ़लाइन HTML फ़ाइल में सहेजें। डाउनलोड से इंस्टॉल किया गया ऐप अपडेट नहीं होगा। अपडेट के बाद फ़ाइल फिर डाउनलोड करें।",
+    "fixedVersion": "इंटरनेट से जुड़े होने पर भी HTML फ़ाइल अपने आप अपडेट नहीं होती। नए संस्करण के लिए इसे दोबारा डाउनलोड करें।",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "clear": "रीसेट",
+    "checkUpdate": "अपडेट देखें और इंस्टॉल करें",
+    "checking": "जाँच जारी है…",
+    "latest": "आपके पास नवीनतम संस्करण है।",
+    "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "tabParking": "पार्किंग",
+    "tabWifi": "गेस्ट Wi-Fi",
+    "phoneLabel": "फ़ोन नंबर",
+    "phonePlaceholder": "98000-00000",
+    "noteLabel": "संदेश",
+    "preset1": "थोड़ी देर रुके हैं, जल्द आएँगे",
+    "preset2": "कृपया कॉल करें",
+    "preset3": "रास्ता रुक रहा हो तो कॉल करें",
+    "privacyFold": "गोपनीय पिछला भाग",
+    "showBackup": "वैकल्पिक नंबर दिखाएँ",
+    "backupLabel": "वैकल्पिक संपर्क",
+    "backupPlaceholder": "98000-00001",
+    "backupPrefix": "वैकल्पिक",
+    "ssidLabel": "Wi-Fi नाम (SSID)",
+    "passwordLabel": "पासवर्ड",
+    "showPassword": "पासवर्ड दिखाएँ",
+    "hidePassword": "पासवर्ड छिपाएँ",
+    "encryptionLabel": "सुरक्षा",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "ओपन (बिना पासवर्ड)",
+    "hiddenNetwork": "छिपा नेटवर्क",
+    "wifiNoteLabel": "स्वागत संदेश",
+    "wifiNoteDefault": "Wi-Fi जोड़ने के लिए स्कैन करें",
+    "openNetworkTag": "बिना पासवर्ड",
+    "scanToJoin": "QR स्कैन करें",
+    "foldHint": "डैश रेखा से मोड़ें · A4",
+    "privacyBackTitle": "अस्थायी पार्किंग",
+    "privacyBackSub": "गोपनीय पृष्ठ: नंबर केवल आगे है।",
+    "privacyCreaseHint": "गोपनीय मोड़ रेखा",
+    "parkingBadge": "पार्किंग",
+    "wifiBadge": "गेस्ट Wi-Fi",
+    "previewMeta": "A4 · 210 × 297 mm · ऊपर 180° घुमा हुआ",
+    "printBtn": "A4 प्रिंट",
+    "exportBtn": "PNG निर्यात",
+    "copyBtn": "कॉपी",
+    "shareBtn": "शेयर",
+    "resetBtn": "रीसेट",
+    "undoBtn": "पूर्ववत",
+    "copiedToast": "कॉपी हो गया।",
+    "copyFailed": "कॉपी नहीं हो सका।",
+    "exportedToast": "300 dpi PNG सहेजा गया।",
+    "exportFailed": "निर्यात विफल।",
+    "sharedToast": "केवल टूल लिंक कॉपी हुआ।",
+    "resetToast": "उदाहरण मान रीसेट किए गए।",
+    "undoneToast": "बदलाव लौटाए गए।",
+    "qrTooLong": "QR के लिए टेक्स्ट बहुत लंबा है।",
+    "qrEmptySsid": "Wi-Fi नाम दर्ज करें।",
+    "privacyNote": "100% लोकल · बिना वॉटरमार्क",
+    "helpIntro": "**पार्किंग** और **गेस्ट Wi-Fi** के लिए A4 फ़ोल्डिंग कार्ड बनाएँ।",
+    "helpPrint": "**A4 प्रिंट** पर **100%** चुनें और बीच की रेखा से मोड़ें।",
+    "helpPrivacy": "सब कुछ **ब्राउज़र में लोकल** रहता है, बिना वॉटरमार्क के।",
+    "otherApps": "TaiOne के अन्य ऐप ↗",
+    "otherAppsAria": "TaiOne के अन्य ऐप (नया टैब)",
+    "errorBanner": "कोई त्रुटि हुई। फिर से लोड करें।",
+    "reloadBtn": "रीलोड",
+    "wipeReloadBtn": "रीसेट"
+  },
+  "bn": {
+    "name": "বাংলা",
+    "appName": "ফোল্ডিং ডেস্ক স্ট্যান্ড",
+    "appDesc": "অস্থায়ী পার্কিং ফোন নম্বর ও গেস্ট Wi-Fi QR এর জন্য A4 ফোল্ডিং কার্ড। ১০০% লোকাল।",
+    "pastTitle": "সংস্করণের ইতিহাস",
+    "pastCurrent": "বর্তমান সংস্করণ",
+    "pastHint": "আলাদা সেটিংসসহ পুরোনো সংস্করণ নতুন ট্যাবে খুলুন বা HTML ফাইল ডাউনলোড করুন। এটি নিজে থেকে আপডেট হবে না এবং বর্তমান সংস্করণ বদলাবে না।",
+    "openPast": "খুলুন",
+    "savePast": "ডাউনলোড",
+    "pastAll": "সব সংস্করণ দেখুন",
+    "pastLoading": "লোড হচ্ছে…",
+    "pastEmpty": "কোনো পুরোনো সংস্করণ নেই।",
+    "pastUnavailable": "ইন্টারনেট সংযোগ দেখে আবার ইতিহাস খুলুন।",
+    "language": "ভাষা",
+    "auto": "স্বয়ংক্রিয়",
+    "help": "সহায়তা",
+    "close": "বন্ধ করুন",
+    "installApple": "Safari-তে শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন চাপুন।",
+    "installAndroid": "Chrome-এ ⋮ মেনু খুলুন, ইনস্টল করুন বা হোম স্ক্রিনে যোগ করুন বেছে নিন এবং নির্দেশনা অনুসরণ করুন।",
+    "download": "অফলাইনে ব্যবহারের জন্য HTML ডাউনলোড করুন",
+    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট খোঁজে।",
+    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট খুঁজুন ও ইনস্টল করুন” বেছে নিন। পরের বার খুললে নতুন সংস্করণ চালু হবে।",
+    "downloadHelp": "বর্তমান সংস্করণ অফলাইন HTML ফাইল হিসেবে রাখুন। ডাউনলোড করলে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
+    "fixedVersion": "ইন্টারনেট সংযোগ থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "clear": "মুছুন",
+    "checkUpdate": "আপডেট খুঁজুন ও ইনস্টল করুন",
+    "checking": "যাচাই চলছে…",
+    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
+    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "tabParking": "পার্কিং",
+    "tabWifi": "গেস্ট Wi-Fi",
+    "phoneLabel": "ফোন নম্বর",
+    "phonePlaceholder": "01700-000000",
+    "noteLabel": "বার্তা",
+    "preset1": "শীঘ্রই ফিরে আসছি",
+    "preset2": "অনুগ্রহ করে কল করুন",
+    "preset3": "অসুবিধা হলে কল করুন",
+    "privacyFold": "গোপনীয় পেছনের অংশ",
+    "showBackup": "বিকল্প নম্বর দেখান",
+    "backupLabel": "বিকল্প যোগাযোগ",
+    "backupPlaceholder": "01700-000001",
+    "backupPrefix": "বিকল্প",
+    "ssidLabel": "Wi-Fi নাম (SSID)",
+    "passwordLabel": "পাসওয়ার্ড",
+    "showPassword": "পাসওয়ার্ড দেখান",
+    "hidePassword": "পাসওয়ার্ড লুকান",
+    "encryptionLabel": "নিরাপত্তা",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "খোলা (পাসওয়ার্ড নেই)",
+    "hiddenNetwork": "লুকানো নেটওয়ার্ক",
+    "wifiNoteLabel": "শুভেচ্ছা বার্তা",
+    "wifiNoteDefault": "যুক্ত হতে স্ক্যান করুন",
+    "openNetworkTag": "পাসওয়ার্ড নেই",
+    "scanToJoin": "QR স্ক্যান করুন",
+    "foldHint": "দাগ বরাবর ভাঁজ করুন · A4",
+    "privacyBackTitle": "অস্থায়ী পার্কিং",
+    "privacyBackSub": "নম্বর শুধু সামনের পাশে।",
+    "privacyCreaseHint": "গোপনীয় ভাঁজ রেখা",
+    "parkingBadge": "পার্কিং",
+    "wifiBadge": "গেস্ট Wi-Fi",
+    "previewMeta": "A4 · 210 × 297 mm · উপরের অংশ 180°",
+    "printBtn": "A4 প্রিন্ট",
+    "exportBtn": "PNG রপ্তানি",
+    "copyBtn": "কপি",
+    "shareBtn": "শেয়ার",
+    "resetBtn": "রিসেট",
+    "undoBtn": "পূর্বাবস্থা",
+    "copiedToast": "কপি হয়েছে।",
+    "copyFailed": "কপি ব্যর্থ।",
+    "exportedToast": "300 dpi PNG সংরক্ষিত।",
+    "exportFailed": "রপ্তানি ব্যর্থ।",
+    "sharedToast": "শুধু টুলের লিংক কপি হয়েছে।",
+    "resetToast": "নমুনায় ফেরানো হয়েছে।",
+    "undoneToast": "আগের মান ফেরানো হয়েছে।",
+    "qrTooLong": "QR কোডের জন্য লেখাটি বড়।",
+    "qrEmptySsid": "Wi-Fi নাম লিখুন।",
+    "privacyNote": "১০০% লোকাল · ওয়াটারমার্ক নেই",
+    "helpIntro": "**পার্কিং** ও **গেস্ট Wi-Fi** এর জন্য A4 কার্ড বানান।",
+    "helpPrint": "**A4 প্রিন্ট** এ **১০০%** স্কেল নির্বাচন করুন।",
+    "helpPrivacy": "সব তথ্য **ব্রাউজারেই থাকে**, কোনো ওয়াটারমার্ক নেই।",
+    "otherApps": "TaiOne-এর অন্যান্য অ্যাপ ↗",
+    "otherAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাব)",
+    "errorBanner": "সমস্যা হয়েছে। রিলোড করুন।",
+    "reloadBtn": "রিলোড",
+    "wipeReloadBtn": "রিসেট"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "appName": "Kartu meja lipat A4",
+    "appDesc": "Pembuat kartu meja lipat A4 lokal untuk nomor parkir sementara dan QR Wi-Fi tamu. Tanpa watermark.",
+    "pastTitle": "Riwayat versi",
+    "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Unduh",
+    "pastAll": "Tampilkan semua versi",
+    "pastLoading": "Memuat…",
+    "pastEmpty": "Belum ada versi sebelumnya.",
+    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "help": "Bantuan",
+    "close": "Tutup",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
+    "download": "Unduh HTML untuk penggunaan offline",
+    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
+    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
+    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
+    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "clear": "Hapus",
+    "checkUpdate": "Periksa dan instal pembaruan",
+    "checking": "Memeriksa…",
+    "latest": "Versi sudah terbaru.",
+    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "tabParking": "Parkir",
+    "tabWifi": "Wi-Fi Tamu",
+    "phoneLabel": "Nomor telepon",
+    "phonePlaceholder": "0800-0000-0000",
+    "noteLabel": "Pesan sopan",
+    "preset1": "Parkir sebentar, segera kembali",
+    "preset2": "Sedang bongkar muat, silakan hubungi",
+    "preset3": "Menghalangi jalan? Silakan telepon",
+    "privacyFold": "Sisi belakang privat",
+    "showBackup": "Tampilkan kontak cadangan",
+    "backupLabel": "Kontak cadangan",
+    "backupPlaceholder": "0800-0000-0001",
+    "backupPrefix": "Cadangan",
+    "ssidLabel": "Nama Wi-Fi (SSID)",
+    "passwordLabel": "Kata sandi",
+    "showPassword": "Tampilkan sandi",
+    "hidePassword": "Sembunyikan sandi",
+    "encryptionLabel": "Keamanan",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Terbuka (tanpa sandi)",
+    "hiddenNetwork": "Jaringan tersembunyi",
+    "wifiNoteLabel": "Catatan sambutan",
+    "wifiNoteDefault": "Pindai untuk terhubung ke Wi-Fi",
+    "openNetworkTag": "Tanpa kata sandi",
+    "scanToJoin": "Pindai QR untuk gabung",
+    "foldHint": "Lipat di garis putus-putus · A4",
+    "privacyBackTitle": "Parkir sementara",
+    "privacyBackSub": "Sisi privat: nomor hanya di depan.",
+    "privacyCreaseHint": "Garis lipat privasi",
+    "parkingBadge": "PARKIR SEMENTARA",
+    "wifiBadge": "WI-FI TAMU",
+    "previewMeta": "A4 · 210 × 297 mm · Atas diputar 180°",
+    "printBtn": "Cetak A4",
+    "exportBtn": "Ekspor PNG",
+    "copyBtn": "Salin",
+    "shareBtn": "Bagikan",
+    "resetBtn": "Reset",
+    "undoBtn": "Urungkan",
+    "copiedToast": "Disalin.",
+    "copyFailed": "Gagal menyalin.",
+    "exportedToast": "PNG 300 dpi tersimpan.",
+    "exportFailed": "Gagal ekspor.",
+    "sharedToast": "Tautan alat disalin.",
+    "resetToast": "Direset ke contoh.",
+    "undoneToast": "Nilai dikembalikan.",
+    "qrTooLong": "Teks terlalu panjang untuk QR.",
+    "qrEmptySsid": "Masukkan nama Wi-Fi.",
+    "privacyNote": "100% lokal · Tanpa watermark",
+    "helpIntro": "Buat kartu lipat A4 untuk **Parkir** atau **Wi-Fi Tamu**.",
+    "helpPrint": "Pilih **Cetak A4** skala **100%** lalu lipat di garis tengah.",
+    "helpPrivacy": "Semua diproses **lokal** tanpa watermark dan tanpa unggahan.",
+    "otherApps": "Aplikasi lain dari TaiOne ↗",
+    "otherAppsAria": "Aplikasi lain dari TaiOne (tab baru)",
+    "errorBanner": "Terjadi kesalahan. Muat ulang.",
+    "reloadBtn": "Muat ulang",
+    "wipeReloadBtn": "Reset"
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "appName": "Biển gập để bàn A4",
+    "appDesc": "Tạo biển gập A4 cục bộ cho số điện thoại đỗ xe tạm và mã QR Wi-Fi khách. Không watermark.",
+    "pastTitle": "Lịch sử phiên bản",
+    "pastCurrent": "Phiên bản hiện tại",
+    "pastHint": "Mở phiên bản cố định trong thẻ mới với cài đặt riêng hoặc tải tệp HTML. Phiên bản hiện tại không thay đổi.",
+    "openPast": "Mở",
+    "savePast": "Tải xuống",
+    "pastAll": "Hiện tất cả phiên bản",
+    "pastLoading": "Đang tải…",
+    "pastEmpty": "Chưa có phiên bản cũ.",
+    "pastUnavailable": "Kiểm tra kết nối rồi mở lại lịch sử phiên bản.",
+    "language": "Ngôn ngữ",
+    "auto": "Tự động",
+    "help": "Hướng dẫn",
+    "close": "Đóng",
+    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào MH chính → Thêm.",
+    "installAndroid": "Trong Chrome, mở trình đơn ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
+    "download": "Tải tệp HTML dùng ngoại tuyến",
+    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở.",
+    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt bản cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
+    "downloadHelp": "Lưu phiên bản hiện tại dưới dạng HTML ngoại tuyến. Việc tải xuống không cập nhật ứng dụng đã cài. Hãy tải lại tệp sau khi cập nhật.",
+    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Hãy tải lại để dùng phiên bản mới hơn.",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "clear": "Xóa",
+    "checkUpdate": "Kiểm tra và cài đặt bản cập nhật",
+    "checking": "Đang kiểm tra…",
+    "latest": "Bạn đang dùng phiên bản mới nhất.",
+    "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "tabParking": "Đỗ xe tạm",
+    "tabWifi": "Wi-Fi khách",
+    "phoneLabel": "Số điện thoại",
+    "phonePlaceholder": "0900-000-000",
+    "noteLabel": "Lời nhắn lịch sự",
+    "preset1": "Đỗ tạm, quay lại ngay",
+    "preset2": "Đang giao hàng, vui lòng gọi",
+    "preset3": "Cản lối? Vui lòng gọi tôi",
+    "privacyFold": "Mặt sau riêng tư (ẩn số)",
+    "showBackup": "Hiện số dự phòng",
+    "backupLabel": "Liên hệ dự phòng",
+    "backupPlaceholder": "0900-000-001",
+    "backupPrefix": "Dự phòng",
+    "ssidLabel": "Tên Wi-Fi (SSID)",
+    "passwordLabel": "Mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "encryptionLabel": "Bảo mật",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "Mở (không mật khẩu)",
+    "hiddenNetwork": "Mạng ẩn",
+    "wifiNoteLabel": "Lời chào (tùy chọn)",
+    "wifiNoteDefault": "Quét mã để kết nối Wi-Fi",
+    "openNetworkTag": "Không cần mật khẩu",
+    "scanToJoin": "Quét QR để kết nối",
+    "foldHint": "Gập theo nét đứt · A4",
+    "privacyBackTitle": "Đỗ xe tạm",
+    "privacyBackSub": "Mặt sau riêng tư: số chỉ in ở mặt trước.",
+    "privacyCreaseHint": "Nếp gập riêng tư",
+    "parkingBadge": "ĐỖ XE TẠM",
+    "wifiBadge": "WI-FI KHÁCH",
+    "previewMeta": "A4 · 210 × 297 mm · Nửa trên xoay 180°",
+    "printBtn": "In A4",
+    "exportBtn": "Xuất PNG",
+    "copyBtn": "Sao chép",
+    "shareBtn": "Chia sẻ",
+    "resetBtn": "Đặt lại",
+    "undoBtn": "Hoàn tác",
+    "copiedToast": "Đã sao chép.",
+    "copyFailed": "Không thể sao chép.",
+    "exportedToast": "Đã lưu PNG 300 dpi.",
+    "exportFailed": "Xuất thất bại.",
+    "sharedToast": "Đã sao chép liên kết công cụ.",
+    "resetToast": "Đã đặt lại mẫu.",
+    "undoneToast": "Đã hoàn tác.",
+    "qrTooLong": "Quá dài cho mã QR.",
+    "qrEmptySsid": "Nhập tên Wi-Fi.",
+    "privacyNote": "100% cục bộ · Không watermark",
+    "helpIntro": "Tạo biển gập A4 cho **Đỗ xe tạm** và **Wi-Fi khách**.",
+    "helpPrint": "Chọn **In A4** ở tỷ lệ **100%** rồi gập theo nét đứt.",
+    "helpPrivacy": "Mọi dữ liệu ở **trình duyệt**, không watermark hay tải lên.",
+    "otherApps": "Ứng dụng khác của TaiOne ↗",
+    "otherAppsAria": "Ứng dụng khác của TaiOne (thẻ mới)",
+    "errorBanner": "Đã xảy ra lỗi. Tải lại trang.",
+    "reloadBtn": "Tải lại",
+    "wipeReloadBtn": "Đặt lại"
+  },
+  "th": {
+    "name": "ไทย",
+    "appName": "ป้ายตั้งโต๊ะพับ A4",
+    "appDesc": "เครื่องมือสร้างป้ายพับ A4 ในเครื่อง สำหรับเบอร์โทรจอดรถชั่วคราวและ QR Wi-Fi แขก ไม่มีลายน้ำ",
+    "pastTitle": "ประวัติเวอร์ชัน",
+    "pastCurrent": "เวอร์ชันปัจจุบัน",
+    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
+    "openPast": "เปิด",
+    "savePast": "ดาวน์โหลด",
+    "pastAll": "แสดงทุกเวอร์ชัน",
+    "pastLoading": "กำลังโหลด…",
+    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
+    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
+    "language": "ภาษา",
+    "auto": "อัตโนมัติ",
+    "help": "วิธีใช้",
+    "close": "ปิด",
+    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
+    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
+    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
+    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
+    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
+    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
+    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "clear": "ล้าง",
+    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
+    "checking": "กำลังตรวจสอบ…",
+    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
+    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "tabParking": "จอดชั่วคราว",
+    "tabWifi": "Wi-Fi แขก",
+    "phoneLabel": "เบอร์โทรศัพท์",
+    "phonePlaceholder": "080-000-0000",
+    "noteLabel": "ข้อความสุภาพ",
+    "preset1": "จอดชั่วคราว จะรีบกลับมา",
+    "preset2": "กำลังขนของ กรุณาโทร",
+    "preset3": "ขวางทางอยู่ไหม กรุณาโทร",
+    "privacyFold": "ด้านหลังปิดบังเบอร์",
+    "showBackup": "แสดงเบอร์สำรอง",
+    "backupLabel": "เบอร์สำรอง",
+    "backupPlaceholder": "080-000-0001",
+    "backupPrefix": "สำรอง",
+    "ssidLabel": "ชื่อ Wi-Fi (SSID)",
+    "passwordLabel": "รหัสผ่าน",
+    "showPassword": "แสดงรหัสผ่าน",
+    "hidePassword": "ซ่อนรหัสผ่าน",
+    "encryptionLabel": "ความปลอดภัย",
+    "encWpa": "WPA / WPA2 / WPA3",
+    "encWep": "WEP",
+    "encNone": "เปิด (ไม่มีรหัสผ่าน)",
+    "hiddenNetwork": "เครือข่ายที่ซ่อน",
+    "wifiNoteLabel": "ข้อความต้อนรับ",
+    "wifiNoteDefault": "สแกนเพื่อเชื่อมต่อ Wi-Fi",
+    "openNetworkTag": "ไม่ต้องใช้รหัสผ่าน",
+    "scanToJoin": "สแกน QR เพื่อเชื่อมต่อ",
+    "foldHint": "พับตามรอยประ · A4",
+    "privacyBackTitle": "จอดรถชั่วคราว",
+    "privacyBackSub": "ด้านหลังส่วนตัว เบอร์อยู่ด้านหน้าเท่านั้น",
+    "privacyCreaseHint": "รอยพับส่วนตัว",
+    "parkingBadge": "จอดชั่วคราว",
+    "wifiBadge": "Wi-Fi แขก",
+    "previewMeta": "A4 · 210 × 297 มม. · ด้านบนหมุน 180°",
+    "printBtn": "พิมพ์ A4",
+    "exportBtn": "ส่งออก PNG",
+    "copyBtn": "คัดลอก",
+    "shareBtn": "แชร์",
+    "resetBtn": "รีเซ็ต",
+    "undoBtn": "เลิกทำ",
+    "copiedToast": "คัดลอกแล้ว",
+    "copyFailed": "คัดลอกไม่ได้",
+    "exportedToast": "บันทึก PNG 300 dpi แล้ว",
+    "exportFailed": "ส่งออกไม่สำเร็จ",
+    "sharedToast": "คัดลอกลิงก์เครื่องมือแล้ว",
+    "resetToast": "คืนค่าตัวอย่างแล้ว",
+    "undoneToast": "ย้อนกลับแล้ว",
+    "qrTooLong": "ข้อความยาวเกินไปสำหรับ QR",
+    "qrEmptySsid": "กรุณากรอกชื่อ Wi-Fi",
+    "privacyNote": "ทำงานในเครื่อง 100% · ไม่มีลายน้ำ",
+    "helpIntro": "สร้างป้ายพับ A4 สำหรับ **จอดชั่วคราว** และ **Wi-Fi แขก**",
+    "helpPrint": "เลือก **พิมพ์ A4** ที่ขนาด **100%** แล้วพับตามรอยประตรงกลาง",
+    "helpPrivacy": "ทุกข้อมูลอยู่ใน **เบราว์เซอร์ของคุณ** ไม่มีลายน้ำ",
+    "otherApps": "แอปอื่นของ TaiOne ↗",
+    "otherAppsAria": "แอปอื่นของ TaiOne (แท็บใหม่)",
+    "errorBanner": "เกิดข้อผิดพลาด กรุณาโหลดใหม่",
+    "reloadBtn": "โหลดใหม่",
+    "wipeReloadBtn": "รีเซ็ต"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const LANG_KEY = 'desk-stand.language';
+const STATE_KEY = 'desk-stand.state.v1';
+const OFFICIAL_URL = 'https://peterkuo.github.io/desk-stand/';
+
+const DEFAULT_STATE = Object.freeze({
+  schemaVersion: 1,
+  mode: 'parking',
+  phone: '0900-000-000',
+  note: '',
+  noteCustom: false,
+  privacyFold: false,
+  showBackup: false,
+  backup: '',
+  ssid: 'Guest-WiFi',
+  password: 'welcome2026',
+  encryption: 'WPA',
+  hidden: false,
+  wifiNote: '',
+  wifiNoteCustom: false,
+  showPassword: true
+});
+
+// Safe global error escape hatch
+const errorBanner = el('errorBanner');
+function showErrorBanner() {
+  if (errorBanner) errorBanner.hidden = false;
+}
+window.addEventListener('error', showErrorBanner);
+window.addEventListener('unhandledrejection', showErrorBanner);
+
+const language = el('language');
+const dialog = document.querySelector('dialog');
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try {
+  choice ||= matchLanguage(localStorage.getItem(LANG_KEY));
+} catch {}
+
+if (el('versionNum')) el('versionNum').textContent = RELEASE;
+
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) {
+  language.add(new Option(text.name, code));
+}
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function dict() {
+  return messages[currentLang()] || messages.en;
+}
+
+function normalizeState(raw) {
+  const s = { ...DEFAULT_STATE };
+  if (!raw || typeof raw !== 'object') return s;
+  if (raw.mode === 'wifi' || raw.mode === 'parking') s.mode = raw.mode;
+  if (typeof raw.phone === 'string') s.phone = raw.phone.slice(0, 32);
+  if (typeof raw.note === 'string') s.note = raw.note.slice(0, 80);
+  if (typeof raw.noteCustom === 'boolean') s.noteCustom = raw.noteCustom;
+  if (typeof raw.privacyFold === 'boolean') s.privacyFold = raw.privacyFold;
+  if (typeof raw.showBackup === 'boolean') s.showBackup = raw.showBackup;
+  if (typeof raw.backup === 'string') s.backup = raw.backup.slice(0, 40);
+  if (typeof raw.ssid === 'string') s.ssid = raw.ssid.slice(0, 64);
+  if (typeof raw.password === 'string') s.password = raw.password.slice(0, 64);
+  if (raw.encryption === 'WPA' || raw.encryption === 'WEP' || raw.encryption === 'nopass') {
+    s.encryption = raw.encryption;
+  }
+  if (typeof raw.hidden === 'boolean') s.hidden = raw.hidden;
+  if (typeof raw.wifiNote === 'string') s.wifiNote = raw.wifiNote.slice(0, 80);
+  if (typeof raw.wifiNoteCustom === 'boolean') s.wifiNoteCustom = raw.wifiNoteCustom;
+  if (typeof raw.showPassword === 'boolean') s.showPassword = raw.showPassword;
+  return s;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (!raw) return normalizeState(null);
+    return normalizeState(JSON.parse(raw));
+  } catch {
+    return normalizeState(null);
+  }
+}
+
+let state = loadState();
+let undoSnapshot = null;
+let toastTimer = null;
+
+function saveState() {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify({ ...state, schemaVersion: 1 }));
+  } catch {}
+}
+
+function activeNote() {
+  return state.noteCustom ? state.note : dict().preset1;
+}
+
+function activeWifiNote() {
+  return state.wifiNoteCustom ? state.wifiNote : dict().wifiNoteDefault;
+}
+
+function renderRichText(node, raw) {
+  node.replaceChildren();
+  const parts = String(raw || '').split(/(\*\*[^*]+\*\*)/g);
+  for (const part of parts) {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.slice(2, -2);
+      node.append(strong);
+    } else if (part) {
+      node.append(document.createTextNode(part));
+    }
+  }
+}
+
+function showToast(text, allowUndo = false) {
+  const toast = el('toast');
+  const toastText = el('toastText');
+  const undoBtn = el('undoBtn');
+  if (!toast || !toastText) return;
+  toastText.textContent = text;
+  if (undoBtn) undoBtn.hidden = !allowUndo;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+    if (undoBtn) undoBtn.hidden = true;
+  }, allowUndo ? 4500 : 1800);
+}
+
+function syncFormFromState() {
+  const t = dict();
+  const isParking = state.mode === 'parking';
+  el('tabParking').classList.toggle('active', isParking);
+  el('tabParking').setAttribute('aria-selected', String(isParking));
+  el('tabWifi').classList.toggle('active', !isParking);
+  el('tabWifi').setAttribute('aria-selected', String(!isParking));
+  el('parkingFields').hidden = !isParking;
+  el('wifiFields').hidden = isParking;
+
+  el('phoneInput').value = state.phone;
+  el('phoneInput').placeholder = t.phonePlaceholder;
+  el('noteInput').value = activeNote();
+  el('privacyFold').checked = state.privacyFold;
+  el('showBackup').checked = state.showBackup;
+  el('backupWrap').hidden = !state.showBackup;
+  el('backupInput').value = state.backup;
+  el('backupInput').placeholder = t.backupPlaceholder;
+
+  el('ssidInput').value = state.ssid;
+  el('encryptionSelect').value = state.encryption;
+  const isOpen = state.encryption === 'nopass';
+  el('passwordWrap').hidden = isOpen;
+  el('passwordInput').disabled = isOpen;
+  el('passwordInput').value = state.password;
+  el('passwordInput').type = state.showPassword ? 'text' : 'password';
+  el('togglePwdBtn').setAttribute('aria-pressed', String(state.showPassword));
+  el('togglePwdBtn').setAttribute('aria-label', state.showPassword ? t.hidePassword : t.showPassword);
+  el('wifiNoteInput').value = activeWifiNote();
+  el('hiddenNetwork').checked = state.hidden;
+}
+
+function createQrSvg(qr) {
+  const quiet = 2;
+  const total = qr.size + quiet * 2;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${total} ${total}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Wi-Fi QR Code');
+
+  const bg = document.createElementNS(NS, 'rect');
+  bg.setAttribute('width', String(total));
+  bg.setAttribute('height', String(total));
+  bg.setAttribute('fill', '#ffffff');
+  svg.append(bg);
+
+  let d = '';
+  for (let r = 0; r < qr.size; r++) {
+    const row = qr.modules[r];
+    for (let c = 0; c < qr.size; c++) {
+      if (row[c]) {
+        d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+      }
+    }
+  }
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', d);
+  path.setAttribute('fill', '#161816');
+  svg.append(path);
+  return svg;
+}
+
+function buildParkingFace(t, isBack) {
+  const frag = document.createDocumentFragment();
+  if (isBack && state.privacyFold) {
+    const box = document.createElement('div');
+    box.className = 'privacy-cover-box';
+
+    const badge = document.createElement('span');
+    badge.className = 'card-badge';
+    badge.textContent = t.parkingBadge;
+
+    const title = document.createElement('p');
+    title.className = 'privacy-cover-title';
+    title.textContent = t.privacyBackTitle;
+
+    const sub = document.createElement('p');
+    sub.className = 'privacy-cover-sub';
+    sub.textContent = t.privacyBackSub;
+
+    box.append(badge, title, sub);
+    frag.append(box);
+
+    const crease = document.createElement('div');
+    crease.className = 'privacy-crease';
+    crease.textContent = t.privacyCreaseHint;
+    frag.append(crease);
+    return frag;
+  }
+
+  const badge = document.createElement('span');
+  badge.className = 'card-badge';
+  badge.textContent = t.parkingBadge;
+  frag.append(badge);
+
+  const noteText = activeNote().trim();
+  if (noteText) {
+    const note = document.createElement('p');
+    note.className = 'card-note';
+    note.textContent = noteText;
+    frag.append(note);
+  }
+
+  const phone = document.createElement('p');
+  const displayPhone = state.phone.trim() || t.phonePlaceholder;
+  phone.className = 'card-phone';
+  if (displayPhone.length > 18) phone.classList.add('is-xlong');
+  else if (displayPhone.length > 13) phone.classList.add('is-long');
+  phone.dir = 'ltr';
+  phone.textContent = displayPhone;
+  frag.append(phone);
+
+  if (state.showBackup && state.backup.trim()) {
+    const backup = document.createElement('div');
+    backup.className = 'card-backup';
+    const lbl = document.createElement('span');
+    lbl.className = 'card-backup-label';
+    lbl.textContent = t.backupPrefix + ':';
+    const val = document.createElement('span');
+    val.dir = 'ltr';
+    val.textContent = state.backup.trim();
+    backup.append(lbl, val);
+    frag.append(backup);
+  }
+
+  if (state.privacyFold && !isBack) {
+    const crease = document.createElement('div');
+    crease.className = 'privacy-crease';
+    crease.textContent = t.privacyCreaseHint;
+    frag.append(crease);
+  }
+
+  return frag;
+}
+
+function getWifiQrState() {
+  const t = dict();
+  const ssid = state.ssid.trim();
+  if (!ssid) return { ok: false, error: t.qrEmptySsid, qr: null, payload: '' };
+  const payload = buildWifiPayload({
+    ssid,
+    password: state.encryption === 'nopass' ? '' : state.password,
+    encryption: state.encryption,
+    hidden: state.hidden
+  });
+  try {
+    const qr = QrEncode(payload, 'M');
+    return { ok: true, error: '', qr, payload };
+  } catch {
+    return { ok: false, error: t.qrTooLong, qr: null, payload };
+  }
+}
+
+function buildWifiFace(t, qrState) {
+  const frag = document.createDocumentFragment();
+  const badge = document.createElement('span');
+  badge.className = 'card-badge';
+  badge.textContent = t.wifiBadge;
+  frag.append(badge);
+
+  const qrBox = document.createElement('div');
+  qrBox.className = 'wifi-qr-box';
+  if (qrState.ok && qrState.qr) {
+    qrBox.append(createQrSvg(qrState.qr));
+  } else {
+    const msg = document.createElement('span');
+    msg.className = 'wifi-qr-placeholder';
+    msg.textContent = qrState.error;
+    qrBox.append(msg);
+  }
+  frag.append(qrBox);
+
+  const hint = document.createElement('p');
+  hint.className = 'wifi-scan-hint';
+  hint.textContent = t.scanToJoin;
+  frag.append(hint);
+
+  const creds = document.createElement('div');
+  creds.className = 'wifi-creds';
+
+  const ssidRow = document.createElement('div');
+  ssidRow.className = 'wifi-cred-row';
+  const ssidK = document.createElement('span');
+  ssidK.className = 'wifi-cred-key';
+  ssidK.textContent = 'SSID';
+  const ssidV = document.createElement('span');
+  ssidV.className = 'wifi-cred-val';
+  ssidV.dir = 'ltr';
+  ssidV.textContent = state.ssid.trim() || '—';
+  ssidRow.append(ssidK, ssidV);
+  creds.append(ssidRow);
+
+  const pwdRow = document.createElement('div');
+  pwdRow.className = 'wifi-cred-row';
+  const pwdK = document.createElement('span');
+  pwdK.className = 'wifi-cred-key';
+  pwdK.textContent = t.passwordLabel;
+  const pwdV = document.createElement('span');
+  pwdV.className = 'wifi-cred-val';
+  pwdV.dir = state.encryption === 'nopass' ? 'auto' : 'ltr';
+  pwdV.textContent = state.encryption === 'nopass' ? t.openNetworkTag : (state.password || '—');
+  pwdRow.append(pwdK, pwdV);
+  creds.append(pwdRow);
+
+  frag.append(creds);
+
+  const noteText = activeWifiNote().trim();
+  if (noteText) {
+    const note = document.createElement('p');
+    note.className = 'wifi-note';
+    note.textContent = noteText;
+    frag.append(note);
+  }
+
+  return frag;
+}
+
+function renderPreview() {
+  const t = dict();
+  const back = el('sheetBack');
+  const front = el('sheetFront');
+  const qrWarn = el('qrError');
+  back.replaceChildren();
+  front.replaceChildren();
+
+  if (state.mode === 'parking') {
+    qrWarn.hidden = true;
+    back.append(buildParkingFace(t, true));
+    front.append(buildParkingFace(t, false));
+  } else {
+    const qrState = getWifiQrState();
+    qrWarn.textContent = qrState.error;
+    qrWarn.hidden = qrState.ok;
+    back.append(buildWifiFace(t, qrState));
+    front.append(buildWifiFace(t, qrState));
+  }
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code] || messages.en;
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.appName;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  const otherApps = el('otherApps');
+  if (otherApps) otherApps.setAttribute('aria-label', t.otherAppsAria);
+
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (t[key]) node.textContent = t[key];
+  }
+  for (const node of document.querySelectorAll('[data-rich]')) {
+    const key = node.dataset.rich;
+    if (t[key]) renderRichText(node, t[key]);
+  }
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && t.appDesc) metaDesc.setAttribute('content', t.appDesc);
+
+  syncFormFromState();
+  renderPreview();
+}
+
+function updateState(patch, skipFormSync = false) {
+  state = normalizeState({ ...state, ...patch });
+  saveState();
+  if (!skipFormSync) syncFormFromState();
+  renderPreview();
+}
+
+// 300 dpi A4 Canvas export (2480 x 3508 px)
+function fitFont(ctx, text, maxWidth, startPx, minPx, weight, family) {
+  let size = startPx;
+  while (size > minPx) {
+    ctx.font = `${weight} ${size}px ${family}`;
+    if (ctx.measureText(text).width <= maxWidth) break;
+    size -= 4;
+  }
+  ctx.font = `${weight} ${size}px ${family}`;
+  return size;
+}
+
+function wrapLines(ctx, text, maxWidth, maxLines = 3) {
+  const words = text.split(/(\s+)/);
+  const lines = [];
+  let line = '';
+  for (const part of words) {
+    const test = line + part;
+    if (ctx.measureText(test).width <= maxWidth || !line) {
+      line = test;
+    } else {
+      lines.push(line.trim());
+      line = part.trimStart();
+    }
+  }
+  if (line.trim()) lines.push(line.trim());
+  // Character wrap fallback for CJK long strings without spaces
+  const finalLines = [];
+  for (const raw of lines) {
+    if (ctx.measureText(raw).width <= maxWidth) {
+      finalLines.push(raw);
+    } else {
+      let buf = '';
+      for (const ch of raw) {
+        if (ctx.measureText(buf + ch).width <= maxWidth || !buf) buf += ch;
+        else { finalLines.push(buf); buf = ch; }
+      }
+      if (buf) finalLines.push(buf);
+    }
+  }
+  return finalLines.slice(0, maxLines);
+}
+
+function drawCanvasBadge(ctx, text, cx, y, sans) {
+  ctx.font = `600 54px ${sans}`;
+  ctx.fillStyle = '#545952';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const spaced = text.split('').join('\u2009');
+  ctx.fillText(spaced, cx, y);
+  const w = Math.min(460, Math.max(180, ctx.measureText(spaced).width));
+  ctx.fillStyle = '#2f4f42';
+  ctx.fillRect(cx - w / 2, y + 48, w, 8);
+}
+
+function drawCanvasHalf(ctx, W, H, t, isBack, qrState) {
+  const sans = "system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif";
+  const mono = "ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace";
+  const cx = W / 2;
+
+  if (state.mode === 'parking') {
+    if (isBack && state.privacyFold) {
+      ctx.save();
+      ctx.strokeStyle = '#c8c4b9';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([18, 14]);
+      ctx.strokeRect(230, 320, W - 460, H - 640);
+      ctx.restore();
+
+      drawCanvasBadge(ctx, t.parkingBadge, cx, 640, sans);
+      fitFont(ctx, t.privacyBackTitle, W - 640, 128, 72, '600', sans);
+      ctx.fillStyle = '#2f332e';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(t.privacyBackTitle, cx, 900);
+
+      ctx.font = `400 62px ${sans}`;
+      ctx.fillStyle = '#6d7068';
+      const subLines = wrapLines(ctx, t.privacyBackSub, W - 680, 3);
+      subLines.forEach((ln, i) => ctx.fillText(ln, cx, 1080 + i * 88));
+
+      // Inner privacy fold crease
+      ctx.save();
+      ctx.strokeStyle = '#a4a096';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 10]);
+      ctx.beginPath();
+      ctx.moveTo(180, H - 150);
+      ctx.lineTo(W - 180, H - 150);
+      ctx.stroke();
+      ctx.restore();
+      ctx.font = `400 40px ${sans}`;
+      ctx.fillStyle = '#7d7970';
+      ctx.fillText(t.privacyCreaseHint, cx, H - 95);
+      return;
+    }
+
+    drawCanvasBadge(ctx, t.parkingBadge, cx, 360, sans);
+
+    const noteText = activeNote().trim();
+    const hasBackup = state.showBackup && Boolean(state.backup.trim());
+    let phoneY = hasBackup ? 930 : 980;
+    if (noteText) {
+      ctx.font = `500 102px ${sans}`;
+      ctx.fillStyle = '#2c302b';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const noteLines = wrapLines(ctx, noteText, W - 400, 2);
+      const startY = noteLines.length > 1 ? 600 : 650;
+      noteLines.forEach((ln, i) => ctx.fillText(ln, cx, startY + i * 136));
+      phoneY = noteLines.length > 1 ? 1010 : 960;
+    }
+
+    const displayPhone = state.phone.trim() || t.phonePlaceholder;
+    fitFont(ctx, displayPhone, W - 260, 232, 92, '700', mono);
+    ctx.fillStyle = '#161816';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(displayPhone, cx, phoneY);
+
+    if (hasBackup) {
+      ctx.strokeStyle = '#d9d6cc';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(360, 1210);
+      ctx.lineTo(W - 360, 1210);
+      ctx.stroke();
+      const backupStr = `${t.backupPrefix}: ${state.backup.trim()}`;
+      fitFont(ctx, backupStr, W - 360, 72, 42, '600', mono);
+      ctx.fillStyle = '#4b5049';
+      ctx.fillText(backupStr, cx, 1320);
+    }
+
+    if (state.privacyFold && !isBack) {
+      ctx.save();
+      ctx.strokeStyle = '#a4a096';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 10]);
+      ctx.beginPath();
+      ctx.moveTo(180, H - 150);
+      ctx.lineTo(W - 180, H - 150);
+      ctx.stroke();
+      ctx.restore();
+      ctx.font = `400 40px ${sans}`;
+      ctx.fillStyle = '#7d7970';
+      ctx.fillText(t.privacyCreaseHint, cx, H - 95);
+    }
+    return;
+  }
+
+  // Wi-Fi Mode
+  drawCanvasBadge(ctx, t.wifiBadge, cx, 200, sans);
+
+  const boxSize = 840;
+  const boxX = cx - boxSize / 2;
+  const boxY = 310;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(boxX, boxY, boxSize, boxSize);
+  ctx.strokeStyle = '#e2dfd6';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(boxX, boxY, boxSize, boxSize);
+
+  if (qrState.ok && qrState.qr) {
+    const qr = qrState.qr;
+    const pad = 44;
+    const drawArea = boxSize - pad * 2;
+    const cell = drawArea / qr.size;
+    ctx.fillStyle = '#161816';
+    for (let r = 0; r < qr.size; r++) {
+      for (let c = 0; c < qr.size; c++) {
+        if (qr.modules[r][c]) {
+          const x = Math.floor(boxX + pad + c * cell);
+          const y = Math.floor(boxY + pad + r * cell);
+          const w = Math.ceil(boxX + pad + (c + 1) * cell) - x;
+          const h = Math.ceil(boxY + pad + (r + 1) * cell) - y;
+          ctx.fillRect(x, y, w, h);
+        }
+      }
+    }
+  } else {
+    ctx.font = `400 54px ${sans}`;
+    ctx.fillStyle = '#7b7d76';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const lines = wrapLines(ctx, qrState.error, boxSize - 100, 3);
+    lines.forEach((ln, i) => ctx.fillText(ln, cx, boxY + boxSize / 2 - (lines.length - 1) * 38 + i * 76));
+  }
+
+  ctx.font = `500 54px ${sans}`;
+  ctx.fillStyle = '#60645d';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(t.scanToJoin, cx, 1220);
+
+  const credLeft = 250;
+  const credRight = W - 250;
+  ctx.strokeStyle = '#d9d6cc';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(credLeft, 1295);
+  ctx.lineTo(credRight, 1295);
+  ctx.moveTo(credLeft, 1545);
+  ctx.lineTo(credRight, 1545);
+  ctx.stroke();
+
+  ctx.font = `600 48px ${sans}`;
+  ctx.fillStyle = '#6b7068';
+  ctx.textAlign = 'left';
+  ctx.fillText('SSID', credLeft + 10, 1365);
+  ctx.fillText(t.passwordLabel, credLeft + 10, 1475);
+
+  const ssidVal = state.ssid.trim() || '—';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#161816';
+  fitFont(ctx, ssidVal, credRight - credLeft - 420, 74, 42, '700', mono);
+  ctx.fillText(ssidVal, credRight - 10, 1365);
+
+  const pwdVal = state.encryption === 'nopass' ? t.openNetworkTag : (state.password || '—');
+  fitFont(ctx, pwdVal, credRight - credLeft - 420, 74, 42, '700', state.encryption === 'nopass' ? sans : mono);
+  ctx.fillText(pwdVal, credRight - 10, 1475);
+
+  const noteText = activeWifiNote().trim();
+  if (noteText) {
+    fitFont(ctx, noteText, W - 400, 56, 36, '400', sans);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#4f544d';
+    ctx.fillText(noteText, cx, 1630);
+  }
+}
+
+function exportPng300Dpi() {
+  const t = dict();
+  try {
+    const W = 2480;
+    const H = 3508;
+    const halfH = H / 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw Error('Canvas unavailable');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    const qrState = state.mode === 'wifi' ? getWifiQrState() : null;
+
+    // Top half rotated 180 deg
+    ctx.save();
+    ctx.translate(W, halfH);
+    ctx.rotate(Math.PI);
+    drawCanvasHalf(ctx, W, halfH, t, true, qrState);
+    ctx.restore();
+
+    // Bottom half upright
+    ctx.save();
+    ctx.translate(0, halfH);
+    drawCanvasHalf(ctx, W, halfH, t, false, qrState);
+    ctx.restore();
+
+    // Center dashed fold line + edge ticks
+    ctx.save();
+    ctx.strokeStyle = '#b4afa3';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([22, 16]);
+    ctx.beginPath();
+    ctx.moveTo(0, halfH);
+    ctx.lineTo(W, halfH);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.strokeStyle = '#8a867c';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(0, halfH);
+    ctx.lineTo(86, halfH);
+    ctx.moveTo(W - 86, halfH);
+    ctx.lineTo(W, halfH);
+    ctx.stroke();
+
+    // Fold hint label inside break gap
+    ctx.font = "400 42px system-ui, -apple-system, 'Noto Sans TC', sans-serif";
+    const foldText = t.foldHint;
+    const labelW = ctx.measureText(foldText).width + 90;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(W / 2 - labelW / 2, halfH - 30, labelW, 60);
+    ctx.fillStyle = '#7c786e';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(foldText, W / 2, halfH);
+
+    // Subtle corner crop ticks
+    ctx.strokeStyle = '#b9b5aa';
+    ctx.lineWidth = 3;
+    const m = 72, len = 84;
+    ctx.beginPath();
+    ctx.moveTo(m, m + len); ctx.lineTo(m, m); ctx.lineTo(m + len, m);
+    ctx.moveTo(W - m - len, m); ctx.lineTo(W - m, m); ctx.lineTo(W - m, m + len);
+    ctx.moveTo(m, H - m - len); ctx.lineTo(m, H - m); ctx.lineTo(m + len, H - m);
+    ctx.moveTo(W - m - len, H - m); ctx.lineTo(W - m, H - m); ctx.lineTo(W - m, H - m - len);
+    ctx.stroke();
+
+    const filename = `desk-stand-${state.mode}.png`;
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = canvas.toDataURL('image/png');
+    document.body.append(link);
+    link.click();
+    link.remove();
+    showToast(t.exportedToast);
+  } catch {
+    showToast(t.exportFailed);
+  }
+}
+
+async function copyText(text, successMsg) {
+  const t = dict();
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+      return true;
+    }
+  } catch {}
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (ok) {
+      showToast(successMsg);
+      return true;
+    }
+  } catch {}
+  showToast(t.copyFailed);
+  return false;
+}
+
+function buildCopyPayload() {
+  const t = dict();
+  if (state.mode === 'parking') {
+    const lines = [activeNote(), state.phone.trim()].filter(Boolean);
+    if (state.showBackup && state.backup.trim()) {
+      lines.push(`${t.backupPrefix}: ${state.backup.trim()}`);
+    }
+    return lines.join('\n');
+  }
+  const lines = [`Wi-Fi: ${state.ssid.trim()}`];
+  if (state.encryption === 'nopass') lines.push(t.openNetworkTag);
+  else lines.push(`${t.passwordLabel}: ${state.password}`);
+  const qrState = getWifiQrState();
+  if (qrState.ok) lines.push(qrState.payload);
+  return lines.join('\n');
+}
+
+async function shareTool() {
+  const t = dict();
+  const lang = currentLang();
+  // Privacy rule: share ONLY the clean tool URL, never personal phone or Wi-Fi data.
+  const shareUrl = `${OFFICIAL_URL}?lang=${encodeURIComponent(lang)}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: t.appName,
+        text: t.appDesc,
+        url: shareUrl
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyText(shareUrl, t.sharedToast);
+}
+
+// Event bindings
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem(LANG_KEY, choice);
+    else localStorage.removeItem(LANG_KEY);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+el('help').onclick = () => dialog.showModal();
+el('tabParking').onclick = () => updateState({ mode: 'parking' });
+el('tabWifi').onclick = () => updateState({ mode: 'wifi' });
+
+el('phoneInput').oninput = e => updateState({ phone: e.target.value }, true);
+el('noteInput').oninput = e => updateState({ note: e.target.value, noteCustom: true }, true);
+el('preset1').onclick = () => updateState({ note: dict().preset1, noteCustom: false });
+el('preset2').onclick = () => updateState({ note: dict().preset2, noteCustom: true });
+el('preset3').onclick = () => updateState({ note: dict().preset3, noteCustom: true });
+
+el('privacyFold').onchange = e => updateState({ privacyFold: e.target.checked });
+el('showBackup').onchange = e => updateState({ showBackup: e.target.checked });
+el('backupInput').oninput = e => updateState({ backup: e.target.value }, true);
+
+el('ssidInput').oninput = e => updateState({ ssid: e.target.value }, true);
+el('encryptionSelect').onchange = e => updateState({ encryption: e.target.value });
+el('passwordInput').oninput = e => updateState({ password: e.target.value }, true);
+el('togglePwdBtn').onclick = () => updateState({ showPassword: !state.showPassword });
+el('wifiNoteInput').oninput = e => updateState({ wifiNote: e.target.value, wifiNoteCustom: true }, true);
+el('hiddenNetwork').onchange = e => updateState({ hidden: e.target.checked });
+
+el('printBtn').onclick = () => window.print();
+el('exportPngBtn').onclick = exportPng300Dpi;
+el('copyBtn').onclick = () => copyText(buildCopyPayload(), dict().copiedToast);
+el('shareBtn').onclick = shareTool;
+
+el('resetBtn').onclick = () => {
+  undoSnapshot = { ...state };
+  state = normalizeState({ ...DEFAULT_STATE, mode: state.mode });
+  saveState();
+  syncFormFromState();
+  renderPreview();
+  showToast(dict().resetToast, true);
+};
+
+el('undoBtn').onclick = () => {
+  if (!undoSnapshot) return;
+  state = normalizeState(undoSnapshot);
+  undoSnapshot = null;
+  saveState();
+  syncFormFromState();
+  renderPreview();
+  showToast(dict().undoneToast, false);
+};
+
+el('reloadBtn').onclick = () => {
+  errorBanner.hidden = true;
+  state = loadState();
+  translate();
+};
+el('wipeReloadBtn').onclick = () => {
+  try { localStorage.removeItem(STATE_KEY); } catch {}
+  state = normalizeState(null);
+  saveState();
+  errorBanner.hidden = true;
+  translate();
+};
+
+// Keyboard shortcuts: '?' opens Help when not editing a field; Escape closes dialog
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented) return;
+  if (e.key === 'Escape' && dialog.open) {
+    dialog.close();
+    return;
+  }
+  const tag = document.activeElement?.tagName;
+  const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  if (!typing && e.key === '?' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    if (!dialog.open) dialog.showModal();
+  }
+});
+
+translate();
+</script>
+</body>
+</html>

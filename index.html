@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="Minimalist A4 foldable tent-card generator for temporary parking phone signs and guest Wi-Fi QR codes. 100% local, zero watermark.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Desk Stand">
+  <meta property="og:description" content="Minimalist A4 foldable tent-card generator for temporary parking phone signs and guest Wi-Fi QR codes. 100% local, zero watermark.">
+  <title>Desk Stand</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./qr.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div id="errorBanner" class="error-banner no-print" role="alert" hidden>
+    <span data-text="errorBanner">Something went wrong. Reload or reset local data to recover.</span>
+    <div class="error-actions">
+      <button id="reloadBtn" type="button" data-text="reloadBtn">Reload</button>
+      <button id="wipeReloadBtn" type="button" data-text="wipeReloadBtn">Reset &amp; Reload</button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <header class="app-header no-print">
+      <div class="brand-group">
+        <strong id="appTitle" data-text="appName">Desk Stand</strong>
+        <small id="version" dir="ltr"><span id="versionNum">v001</span><span class="version-beta"> · Beta</span><span class="version-author"> by TaiOne</span></small>
+      </div>
+      <div class="header-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="controls-panel no-print" aria-label="Editor">
+        <div class="mode-tabs" role="tablist">
+          <button id="tabParking" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="parkingFields">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 16l1.5-5.2A2 2 0 0 1 8.4 9.3h7.2a2 2 0 0 1 1.9 1.5L19 16"/>
+              <rect x="3" y="14" width="18" height="5" rx="1.5"/>
+              <circle cx="7.5" cy="19.5" r="1.2"/>
+              <circle cx="16.5" cy="19.5" r="1.2"/>
+              <path d="M9 5h3.5a2 2 0 0 1 0 4H9z" opacity="0.7"/>
+            </svg>
+            <span data-text="tabParking">Parking</span>
+          </button>
+          <button id="tabWifi" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="wifiFields">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 9.5a14.5 14.5 0 0 1 19 0"/>
+              <path d="M6 13a9.5 9.5 0 0 1 12 0"/>
+              <path d="M9.5 16.5a4.5 4.5 0 0 1 5 0"/>
+              <circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span data-text="tabWifi">Guest Wi-Fi</span>
+          </button>
+        </div>
+
+        <div id="parkingFields" class="field-group" role="tabpanel" aria-labelledby="tabParking">
+          <div class="field">
+            <label for="phoneInput" data-text="phoneLabel">Phone number</label>
+            <input id="phoneInput" class="mono-input" type="tel" autocomplete="off" inputmode="tel" maxlength="32">
+          </div>
+
+          <div class="field">
+            <label for="noteInput" data-text="noteLabel">Polite note</label>
+            <input id="noteInput" type="text" autocomplete="off" maxlength="80">
+            <div class="chip-row">
+              <button id="preset1" class="chip" type="button" data-text="preset1">Temporarily parked, back soon</button>
+              <button id="preset2" class="chip" type="button" data-text="preset2">Quick drop-off, please call</button>
+              <button id="preset3" class="chip" type="button" data-text="preset3">In your way? Please call</button>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="check-row" for="privacyFold">
+              <input id="privacyFold" type="checkbox">
+              <span data-text="privacyFold">Privacy fold back (hide number on rear)</span>
+            </label>
+            <label class="check-row" for="showBackup">
+              <input id="showBackup" type="checkbox">
+              <span data-text="showBackup">Show backup contact</span>
+            </label>
+          </div>
+
+          <div id="backupWrap" class="field" hidden>
+            <label for="backupInput" data-text="backupLabel">Backup contact</label>
+            <input id="backupInput" class="mono-input" type="tel" autocomplete="off" maxlength="40">
+          </div>
+        </div>
+
+        <div id="wifiFields" class="field-group" role="tabpanel" aria-labelledby="tabWifi" hidden>
+          <div class="field">
+            <label for="ssidInput" data-text="ssidLabel">Wi-Fi name (SSID)</label>
+            <input id="ssidInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+          </div>
+
+          <div class="field-split">
+            <div class="field">
+              <label for="encryptionSelect" data-text="encryptionLabel">Security</label>
+              <select id="encryptionSelect">
+                <option value="WPA" data-text="encWpa">WPA / WPA2 / WPA3</option>
+                <option value="WEP" data-text="encWep">WEP</option>
+                <option value="nopass" data-text="encNone">Open (no password)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="passwordWrap">
+            <label for="passwordInput" data-text="passwordLabel">Password</label>
+            <div class="input-with-btn">
+              <input id="passwordInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+              <button id="togglePwdBtn" class="icon-btn" type="button" aria-label="Hide password" aria-pressed="true">
+                <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.8"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="wifiNoteInput" data-text="wifiNoteLabel">Welcome note (optional)</label>
+            <input id="wifiNoteInput" type="text" autocomplete="off" maxlength="80">
+          </div>
+
+          <div class="toggle-list">
+            <label class="check-row" for="hiddenNetwork">
+              <input id="hiddenNetwork" type="checkbox">
+              <span data-text="hiddenNetwork">Hidden network</span>
+            </label>
+          </div>
+          <p id="qrError" class="inline-warn" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <div class="primary-actions">
+            <button id="printBtn" class="btn-primary" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9V3.5h12V9"/>
+                <rect x="3" y="9" width="18" height="8" rx="2"/>
+                <path d="M6 14h12v6.5H6z"/>
+              </svg>
+              <span data-text="printBtn">Print A4</span>
+            </button>
+            <button id="exportPngBtn" class="btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11"/>
+                <path d="m7.5 11.5 4.5 4.5 4.5-4.5"/>
+                <path d="M4 19.5h16"/>
+              </svg>
+              <span data-text="exportBtn">Export PNG</span>
+            </button>
+          </div>
+          <div class="secondary-actions">
+            <button id="copyBtn" class="btn-ghost" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+              </svg>
+              <span data-text="copyBtn">Copy</span>
+            </button>
+            <button id="shareBtn" class="btn-ghost" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="2.5"/>
+                <circle cx="6" cy="12" r="2.5"/>
+                <circle cx="18" cy="19" r="2.5"/>
+                <path d="m8.2 10.7 7.6-4.4M8.2 13.3l7.6 4.4"/>
+              </svg>
+              <span data-text="shareBtn">Share</span>
+            </button>
+            <button id="resetBtn" class="btn-ghost btn-reset" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span data-text="resetBtn">Reset</span>
+            </button>
+          </div>
+          <p class="privacy-caption" data-text="privacyNote">100% local · Zero watermark · Nothing uploaded</p>
+        </div>
+      </section>
+
+      <section class="preview-stage" aria-label="A4 Preview">
+        <div class="preview-bar no-print">
+          <span class="preview-meta" data-text="previewMeta">A4 · 210 × 297 mm · Top half rotated 180°</span>
+        </div>
+        <div class="paper-frame">
+          <div id="a4Sheet" class="a4-sheet">
+            <span class="crop crop-tl" aria-hidden="true"></span>
+            <span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span>
+            <span class="crop crop-br" aria-hidden="true"></span>
+
+            <div id="sheetBack" class="sheet-half sheet-back"></div>
+
+            <div class="fold-line" aria-hidden="true">
+              <span class="fold-tick fold-tick-l"></span>
+              <span id="foldHintLabel" class="fold-label" data-text="foldHint">Fold along dashed line · A4</span>
+              <span class="fold-tick fold-tick-r"></span>
+            </div>
+
+            <div id="sheetFront" class="sheet-half sheet-front"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button id="undoBtn" class="toast-undo" type="button" data-text="undoBtn" hidden>Undo</button>
+  </div>
+
+  <dialog aria-labelledby="guide" class="no-print">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <div class="help-body">
+      <p data-rich="helpIntro"></p>
+      <p data-rich="helpPrint"></p>
+      <p data-rich="helpPrivacy"></p>
+    </div>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="desk-stand.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <p class="directory-wrap"><a id="otherApps" class="directory-link" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">More apps by TaiOne ↗</a></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+    </footer>
+  </dialog>
+</body>
+</html>
