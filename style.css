@@ -181,12 +181,16 @@ button:active {
 .workspace {
   display: grid;
   grid-template-columns: minmax(290px, 400px) minmax(0, 1fr);
-  gap: clamp(16px, 2.5vw, 28px);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(16px, 2.5vw, 28px);
+  row-gap: 14px;
   align-items: start;
 }
 
 /* Left controls panel */
 .controls-panel {
+  grid-column: 1;
+  grid-row: 1;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -300,6 +304,18 @@ button:active {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.clear-btn {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--soft);
+}
+
+.clear-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .chip-row {
@@ -367,11 +383,17 @@ button:active {
 
 /* Action bar */
 .action-bar {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
+  min-width: 0;
 }
 
 .primary-actions {
@@ -419,9 +441,27 @@ button:active {
 }
 
 .secondary-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
+  align-items: stretch;
   gap: 8px;
+}
+
+.secondary-main {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.secondary-main .btn-ghost {
+  flex: 1 1 0;
+}
+
+.secondary-sep {
+  width: 1px;
+  margin-block: 6px;
+  background: var(--line);
+  flex: 0 0 1px;
 }
 
 .btn-ghost {
@@ -429,12 +469,19 @@ button:active {
   background: transparent;
   color: var(--muted);
   font-size: 0.86rem;
-  padding: 8px 8px;
+  padding: 8px 10px;
 }
 
 .btn-ghost:hover {
   background: var(--bg);
   color: var(--ink);
+}
+
+.btn-reset {
+  flex: 0 0 auto;
+  padding-inline: 12px;
+  color: var(--soft);
+  border-color: transparent;
 }
 
 .btn-reset:hover {
@@ -453,6 +500,8 @@ button:active {
 
 /* Preview Stage */
 .preview-stage {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -732,11 +781,15 @@ button:active {
   overflow-wrap: anywhere;
 }
 
-/* Toast (fixed bottom, never shifts layout) */
+/* Toast (fixed bottom, top-layer popover, never shifts layout) */
 .toast {
   position: fixed;
+  margin: 0;
+  border: 0;
+  inset-block-start: auto;
   inset-block-end: max(20px, env(safe-area-inset-bottom, 0px) + 12px);
   inset-inline-start: 50%;
+  inset-inline-end: auto;
   transform: translateX(-50%);
   z-index: 40;
   background: #232824;
@@ -749,6 +802,10 @@ button:active {
   font-size: 0.9rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   max-width: min(92vw, 32rem);
+}
+
+.toast:popover-open {
+  display: inline-flex;
 }
 
 html[dir="rtl"] .toast {
@@ -915,14 +972,35 @@ pre {
   font-size: 0.78rem;
 }
 
-/* Mobile single-column layout */
+/* Mobile single-column layout: preview on top -> editor -> thumb-zone actions */
 @media (max-width: 860px) {
   .workspace {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    row-gap: 12px;
+  }
+  .preview-stage {
+    grid-column: 1;
+    grid-row: auto;
+    order: 1;
+    gap: 6px;
+  }
+  .controls-panel {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+  }
+  .action-bar {
+    grid-column: 1;
+    grid-row: auto;
+    order: 3;
+  }
+  .paper-frame {
+    padding: 2px;
   }
   .a4-sheet {
-    width: min(100%, 380px);
-    min-width: 0;
+    width: min(100%, 340px, calc(max(210px, 34dvh) * 210 / 297));
+    min-width: 150px;
   }
   .primary-actions {
     grid-template-columns: 1fr 1fr;
@@ -930,9 +1008,10 @@ pre {
 }
 
 @media (max-width: 420px) {
-  .controls-panel { padding: 14px; }
+  .controls-panel,
+  .action-bar { padding: 14px; }
   .secondary-actions { gap: 6px; }
-  .btn-ghost { font-size: 0.82rem; padding: 8px 4px; }
+  .btn-ghost { font-size: 0.82rem; padding: 8px 6px; }
   .brand-group { gap: 6px; }
 }
 

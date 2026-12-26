@@ -195,12 +195,16 @@ button:active {
 .workspace {
   display: grid;
   grid-template-columns: minmax(290px, 400px) minmax(0, 1fr);
-  gap: clamp(16px, 2.5vw, 28px);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(16px, 2.5vw, 28px);
+  row-gap: 14px;
   align-items: start;
 }
 
 /* Left controls panel */
 .controls-panel {
+  grid-column: 1;
+  grid-row: 1;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -314,6 +318,18 @@ button:active {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.clear-btn {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--soft);
+}
+
+.clear-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .chip-row {
@@ -381,11 +397,17 @@ button:active {
 
 /* Action bar */
 .action-bar {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
+  min-width: 0;
 }
 
 .primary-actions {
@@ -433,9 +455,27 @@ button:active {
 }
 
 .secondary-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
+  align-items: stretch;
   gap: 8px;
+}
+
+.secondary-main {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.secondary-main .btn-ghost {
+  flex: 1 1 0;
+}
+
+.secondary-sep {
+  width: 1px;
+  margin-block: 6px;
+  background: var(--line);
+  flex: 0 0 1px;
 }
 
 .btn-ghost {
@@ -443,12 +483,19 @@ button:active {
   background: transparent;
   color: var(--muted);
   font-size: 0.86rem;
-  padding: 8px 8px;
+  padding: 8px 10px;
 }
 
 .btn-ghost:hover {
   background: var(--bg);
   color: var(--ink);
+}
+
+.btn-reset {
+  flex: 0 0 auto;
+  padding-inline: 12px;
+  color: var(--soft);
+  border-color: transparent;
 }
 
 .btn-reset:hover {
@@ -467,6 +514,8 @@ button:active {
 
 /* Preview Stage */
 .preview-stage {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -746,11 +795,15 @@ button:active {
   overflow-wrap: anywhere;
 }
 
-/* Toast (fixed bottom, never shifts layout) */
+/* Toast (fixed bottom, top-layer popover, never shifts layout) */
 .toast {
   position: fixed;
+  margin: 0;
+  border: 0;
+  inset-block-start: auto;
   inset-block-end: max(20px, env(safe-area-inset-bottom, 0px) + 12px);
   inset-inline-start: 50%;
+  inset-inline-end: auto;
   transform: translateX(-50%);
   z-index: 40;
   background: #232824;
@@ -763,6 +816,10 @@ button:active {
   font-size: 0.9rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   max-width: min(92vw, 32rem);
+}
+
+.toast:popover-open {
+  display: inline-flex;
 }
 
 html[dir="rtl"] .toast {
@@ -929,14 +986,35 @@ pre {
   font-size: 0.78rem;
 }
 
-/* Mobile single-column layout */
+/* Mobile single-column layout: preview on top -> editor -> thumb-zone actions */
 @media (max-width: 860px) {
   .workspace {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    row-gap: 12px;
+  }
+  .preview-stage {
+    grid-column: 1;
+    grid-row: auto;
+    order: 1;
+    gap: 6px;
+  }
+  .controls-panel {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+  }
+  .action-bar {
+    grid-column: 1;
+    grid-row: auto;
+    order: 3;
+  }
+  .paper-frame {
+    padding: 2px;
   }
   .a4-sheet {
-    width: min(100%, 380px);
-    min-width: 0;
+    width: min(100%, 340px, calc(max(210px, 34dvh) * 210 / 297));
+    min-width: 150px;
   }
   .primary-actions {
     grid-template-columns: 1fr 1fr;
@@ -944,9 +1022,10 @@ pre {
 }
 
 @media (max-width: 420px) {
-  .controls-panel { padding: 14px; }
+  .controls-panel,
+  .action-bar { padding: 14px; }
   .secondary-actions { gap: 6px; }
-  .btn-ghost { font-size: 0.82rem; padding: 8px 4px; }
+  .btn-ghost { font-size: 0.82rem; padding: 8px 6px; }
   .brand-group { gap: 6px; }
 }
 
@@ -1031,7 +1110,7 @@ pre {
     <header class="app-header no-print">
       <div class="brand-group">
         <strong id="appTitle" data-text="appName">Desk Stand</strong>
-        <small id="version" dir="ltr"><span id="versionNum">v001</span><span class="version-beta"> · Beta</span><span class="version-author"> by TaiOne</span></small>
+        <small id="version" dir="ltr"><span id="versionNum">v002</span><span class="version-beta"> · Beta</span><span class="version-author"> by TaiOne</span></small>
       </div>
       <div class="header-controls">
         <select id="language" aria-label="Language"></select>
@@ -1066,7 +1145,14 @@ pre {
         <div id="parkingFields" class="field-group" role="tabpanel" aria-labelledby="tabParking">
           <div class="field">
             <label for="phoneInput" data-text="phoneLabel">Phone number</label>
-            <input id="phoneInput" class="mono-input" type="tel" autocomplete="off" inputmode="tel" maxlength="32">
+            <div class="input-with-btn">
+              <input id="phoneInput" class="mono-input" type="tel" autocomplete="off" inputmode="tel" maxlength="32">
+              <button id="clearPhoneBtn" class="icon-btn clear-btn" type="button" aria-label="Clear" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="field">
@@ -1099,7 +1185,14 @@ pre {
         <div id="wifiFields" class="field-group" role="tabpanel" aria-labelledby="tabWifi" hidden>
           <div class="field">
             <label for="ssidInput" data-text="ssidLabel">Wi-Fi name (SSID)</label>
-            <input id="ssidInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+            <div class="input-with-btn">
+              <input id="ssidInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+              <button id="clearSsidBtn" class="icon-btn clear-btn" type="button" aria-label="Clear" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="field-split">
@@ -1117,6 +1210,11 @@ pre {
             <label for="passwordInput" data-text="passwordLabel">Password</label>
             <div class="input-with-btn">
               <input id="passwordInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+              <button id="clearPwdBtn" class="icon-btn clear-btn" type="button" aria-label="Clear" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
               <button id="togglePwdBtn" class="icon-btn" type="button" aria-label="Hide password" aria-pressed="true">
                 <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
@@ -1139,27 +1237,29 @@ pre {
           </div>
           <p id="qrError" class="inline-warn" role="status" hidden></p>
         </div>
+      </section>
 
-        <div class="action-bar">
-          <div class="primary-actions">
-            <button id="printBtn" class="btn-primary" type="button">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 9V3.5h12V9"/>
-                <rect x="3" y="9" width="18" height="8" rx="2"/>
-                <path d="M6 14h12v6.5H6z"/>
-              </svg>
-              <span data-text="printBtn">Print A4</span>
-            </button>
-            <button id="exportPngBtn" class="btn-secondary" type="button">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 4v11"/>
-                <path d="m7.5 11.5 4.5 4.5 4.5-4.5"/>
-                <path d="M4 19.5h16"/>
-              </svg>
-              <span data-text="exportBtn">Export PNG</span>
-            </button>
-          </div>
-          <div class="secondary-actions">
+      <div class="action-bar no-print">
+        <div class="primary-actions">
+          <button id="printBtn" class="btn-primary" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V3.5h12V9"/>
+              <rect x="3" y="9" width="18" height="8" rx="2"/>
+              <path d="M6 14h12v6.5H6z"/>
+            </svg>
+            <span data-text="printBtn">Print A4</span>
+          </button>
+          <button id="exportPngBtn" class="btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11"/>
+              <path d="m7.5 11.5 4.5 4.5 4.5-4.5"/>
+              <path d="M4 19.5h16"/>
+            </svg>
+            <span data-text="exportBtn">Export PNG</span>
+          </button>
+        </div>
+        <div class="secondary-actions">
+          <div class="secondary-main">
             <button id="copyBtn" class="btn-ghost" type="button">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="11" height="11" rx="2"/>
@@ -1176,21 +1276,22 @@ pre {
               </svg>
               <span data-text="shareBtn">Share</span>
             </button>
-            <button id="resetBtn" class="btn-ghost btn-reset" type="button">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
-              </svg>
-              <span data-text="resetBtn">Reset</span>
-            </button>
           </div>
-          <p class="privacy-caption" data-text="privacyNote">100% local · Zero watermark · Nothing uploaded</p>
+          <span class="secondary-sep" aria-hidden="true"></span>
+          <button id="resetBtn" class="btn-ghost btn-reset" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span data-text="resetBtn">Reset</span>
+          </button>
         </div>
-      </section>
+        <p class="privacy-caption" data-text="privacyNote">100% local · Zero watermark · Nothing uploaded</p>
+      </div>
 
       <section class="preview-stage" aria-label="A4 Preview">
         <div class="preview-bar no-print">
-          <span class="preview-meta" data-text="previewMeta">A4 · 210 × 297 mm · Top half rotated 180°</span>
+          <span class="preview-meta" data-text="previewMeta">A4 true-scale preview · Fold along dashed line to stand</span>
         </div>
         <div class="paper-frame">
           <div id="a4Sheet" class="a4-sheet">
@@ -1214,7 +1315,7 @@ pre {
     </div>
   </main>
 
-  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden>
+  <div id="toast" class="toast no-print" popover="manual" role="status" aria-live="polite" hidden>
     <span id="toastText"></span>
     <button id="undoBtn" class="toast-undo" type="button" data-text="undoBtn" hidden>Undo</button>
   </div>
@@ -1257,7 +1358,7 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1833,7 +1934,7 @@ const messages = {
     "privacyCreaseHint": "Privacy fold crease",
     "parkingBadge": "TEMPORARY PARKING",
     "wifiBadge": "GUEST WI-FI",
-    "previewMeta": "A4 · 210 × 297 mm · Top half rotated 180°",
+    "previewMeta": "A4 true-scale preview · Fold along dashed line to stand",
     "printBtn": "Print A4",
     "exportBtn": "Export PNG",
     "copyBtn": "Copy",
@@ -1842,7 +1943,7 @@ const messages = {
     "undoBtn": "Undo",
     "copiedToast": "Copied to clipboard.",
     "copyFailed": "Copy unavailable. Select text manually.",
-    "exportedToast": "Saved 300 dpi A4 PNG.",
+    "exportedToast": "Saved 300 dpi PNG — print at home or any print shop.",
     "exportFailed": "Export failed. Try again.",
     "sharedToast": "Clean tool link copied (no personal data).",
     "resetToast": "Reset to sample values.",
@@ -1857,7 +1958,9 @@ const messages = {
     "otherAppsAria": "More apps by TaiOne (opens in a new tab)",
     "errorBanner": "Something went wrong. Reload or reset local data to recover.",
     "reloadBtn": "Reload",
-    "wipeReloadBtn": "Reset & Reload"
+    "wipeReloadBtn": "Reset & Reload",
+    "wifiNameShort": "Wi-Fi Name",
+    "qrEmptyPwd": "No password entered — QR will join without a password."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1922,7 +2025,7 @@ const messages = {
     "privacyCreaseHint": "防窺折線（不用時可向內折）",
     "parkingBadge": "臨時停車",
     "wifiBadge": "訪客 Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 上半翻轉 180°",
+    "previewMeta": "A4 實尺預覽 · 沿虛線對折即可站立",
     "printBtn": "列印 A4",
     "exportBtn": "匯出 300 dpi PNG",
     "copyBtn": "複製文字",
@@ -1931,7 +2034,7 @@ const messages = {
     "undoBtn": "復原",
     "copiedToast": "已複製到剪貼簿",
     "copyFailed": "無法自動複製，請手動選取",
-    "exportedToast": "已匯出 300 dpi 高清 A4 PNG",
+    "exportedToast": "已匯出 300 dpi PNG，可直接送印或傳至超商列印",
     "exportFailed": "匯出失敗，請再試一次",
     "sharedToast": "已複製工具連結（不含個人資料）",
     "resetToast": "已重置為範例內容",
@@ -1946,7 +2049,9 @@ const messages = {
     "otherAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
     "errorBanner": "發生預期外錯誤，您可以重新載入或重設資料。",
     "reloadBtn": "重新載入",
-    "wipeReloadBtn": "重設並重新載入"
+    "wipeReloadBtn": "重設並重新載入",
+    "wifiNameShort": "網路名稱",
+    "qrEmptyPwd": "尚未輸入密碼，掃碼將嘗試無密碼連線。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -2011,7 +2116,7 @@ const messages = {
     "privacyCreaseHint": "防窥折线（不用时可向内折）",
     "parkingBadge": "临时停车",
     "wifiBadge": "访客 Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 上半翻转 180°",
+    "previewMeta": "A4 实尺预览 · 沿虚线对折即可站立",
     "printBtn": "打印 A4",
     "exportBtn": "导出 300 dpi PNG",
     "copyBtn": "复制文字",
@@ -2020,7 +2125,7 @@ const messages = {
     "undoBtn": "撤销",
     "copiedToast": "已复制到剪贴板",
     "copyFailed": "无法自动复制，请手动选取",
-    "exportedToast": "已导出 300 dpi 高清 A4 PNG",
+    "exportedToast": "已导出 300 dpi PNG，可直接打印或传至打印店",
     "exportFailed": "导出失败，请再试一次",
     "sharedToast": "已复制工具链接（不含个人数据）",
     "resetToast": "已重置为示例内容",
@@ -2035,7 +2140,9 @@ const messages = {
     "otherAppsAria": "查看 TaiOne 的其他应用（在新标签页中打开）",
     "errorBanner": "发生意外错误，您可以重新加载或重置数据。",
     "reloadBtn": "重新加载",
-    "wipeReloadBtn": "重置并重新加载"
+    "wipeReloadBtn": "重置并重新加载",
+    "wifiNameShort": "网络名称",
+    "qrEmptyPwd": "尚未输入密码，扫码将尝试无密码连接。"
   },
   "ja": {
     "name": "日本語",
@@ -2100,7 +2207,7 @@ const messages = {
     "privacyCreaseHint": "目隠し用折り線",
     "parkingBadge": "一時駐車",
     "wifiBadge": "ゲスト Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 上面は 180° 反転",
+    "previewMeta": "A4 実寸プレビュー · 点線で二つ折りにして自立",
     "printBtn": "A4 印刷",
     "exportBtn": "PNG 保存 (300 dpi)",
     "copyBtn": "コピー",
@@ -2109,7 +2216,7 @@ const messages = {
     "undoBtn": "元に戻す",
     "copiedToast": "クリップボードにコピーしました",
     "copyFailed": "コピーできませんでした",
-    "exportedToast": "300 dpi PNG を保存しました",
+    "exportedToast": "300 dpi PNGを保存しました（自宅・コンビニ印刷対応）",
     "exportFailed": "PNG 出力に失敗しました",
     "sharedToast": "ツールの URL をコピーしました（個人情報は含みません）",
     "resetToast": "サンプルに戻しました",
@@ -2124,7 +2231,9 @@ const messages = {
     "otherAppsAria": "TaiOne の他のアプリを見る（新しいタブで開く）",
     "errorBanner": "問題が発生しました。再読み込みまたはリセットしてください。",
     "reloadBtn": "再読み込み",
-    "wipeReloadBtn": "リセットして再読み込み"
+    "wipeReloadBtn": "リセットして再読み込み",
+    "wifiNameShort": "ネットワーク名",
+    "qrEmptyPwd": "パスワード未入力です。パスワードなしで接続されます。"
   },
   "ko": {
     "name": "한국어",
@@ -2189,7 +2298,7 @@ const messages = {
     "privacyCreaseHint": "프라이버시 접힘선",
     "parkingBadge": "임시 주차",
     "wifiBadge": "게스트 Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 상단 180° 회전",
+    "previewMeta": "A4 실측 미리보기 · 점선을 따라 접어 세우세요",
     "printBtn": "A4 인쇄",
     "exportBtn": "PNG 저장 (300 dpi)",
     "copyBtn": "복사",
@@ -2198,7 +2307,7 @@ const messages = {
     "undoBtn": "되돌리기",
     "copiedToast": "복사했습니다",
     "copyFailed": "복사할 수 없습니다",
-    "exportedToast": "300 dpi PNG로 저장했습니다",
+    "exportedToast": "300 dpi PNG 저장 완료 — 집이나 인쇄소에서 바로 출력하세요.",
     "exportFailed": "내보내기에 실패했습니다",
     "sharedToast": "도구 링크만 복사했습니다",
     "resetToast": "예시 내용으로 초기화했습니다",
@@ -2213,7 +2322,9 @@ const messages = {
     "otherAppsAria": "TaiOne의 다른 앱 보기(새 탭에서 열림)",
     "errorBanner": "오류가 발생했습니다. 새로 고치거나 초기화하세요.",
     "reloadBtn": "새로 고침",
-    "wipeReloadBtn": "초기화 후 새로 고침"
+    "wipeReloadBtn": "초기화 후 새로 고침",
+    "wifiNameShort": "네트워크 이름",
+    "qrEmptyPwd": "비밀번호가 비어 있어 암호 없이 연결을 시도합니다."
   },
   "es": {
     "name": "Español",
@@ -2278,7 +2389,7 @@ const messages = {
     "privacyCreaseHint": "Pliegue de privacidad",
     "parkingBadge": "ESTACIONAMIENTO",
     "wifiBadge": "WI-FI INVITADOS",
-    "previewMeta": "A4 · 210 × 297 mm · Mitad superior girada 180°",
+    "previewMeta": "Vista previa A4 real · Dobla por la línea punteada",
     "printBtn": "Imprimir A4",
     "exportBtn": "Exportar PNG",
     "copyBtn": "Copiar",
@@ -2287,7 +2398,7 @@ const messages = {
     "undoBtn": "Deshacer",
     "copiedToast": "Copiado al portapapeles.",
     "copyFailed": "No se pudo copiar.",
-    "exportedToast": "PNG A4 de 300 dpi guardado.",
+    "exportedToast": "PNG de 300 dpi guardado — listo para imprimir en casa o copistería.",
     "exportFailed": "Error al exportar.",
     "sharedToast": "Enlace de la herramienta copiado (sin datos).",
     "resetToast": "Restablecido a ejemplos.",
@@ -2302,7 +2413,9 @@ const messages = {
     "otherAppsAria": "Más apps de TaiOne (se abre en otra pestaña)",
     "errorBanner": "Ocurrió un error. Recarga o restablece la página.",
     "reloadBtn": "Recargar",
-    "wipeReloadBtn": "Restablecer y recargar"
+    "wipeReloadBtn": "Restablecer y recargar",
+    "wifiNameShort": "Red Wi-Fi",
+    "qrEmptyPwd": "Sin contraseña: el QR intentará conectar sin clave."
   },
   "pt": {
     "name": "Português",
@@ -2367,7 +2480,7 @@ const messages = {
     "privacyCreaseHint": "Dobra de privacidade",
     "parkingBadge": "ESTACIONAMENTO",
     "wifiBadge": "WI-FI VISITANTES",
-    "previewMeta": "A4 · 210 × 297 mm · Topo girado 180°",
+    "previewMeta": "Prévia A4 em escala real · Dobre na linha pontilhada",
     "printBtn": "Imprimir A4",
     "exportBtn": "Exportar PNG",
     "copyBtn": "Copiar",
@@ -2376,7 +2489,7 @@ const messages = {
     "undoBtn": "Desfazer",
     "copiedToast": "Copiado.",
     "copyFailed": "Não foi possível copiar.",
-    "exportedToast": "PNG A4 300 dpi salvo.",
+    "exportedToast": "PNG 300 dpi salvo — imprima em casa ou em uma gráfica.",
     "exportFailed": "Falha ao exportar.",
     "sharedToast": "Link da ferramenta copiado (sem dados).",
     "resetToast": "Restaurado para exemplos.",
@@ -2391,7 +2504,9 @@ const messages = {
     "otherAppsAria": "Mais apps de TaiOne (abre em nova aba)",
     "errorBanner": "Algo deu errado. Recarregue ou redefina os dados.",
     "reloadBtn": "Recarregar",
-    "wipeReloadBtn": "Redefinir e recarregar"
+    "wipeReloadBtn": "Redefinir e recarregar",
+    "wifiNameShort": "Rede Wi-Fi",
+    "qrEmptyPwd": "Sem senha: o QR tentará conectar sem senha."
   },
   "fr": {
     "name": "Français",
@@ -2456,7 +2571,7 @@ const messages = {
     "privacyCreaseHint": "Pli de confidentialité",
     "parkingBadge": "STATIONNEMENT",
     "wifiBadge": "WI-FI INVITÉ",
-    "previewMeta": "A4 · 210 × 297 mm · Haut tourné à 180°",
+    "previewMeta": "Aperçu A4 taille réelle · Pliez sur les pointillés",
     "printBtn": "Imprimer A4",
     "exportBtn": "Exporter PNG",
     "copyBtn": "Copier",
@@ -2465,7 +2580,7 @@ const messages = {
     "undoBtn": "Annuler",
     "copiedToast": "Copié.",
     "copyFailed": "Copie impossible.",
-    "exportedToast": "PNG A4 300 dpi enregistré.",
+    "exportedToast": "PNG 300 dpi enregistré — prêt à imprimer chez vous ou en boutique.",
     "exportFailed": "Échec de l’export.",
     "sharedToast": "Lien de l’outil copié (sans données).",
     "resetToast": "Exemples restaurés.",
@@ -2480,7 +2595,9 @@ const messages = {
     "otherAppsAria": "Plus d’applis de TaiOne (nouvel onglet)",
     "errorBanner": "Erreur inattendue. Rechargez ou réinitialisez.",
     "reloadBtn": "Recharger",
-    "wipeReloadBtn": "Réinitialiser"
+    "wipeReloadBtn": "Réinitialiser",
+    "wifiNameShort": "Réseau Wi-Fi",
+    "qrEmptyPwd": "Aucun mot de passe saisi — connexion sans mot de passe."
   },
   "de": {
     "name": "Deutsch",
@@ -2545,7 +2662,7 @@ const messages = {
     "privacyCreaseHint": "Sichtschutz-Faltkante",
     "parkingBadge": "KURZPARKEN",
     "wifiBadge": "GÄSTE-WLAN",
-    "previewMeta": "A4 · 210 × 297 mm · Oben um 180° gedreht",
+    "previewMeta": "A4-Originalvorschau · An der gestrichelten Linie falten",
     "printBtn": "A4 drucken",
     "exportBtn": "PNG exportieren",
     "copyBtn": "Kopieren",
@@ -2554,7 +2671,7 @@ const messages = {
     "undoBtn": "Rückgängig",
     "copiedToast": "In Zwischenablage kopiert.",
     "copyFailed": "Kopieren fehlgeschlagen.",
-    "exportedToast": "300-dpi-PNG gespeichert.",
+    "exportedToast": "300-dpi-PNG gespeichert — ideal für Heim- oder Copyshop-Druck.",
     "exportFailed": "Export fehlgeschlagen.",
     "sharedToast": "Werkzeug-Link kopiert (ohne Daten).",
     "resetToast": "Auf Beispielwerte zurückgesetzt.",
@@ -2569,7 +2686,9 @@ const messages = {
     "otherAppsAria": "Weitere Apps von TaiOne (neuer Tab)",
     "errorBanner": "Unerwarteter Fehler. Bitte neu laden.",
     "reloadBtn": "Neu laden",
-    "wipeReloadBtn": "Zurücksetzen"
+    "wipeReloadBtn": "Zurücksetzen",
+    "wifiNameShort": "WLAN-Name",
+    "qrEmptyPwd": "Kein Passwort eingegeben — QR verbindet ohne Passwort."
   },
   "it": {
     "name": "Italiano",
@@ -2634,7 +2753,7 @@ const messages = {
     "privacyCreaseHint": "Piega di privacy",
     "parkingBadge": "SOSTA BREVE",
     "wifiBadge": "WI-FI OSPITI",
-    "previewMeta": "A4 · 210 × 297 mm · Alto ruotato di 180°",
+    "previewMeta": "Anteprima A4 reale · Piega lungo la linea tratteggiata",
     "printBtn": "Stampa A4",
     "exportBtn": "Esporta PNG",
     "copyBtn": "Copia",
@@ -2643,7 +2762,7 @@ const messages = {
     "undoBtn": "Annulla",
     "copiedToast": "Copiato.",
     "copyFailed": "Copia non riuscita.",
-    "exportedToast": "PNG A4 300 dpi salvato.",
+    "exportedToast": "PNG 300 dpi salvato — stampabile a casa o in copisteria.",
     "exportFailed": "Esportazione fallita.",
     "sharedToast": "Link dello strumento copiato.",
     "resetToast": "Ripristinati i valori di esempio.",
@@ -2658,7 +2777,9 @@ const messages = {
     "otherAppsAria": "Altre app di TaiOne (nuova scheda)",
     "errorBanner": "Errore imprevisto. Ricarica la pagina.",
     "reloadBtn": "Ricarica",
-    "wipeReloadBtn": "Reimposta"
+    "wipeReloadBtn": "Reimposta",
+    "wifiNameShort": "Rete Wi-Fi",
+    "qrEmptyPwd": "Nessuna password inserita: il QR si connetterà senza chiave."
   },
   "ru": {
     "name": "Русский",
@@ -2723,7 +2844,7 @@ const messages = {
     "privacyCreaseHint": "Линия приватного сгиба",
     "parkingBadge": "ПАРКОВКА",
     "wifiBadge": "ГОСТЕВОЙ WI-FI",
-    "previewMeta": "A4 · 210 × 297 мм · Верх повёрнут на 180°",
+    "previewMeta": "Макет A4 1:1 · Согните по пунктирной линии",
     "printBtn": "Печать A4",
     "exportBtn": "Экспорт PNG",
     "copyBtn": "Копировать",
@@ -2732,7 +2853,7 @@ const messages = {
     "undoBtn": "Отменить",
     "copiedToast": "Скопировано.",
     "copyFailed": "Не удалось скопировать.",
-    "exportedToast": "PNG 300 dpi сохранён.",
+    "exportedToast": "PNG 300 dpi сохранён — можно распечатать дома или в копицентре.",
     "exportFailed": "Ошибка экспорта.",
     "sharedToast": "Ссылка скопирована (без данных).",
     "resetToast": "Сброшено к примерам.",
@@ -2747,7 +2868,9 @@ const messages = {
     "otherAppsAria": "Другие приложения TaiOne (новая вкладка)",
     "errorBanner": "Произошла ошибка. Перезагрузите страницу.",
     "reloadBtn": "Перезагрузить",
-    "wipeReloadBtn": "Сбросить"
+    "wipeReloadBtn": "Сбросить",
+    "wifiNameShort": "Сеть Wi-Fi",
+    "qrEmptyPwd": "Пароль не указан — QR подключит без пароля."
   },
   "tr": {
     "name": "Türkçe",
@@ -2812,7 +2935,7 @@ const messages = {
     "privacyCreaseHint": "Gizlilik kat çizgisi",
     "parkingBadge": "GEÇİCİ PARK",
     "wifiBadge": "MİSAFİR WI-FI",
-    "previewMeta": "A4 · 210 × 297 mm · Üst kısım 180° döndürüldü",
+    "previewMeta": "A4 gerçek boyut önizleme · Kesikli çizgiden katlayın",
     "printBtn": "A4 Yazdır",
     "exportBtn": "PNG İndir",
     "copyBtn": "Kopyala",
@@ -2821,7 +2944,7 @@ const messages = {
     "undoBtn": "Geri al",
     "copiedToast": "Kopyalandı.",
     "copyFailed": "Kopyalanamadı.",
-    "exportedToast": "300 dpi PNG kaydedildi.",
+    "exportedToast": "300 dpi PNG kaydedildi — evde veya kırtasiyede yazdırabilirsiniz.",
     "exportFailed": "Dışa aktarılamadı.",
     "sharedToast": "Araç bağlantısı kopyalandı.",
     "resetToast": "Örnek değerlere dönüldü.",
@@ -2836,7 +2959,9 @@ const messages = {
     "otherAppsAria": "TaiOne’ın diğer uygulamaları (yeni sekme)",
     "errorBanner": "Bir hata oluştu. Sayfayı yenileyin.",
     "reloadBtn": "Yenile",
-    "wipeReloadBtn": "Sıfırla"
+    "wipeReloadBtn": "Sıfırla",
+    "wifiNameShort": "Wi-Fi Adı",
+    "qrEmptyPwd": "Parola girilmedi — QR parolasız bağlanmayı dener."
   },
   "ar": {
     "name": "العربية",
@@ -2901,7 +3026,7 @@ const messages = {
     "privacyCreaseHint": "خط طي الخصوصية",
     "parkingBadge": "توقف مؤقت",
     "wifiBadge": "واي فاي ضيوف",
-    "previewMeta": "A4 · 210 × 297 مم · النصف العلوي مقلوب 180°",
+    "previewMeta": "معاينة A4 بالحجم الحقيقي · اطوِ على الخط المتقطع",
     "printBtn": "طباعة A4",
     "exportBtn": "تصدير PNG",
     "copyBtn": "نسخ",
@@ -2910,7 +3035,7 @@ const messages = {
     "undoBtn": "تراجع",
     "copiedToast": "تم النسخ.",
     "copyFailed": "تعذّر النسخ.",
-    "exportedToast": "تم حفظ PNG بدقة 300 dpi.",
+    "exportedToast": "تم حفظ PNG بدقة 300 dpi — جاهز للطباعة في المنزل أو المكتبة.",
     "exportFailed": "فشل التصدير.",
     "sharedToast": "تم نسخ رابط الأداة فقط.",
     "resetToast": "تمت إعادة القيم التجريبية.",
@@ -2925,7 +3050,9 @@ const messages = {
     "otherAppsAria": "تطبيقات أخرى من TaiOne (علامة تبويب جديدة)",
     "errorBanner": "حدث خطأ غير متوقع. أعد التحميل.",
     "reloadBtn": "إعادة تحميل",
-    "wipeReloadBtn": "إعادة ضبط"
+    "wipeReloadBtn": "إعادة ضبط",
+    "wifiNameShort": "اسم الشبكة",
+    "qrEmptyPwd": "لم يتم إدخال كلمة مرور — سيتصل الرمز بدون كلمة مرور."
   },
   "hi": {
     "name": "हिन्दी",
@@ -2990,7 +3117,7 @@ const messages = {
     "privacyCreaseHint": "गोपनीय मोड़ रेखा",
     "parkingBadge": "पार्किंग",
     "wifiBadge": "गेस्ट Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · ऊपर 180° घुमा हुआ",
+    "previewMeta": "A4 वास्तविक पूर्वावलोकन · डैश रेखा पर मोड़कर खड़ा करें",
     "printBtn": "A4 प्रिंट",
     "exportBtn": "PNG निर्यात",
     "copyBtn": "कॉपी",
@@ -2999,7 +3126,7 @@ const messages = {
     "undoBtn": "पूर्ववत",
     "copiedToast": "कॉपी हो गया।",
     "copyFailed": "कॉपी नहीं हो सका।",
-    "exportedToast": "300 dpi PNG सहेजा गया।",
+    "exportedToast": "300 dpi PNG सहेजा गया — घर या प्रिंट शॉप पर प्रिंट करें।",
     "exportFailed": "निर्यात विफल।",
     "sharedToast": "केवल टूल लिंक कॉपी हुआ।",
     "resetToast": "उदाहरण मान रीसेट किए गए।",
@@ -3014,7 +3141,9 @@ const messages = {
     "otherAppsAria": "TaiOne के अन्य ऐप (नया टैब)",
     "errorBanner": "कोई त्रुटि हुई। फिर से लोड करें।",
     "reloadBtn": "रीलोड",
-    "wipeReloadBtn": "रीसेट"
+    "wipeReloadBtn": "रीसेट",
+    "wifiNameShort": "Wi-Fi नाम",
+    "qrEmptyPwd": "पासवर्ड नहीं डाला गया — QR बिना पासवर्ड कनेक्ट करेगा।"
   },
   "bn": {
     "name": "বাংলা",
@@ -3079,7 +3208,7 @@ const messages = {
     "privacyCreaseHint": "গোপনীয় ভাঁজ রেখা",
     "parkingBadge": "পার্কিং",
     "wifiBadge": "গেস্ট Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · উপরের অংশ 180°",
+    "previewMeta": "A4 আসল প্রিভিউ · ড্যাশ লাইনে ভাঁজ করে দাঁড় করান",
     "printBtn": "A4 প্রিন্ট",
     "exportBtn": "PNG রপ্তানি",
     "copyBtn": "কপি",
@@ -3088,7 +3217,7 @@ const messages = {
     "undoBtn": "পূর্বাবস্থা",
     "copiedToast": "কপি হয়েছে।",
     "copyFailed": "কপি ব্যর্থ।",
-    "exportedToast": "300 dpi PNG সংরক্ষিত।",
+    "exportedToast": "300 dpi PNG সংরক্ষিত — বাসায় বা প্রিন্ট শপে প্রিন্ট করুন।",
     "exportFailed": "রপ্তানি ব্যর্থ।",
     "sharedToast": "শুধু টুলের লিংক কপি হয়েছে।",
     "resetToast": "নমুনায় ফেরানো হয়েছে।",
@@ -3103,7 +3232,9 @@ const messages = {
     "otherAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাব)",
     "errorBanner": "সমস্যা হয়েছে। রিলোড করুন।",
     "reloadBtn": "রিলোড",
-    "wipeReloadBtn": "রিসেট"
+    "wipeReloadBtn": "রিসেট",
+    "wifiNameShort": "Wi-Fi নাম",
+    "qrEmptyPwd": "পাসওয়ার্ড দেওয়া হয়নি — QR পাসওয়ার্ড ছাড়াই সংযোগ করবে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3168,7 +3299,7 @@ const messages = {
     "privacyCreaseHint": "Garis lipat privasi",
     "parkingBadge": "PARKIR SEMENTARA",
     "wifiBadge": "WI-FI TAMU",
-    "previewMeta": "A4 · 210 × 297 mm · Atas diputar 180°",
+    "previewMeta": "Pratinjau A4 skala asli · Lipat di garis putus-putus",
     "printBtn": "Cetak A4",
     "exportBtn": "Ekspor PNG",
     "copyBtn": "Salin",
@@ -3177,7 +3308,7 @@ const messages = {
     "undoBtn": "Urungkan",
     "copiedToast": "Disalin.",
     "copyFailed": "Gagal menyalin.",
-    "exportedToast": "PNG 300 dpi tersimpan.",
+    "exportedToast": "PNG 300 dpi tersimpan — siap cetak di rumah atau tempat fotokopi.",
     "exportFailed": "Gagal ekspor.",
     "sharedToast": "Tautan alat disalin.",
     "resetToast": "Direset ke contoh.",
@@ -3192,7 +3323,9 @@ const messages = {
     "otherAppsAria": "Aplikasi lain dari TaiOne (tab baru)",
     "errorBanner": "Terjadi kesalahan. Muat ulang.",
     "reloadBtn": "Muat ulang",
-    "wipeReloadBtn": "Reset"
+    "wipeReloadBtn": "Reset",
+    "wifiNameShort": "Nama Wi-Fi",
+    "qrEmptyPwd": "Kata sandi kosong — QR akan mencoba terhubung tanpa sandi."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3257,7 +3390,7 @@ const messages = {
     "privacyCreaseHint": "Nếp gập riêng tư",
     "parkingBadge": "ĐỖ XE TẠM",
     "wifiBadge": "WI-FI KHÁCH",
-    "previewMeta": "A4 · 210 × 297 mm · Nửa trên xoay 180°",
+    "previewMeta": "Xem trước A4 chuẩn · Gấp theo đường nét đứt để dựng đứng",
     "printBtn": "In A4",
     "exportBtn": "Xuất PNG",
     "copyBtn": "Sao chép",
@@ -3266,7 +3399,7 @@ const messages = {
     "undoBtn": "Hoàn tác",
     "copiedToast": "Đã sao chép.",
     "copyFailed": "Không thể sao chép.",
-    "exportedToast": "Đã lưu PNG 300 dpi.",
+    "exportedToast": "Đã lưu PNG 300 dpi — in tại nhà hoặc tiệm in đều sắc nét.",
     "exportFailed": "Xuất thất bại.",
     "sharedToast": "Đã sao chép liên kết công cụ.",
     "resetToast": "Đã đặt lại mẫu.",
@@ -3281,7 +3414,9 @@ const messages = {
     "otherAppsAria": "Ứng dụng khác của TaiOne (thẻ mới)",
     "errorBanner": "Đã xảy ra lỗi. Tải lại trang.",
     "reloadBtn": "Tải lại",
-    "wipeReloadBtn": "Đặt lại"
+    "wipeReloadBtn": "Đặt lại",
+    "wifiNameShort": "Tên Wi-Fi",
+    "qrEmptyPwd": "Chưa nhập mật khẩu — mã QR sẽ kết nối không cần mật khẩu."
   },
   "th": {
     "name": "ไทย",
@@ -3346,7 +3481,7 @@ const messages = {
     "privacyCreaseHint": "รอยพับส่วนตัว",
     "parkingBadge": "จอดชั่วคราว",
     "wifiBadge": "Wi-Fi แขก",
-    "previewMeta": "A4 · 210 × 297 มม. · ด้านบนหมุน 180°",
+    "previewMeta": "ตัวอย่างขนาดจริง A4 · พับตามเส้นประเพื่อตั้งโต๊ะ",
     "printBtn": "พิมพ์ A4",
     "exportBtn": "ส่งออก PNG",
     "copyBtn": "คัดลอก",
@@ -3355,7 +3490,7 @@ const messages = {
     "undoBtn": "เลิกทำ",
     "copiedToast": "คัดลอกแล้ว",
     "copyFailed": "คัดลอกไม่ได้",
-    "exportedToast": "บันทึก PNG 300 dpi แล้ว",
+    "exportedToast": "บันทึก PNG 300 dpi แล้ว — พิมพ์ที่บ้านหรือร้านถ่ายเอกสารได้ทันที",
     "exportFailed": "ส่งออกไม่สำเร็จ",
     "sharedToast": "คัดลอกลิงก์เครื่องมือแล้ว",
     "resetToast": "คืนค่าตัวอย่างแล้ว",
@@ -3370,7 +3505,9 @@ const messages = {
     "otherAppsAria": "แอปอื่นของ TaiOne (แท็บใหม่)",
     "errorBanner": "เกิดข้อผิดพลาด กรุณาโหลดใหม่",
     "reloadBtn": "โหลดใหม่",
-    "wipeReloadBtn": "รีเซ็ต"
+    "wipeReloadBtn": "รีเซ็ต",
+    "wifiNameShort": "ชื่อ Wi-Fi",
+    "qrEmptyPwd": "ยังไม่ได้ใส่รหัสผ่าน — QR จะเชื่อมต่อโดยไม่ใช้รหัสผ่าน"
   }
 };
 
@@ -3405,6 +3542,7 @@ const DEFAULT_STATE = Object.freeze({
   mode: 'parking',
   phone: '0900-000-000',
   note: '',
+  notePreset: 1,
   noteCustom: false,
   privacyFold: false,
   showBackup: false,
@@ -3454,6 +3592,7 @@ function normalizeState(raw) {
   if (raw.mode === 'wifi' || raw.mode === 'parking') s.mode = raw.mode;
   if (typeof raw.phone === 'string') s.phone = raw.phone.slice(0, 32);
   if (typeof raw.note === 'string') s.note = raw.note.slice(0, 80);
+  if (raw.notePreset === 1 || raw.notePreset === 2 || raw.notePreset === 3) s.notePreset = raw.notePreset;
   if (typeof raw.noteCustom === 'boolean') s.noteCustom = raw.noteCustom;
   if (typeof raw.privacyFold === 'boolean') s.privacyFold = raw.privacyFold;
   if (typeof raw.showBackup === 'boolean') s.showBackup = raw.showBackup;
@@ -3491,7 +3630,9 @@ function saveState() {
 }
 
 function activeNote() {
-  return state.noteCustom ? state.note : dict().preset1;
+  if (state.noteCustom) return state.note;
+  const t = dict();
+  return t['preset' + state.notePreset] || t.preset1;
 }
 
 function activeWifiNote() {
@@ -3512,6 +3653,19 @@ function renderRichText(node, raw) {
   }
 }
 
+function hideToast() {
+  const toast = el('toast');
+  const undoBtn = el('undoBtn');
+  if (!toast) return;
+  try {
+    if (typeof toast.hidePopover === 'function' && toast.matches(':popover-open')) {
+      toast.hidePopover();
+    }
+  } catch {}
+  toast.hidden = true;
+  if (undoBtn) undoBtn.hidden = true;
+}
+
 function showToast(text, allowUndo = false) {
   const toast = el('toast');
   const toastText = el('toastText');
@@ -3520,11 +3674,32 @@ function showToast(text, allowUndo = false) {
   toastText.textContent = text;
   if (undoBtn) undoBtn.hidden = !allowUndo;
   toast.hidden = false;
+  try {
+    if (typeof toast.showPopover === 'function') {
+      if (!toast.matches(':popover-open')) toast.showPopover();
+    }
+  } catch {}
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.hidden = true;
-    if (undoBtn) undoBtn.hidden = true;
-  }, allowUndo ? 4500 : 1800);
+  toastTimer = setTimeout(hideToast, allowUndo ? 4500 : 1800);
+}
+
+function syncClearButtons() {
+  const t = dict();
+  const clearPhone = el('clearPhoneBtn');
+  const clearSsid = el('clearSsidBtn');
+  const clearPwd = el('clearPwdBtn');
+  if (clearPhone) {
+    clearPhone.hidden = !state.phone;
+    clearPhone.setAttribute('aria-label', t.clear);
+  }
+  if (clearSsid) {
+    clearSsid.hidden = !state.ssid;
+    clearSsid.setAttribute('aria-label', t.clear);
+  }
+  if (clearPwd) {
+    clearPwd.hidden = !state.password || state.encryption === 'nopass';
+    clearPwd.setAttribute('aria-label', t.clear);
+  }
 }
 
 function syncFormFromState() {
@@ -3536,6 +3711,7 @@ function syncFormFromState() {
   el('tabWifi').setAttribute('aria-selected', String(!isParking));
   el('parkingFields').hidden = !isParking;
   el('wifiFields').hidden = isParking;
+  if (el('copyBtn')) el('copyBtn').hidden = isParking;
 
   el('phoneInput').value = state.phone;
   el('phoneInput').placeholder = t.phonePlaceholder;
@@ -3557,6 +3733,7 @@ function syncFormFromState() {
   el('togglePwdBtn').setAttribute('aria-label', state.showPassword ? t.hidePassword : t.showPassword);
   el('wifiNoteInput').value = activeWifiNote();
   el('hiddenNetwork').checked = state.hidden;
+  syncClearButtons();
 }
 
 function createQrSvg(qr) {
@@ -3666,18 +3843,19 @@ function buildParkingFace(t, isBack) {
 function getWifiQrState() {
   const t = dict();
   const ssid = state.ssid.trim();
-  if (!ssid) return { ok: false, error: t.qrEmptySsid, qr: null, payload: '' };
+  if (!ssid) return { ok: false, error: t.qrEmptySsid, warn: '', qr: null, payload: '' };
   const payload = buildWifiPayload({
     ssid,
     password: state.encryption === 'nopass' ? '' : state.password,
     encryption: state.encryption,
     hidden: state.hidden
   });
+  const warn = state.encryption !== 'nopass' && !state.password ? (t.qrEmptyPwd || '') : '';
   try {
     const qr = QrEncode(payload, 'M');
-    return { ok: true, error: '', qr, payload };
+    return { ok: true, error: '', warn, qr, payload };
   } catch {
-    return { ok: false, error: t.qrTooLong, qr: null, payload };
+    return { ok: false, error: t.qrTooLong, warn: '', qr: null, payload };
   }
 }
 
@@ -3712,7 +3890,7 @@ function buildWifiFace(t, qrState) {
   ssidRow.className = 'wifi-cred-row';
   const ssidK = document.createElement('span');
   ssidK.className = 'wifi-cred-key';
-  ssidK.textContent = 'SSID';
+  ssidK.textContent = t.wifiNameShort || 'Wi-Fi';
   const ssidV = document.createElement('span');
   ssidV.className = 'wifi-cred-val';
   ssidV.dir = 'ltr';
@@ -3759,8 +3937,9 @@ function renderPreview() {
     front.append(buildParkingFace(t, false));
   } else {
     const qrState = getWifiQrState();
-    qrWarn.textContent = qrState.error;
-    qrWarn.hidden = qrState.ok;
+    const notice = qrState.ok ? qrState.warn : qrState.error;
+    qrWarn.textContent = notice;
+    qrWarn.hidden = !notice;
     back.append(buildWifiFace(t, qrState));
     front.append(buildWifiFace(t, qrState));
   }
@@ -3801,6 +3980,7 @@ function updateState(patch, skipFormSync = false) {
   state = normalizeState({ ...state, ...patch });
   saveState();
   if (!skipFormSync) syncFormFromState();
+  else syncClearButtons();
   renderPreview();
 }
 
@@ -3998,39 +4178,96 @@ function drawCanvasHalf(ctx, W, H, t, isBack, qrState) {
   ctx.textBaseline = 'middle';
   ctx.fillText(t.scanToJoin, cx, 1220);
 
-  const credLeft = 250;
-  const credRight = W - 250;
+  const credLeft = 220;
+  const credRight = W - 220;
+  const ssidLabel = t.wifiNameShort || 'Wi-Fi';
+  const pwdLabel = t.passwordLabel;
+  const labelMaxW = 540;
+  const ssidLabelSize = fitFont(ctx, ssidLabel, labelMaxW, 48, 34, '600', sans);
+  const ssidLabelW = ctx.measureText(ssidLabel).width;
+  const pwdLabelSize = fitFont(ctx, pwdLabel, labelMaxW, 48, 34, '600', sans);
+  const pwdLabelW = ctx.measureText(pwdLabel).width;
+  const labelSize = Math.min(ssidLabelSize, pwdLabelSize);
+  ctx.font = `600 ${labelSize}px ${sans}`;
+  const labelColW = Math.min(labelMaxW, Math.max(ssidLabelW, pwdLabelW));
+  const valMaxW = Math.max(600, (credRight - 10) - (credLeft + 10 + labelColW + 48));
+
+  function layoutCredValue(val, family) {
+    const singleSize = fitFont(ctx, val, valMaxW, 72, 42, '700', family);
+    if (ctx.measureText(val).width <= valMaxW) {
+      return { size: singleSize, lines: [val], lineH: Math.round(singleSize * 1.18) };
+    }
+    ctx.font = `700 42px ${family}`;
+    const lines = wrapLines(ctx, val, valMaxW, 2);
+    return { size: 42, lines, lineH: 52 };
+  }
+
+  const ssidVal = state.ssid.trim() || '—';
+  const pwdVal = state.encryption === 'nopass' ? t.openNetworkTag : (state.password || '—');
+  const ssidLayout = layoutCredValue(ssidVal, mono);
+  const pwdFamily = state.encryption === 'nopass' ? sans : mono;
+  const pwdLayout = layoutCredValue(pwdVal, pwdFamily);
+
+  const topRuleY = 1280;
+  const rowGap = 28;
+  const padY = 34;
+  const ssidBlockH = ssidLayout.lines.length * ssidLayout.lineH;
+  const pwdBlockH = pwdLayout.lines.length * pwdLayout.lineH;
+  const ssidTopY = topRuleY + padY;
+  const pwdTopY = ssidTopY + ssidBlockH + rowGap;
+  const bottomRuleY = pwdTopY + pwdBlockH + padY;
+
   ctx.strokeStyle = '#d9d6cc';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(credLeft, 1295);
-  ctx.lineTo(credRight, 1295);
-  ctx.moveTo(credLeft, 1545);
-  ctx.lineTo(credRight, 1545);
+  ctx.moveTo(credLeft, topRuleY);
+  ctx.lineTo(credRight, topRuleY);
+  ctx.moveTo(credLeft, bottomRuleY);
+  ctx.lineTo(credRight, bottomRuleY);
   ctx.stroke();
 
-  ctx.font = `600 48px ${sans}`;
+  ctx.font = `600 ${labelSize}px ${sans}`;
   ctx.fillStyle = '#6b7068';
   ctx.textAlign = 'left';
-  ctx.fillText('SSID', credLeft + 10, 1365);
-  ctx.fillText(t.passwordLabel, credLeft + 10, 1475);
+  ctx.textBaseline = 'middle';
+  ctx.fillText(ssidLabel, credLeft + 10, ssidTopY + ssidBlockH / 2);
+  ctx.fillText(pwdLabel, credLeft + 10, pwdTopY + pwdBlockH / 2);
 
-  const ssidVal = state.ssid.trim() || '—';
   ctx.textAlign = 'right';
   ctx.fillStyle = '#161816';
-  fitFont(ctx, ssidVal, credRight - credLeft - 420, 74, 42, '700', mono);
-  ctx.fillText(ssidVal, credRight - 10, 1365);
+  ctx.font = `700 ${ssidLayout.size}px ${mono}`;
+  ssidLayout.lines.forEach((ln, i) => {
+    ctx.fillText(ln, credRight - 10, ssidTopY + ssidLayout.lineH * (i + 0.5));
+  });
 
-  const pwdVal = state.encryption === 'nopass' ? t.openNetworkTag : (state.password || '—');
-  fitFont(ctx, pwdVal, credRight - credLeft - 420, 74, 42, '700', state.encryption === 'nopass' ? sans : mono);
-  ctx.fillText(pwdVal, credRight - 10, 1475);
+  ctx.font = `700 ${pwdLayout.size}px ${pwdFamily}`;
+  pwdLayout.lines.forEach((ln, i) => {
+    ctx.fillText(ln, credRight - 10, pwdTopY + pwdLayout.lineH * (i + 0.5));
+  });
 
   const noteText = activeWifiNote().trim();
   if (noteText) {
-    fitFont(ctx, noteText, W - 400, 56, 36, '400', sans);
+    const noteMaxW = W - 400;
+    const availH = Math.max(80, H - 44 - (bottomRuleY + 26));
+    let noteSize = 52;
+    ctx.font = `400 ${noteSize}px ${sans}`;
+    let noteLines = wrapLines(ctx, noteText, noteMaxW, 3);
+    if (noteLines.length >= 3 || noteLines.length * (noteSize * 1.32) > availH) {
+      noteSize = 40;
+      ctx.font = `400 ${noteSize}px ${sans}`;
+      noteLines = wrapLines(ctx, noteText, noteMaxW, 3);
+    } else if (noteLines.length === 2 && noteLines.length * (noteSize * 1.32) > availH) {
+      noteSize = 44;
+      ctx.font = `400 ${noteSize}px ${sans}`;
+      noteLines = wrapLines(ctx, noteText, noteMaxW, 2);
+    }
+    const lineH = Math.round(noteSize * 1.3);
+    const totalH = noteLines.length * lineH;
+    const startY = bottomRuleY + 24 + Math.max(0, (availH - totalH) / 2) + lineH / 2;
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = '#4f544d';
-    ctx.fillText(noteText, cx, 1630);
+    noteLines.forEach((ln, i) => ctx.fillText(ln, cx, startY + i * lineH));
   }
 }
 
@@ -4156,11 +4393,11 @@ function buildCopyPayload() {
     }
     return lines.join('\n');
   }
-  const lines = [`Wi-Fi: ${state.ssid.trim()}`];
+  const lines = [`${t.wifiNameShort || 'Wi-Fi'}: ${state.ssid.trim()}`];
   if (state.encryption === 'nopass') lines.push(t.openNetworkTag);
   else lines.push(`${t.passwordLabel}: ${state.password}`);
-  const qrState = getWifiQrState();
-  if (qrState.ok) lines.push(qrState.payload);
+  const noteText = activeWifiNote().trim();
+  if (noteText) lines.push(noteText);
   return lines.join('\n');
 }
 
@@ -4207,11 +4444,36 @@ el('help').onclick = () => dialog.showModal();
 el('tabParking').onclick = () => updateState({ mode: 'parking' });
 el('tabWifi').onclick = () => updateState({ mode: 'wifi' });
 
+function selectIfDefault(input, defaultVal) {
+  input.addEventListener('focus', () => {
+    if (input.value === defaultVal) {
+      requestAnimationFrame(() => input.select());
+    }
+  });
+}
+
+selectIfDefault(el('phoneInput'), DEFAULT_STATE.phone);
+selectIfDefault(el('ssidInput'), DEFAULT_STATE.ssid);
+selectIfDefault(el('passwordInput'), DEFAULT_STATE.password);
+
+el('clearPhoneBtn').onclick = () => {
+  updateState({ phone: '' });
+  el('phoneInput').focus();
+};
+el('clearSsidBtn').onclick = () => {
+  updateState({ ssid: '' });
+  el('ssidInput').focus();
+};
+el('clearPwdBtn').onclick = () => {
+  updateState({ password: '' });
+  el('passwordInput').focus();
+};
+
 el('phoneInput').oninput = e => updateState({ phone: e.target.value }, true);
 el('noteInput').oninput = e => updateState({ note: e.target.value, noteCustom: true }, true);
-el('preset1').onclick = () => updateState({ note: dict().preset1, noteCustom: false });
-el('preset2').onclick = () => updateState({ note: dict().preset2, noteCustom: true });
-el('preset3').onclick = () => updateState({ note: dict().preset3, noteCustom: true });
+el('preset1').onclick = () => updateState({ note: dict().preset1, notePreset: 1, noteCustom: false });
+el('preset2').onclick = () => updateState({ note: dict().preset2, notePreset: 2, noteCustom: false });
+el('preset3').onclick = () => updateState({ note: dict().preset3, notePreset: 3, noteCustom: false });
 
 el('privacyFold').onchange = e => updateState({ privacyFold: e.target.checked });
 el('showBackup').onchange = e => updateState({ showBackup: e.target.checked });

@@ -37,7 +37,7 @@
     <header class="app-header no-print">
       <div class="brand-group">
         <strong id="appTitle" data-text="appName">Desk Stand</strong>
-        <small id="version" dir="ltr"><span id="versionNum">v001</span><span class="version-beta"> · Beta</span><span class="version-author"> by TaiOne</span></small>
+        <small id="version" dir="ltr"><span id="versionNum">v002</span><span class="version-beta"> · Beta</span><span class="version-author"> by TaiOne</span></small>
       </div>
       <div class="header-controls">
         <select id="language" aria-label="Language"></select>
@@ -72,7 +72,14 @@
         <div id="parkingFields" class="field-group" role="tabpanel" aria-labelledby="tabParking">
           <div class="field">
             <label for="phoneInput" data-text="phoneLabel">Phone number</label>
-            <input id="phoneInput" class="mono-input" type="tel" autocomplete="off" inputmode="tel" maxlength="32">
+            <div class="input-with-btn">
+              <input id="phoneInput" class="mono-input" type="tel" autocomplete="off" inputmode="tel" maxlength="32">
+              <button id="clearPhoneBtn" class="icon-btn clear-btn" type="button" aria-label="Clear" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="field">
@@ -105,7 +112,14 @@
         <div id="wifiFields" class="field-group" role="tabpanel" aria-labelledby="tabWifi" hidden>
           <div class="field">
             <label for="ssidInput" data-text="ssidLabel">Wi-Fi name (SSID)</label>
-            <input id="ssidInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+            <div class="input-with-btn">
+              <input id="ssidInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+              <button id="clearSsidBtn" class="icon-btn clear-btn" type="button" aria-label="Clear" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="field-split">
@@ -123,6 +137,11 @@
             <label for="passwordInput" data-text="passwordLabel">Password</label>
             <div class="input-with-btn">
               <input id="passwordInput" class="mono-input" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+              <button id="clearPwdBtn" class="icon-btn clear-btn" type="button" aria-label="Clear" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18"/>
+                </svg>
+              </button>
               <button id="togglePwdBtn" class="icon-btn" type="button" aria-label="Hide password" aria-pressed="true">
                 <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
@@ -145,27 +164,29 @@
           </div>
           <p id="qrError" class="inline-warn" role="status" hidden></p>
         </div>
+      </section>
 
-        <div class="action-bar">
-          <div class="primary-actions">
-            <button id="printBtn" class="btn-primary" type="button">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 9V3.5h12V9"/>
-                <rect x="3" y="9" width="18" height="8" rx="2"/>
-                <path d="M6 14h12v6.5H6z"/>
-              </svg>
-              <span data-text="printBtn">Print A4</span>
-            </button>
-            <button id="exportPngBtn" class="btn-secondary" type="button">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 4v11"/>
-                <path d="m7.5 11.5 4.5 4.5 4.5-4.5"/>
-                <path d="M4 19.5h16"/>
-              </svg>
-              <span data-text="exportBtn">Export PNG</span>
-            </button>
-          </div>
-          <div class="secondary-actions">
+      <div class="action-bar no-print">
+        <div class="primary-actions">
+          <button id="printBtn" class="btn-primary" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V3.5h12V9"/>
+              <rect x="3" y="9" width="18" height="8" rx="2"/>
+              <path d="M6 14h12v6.5H6z"/>
+            </svg>
+            <span data-text="printBtn">Print A4</span>
+          </button>
+          <button id="exportPngBtn" class="btn-secondary" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11"/>
+              <path d="m7.5 11.5 4.5 4.5 4.5-4.5"/>
+              <path d="M4 19.5h16"/>
+            </svg>
+            <span data-text="exportBtn">Export PNG</span>
+          </button>
+        </div>
+        <div class="secondary-actions">
+          <div class="secondary-main">
             <button id="copyBtn" class="btn-ghost" type="button">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="11" height="11" rx="2"/>
@@ -182,21 +203,22 @@
               </svg>
               <span data-text="shareBtn">Share</span>
             </button>
-            <button id="resetBtn" class="btn-ghost btn-reset" type="button">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-                <path d="M3 3v5h5"/>
-              </svg>
-              <span data-text="resetBtn">Reset</span>
-            </button>
           </div>
-          <p class="privacy-caption" data-text="privacyNote">100% local · Zero watermark · Nothing uploaded</p>
+          <span class="secondary-sep" aria-hidden="true"></span>
+          <button id="resetBtn" class="btn-ghost btn-reset" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span data-text="resetBtn">Reset</span>
+          </button>
         </div>
-      </section>
+        <p class="privacy-caption" data-text="privacyNote">100% local · Zero watermark · Nothing uploaded</p>
+      </div>
 
       <section class="preview-stage" aria-label="A4 Preview">
         <div class="preview-bar no-print">
-          <span class="preview-meta" data-text="previewMeta">A4 · 210 × 297 mm · Top half rotated 180°</span>
+          <span class="preview-meta" data-text="previewMeta">A4 true-scale preview · Fold along dashed line to stand</span>
         </div>
         <div class="paper-frame">
           <div id="a4Sheet" class="a4-sheet">
@@ -220,7 +242,7 @@
     </div>
   </main>
 
-  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden>
+  <div id="toast" class="toast no-print" popover="manual" role="status" aria-live="polite" hidden>
     <span id="toastText"></span>
     <button id="undoBtn" class="toast-undo" type="button" data-text="undoBtn" hidden>Undo</button>
   </div>

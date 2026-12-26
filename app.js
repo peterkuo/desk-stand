@@ -10,6 +10,7 @@ const DEFAULT_STATE = Object.freeze({
   mode: 'parking',
   phone: '0900-000-000',
   note: '',
+  notePreset: 1,
   noteCustom: false,
   privacyFold: false,
   showBackup: false,
@@ -59,6 +60,7 @@ function normalizeState(raw) {
   if (raw.mode === 'wifi' || raw.mode === 'parking') s.mode = raw.mode;
   if (typeof raw.phone === 'string') s.phone = raw.phone.slice(0, 32);
   if (typeof raw.note === 'string') s.note = raw.note.slice(0, 80);
+  if (raw.notePreset === 1 || raw.notePreset === 2 || raw.notePreset === 3) s.notePreset = raw.notePreset;
   if (typeof raw.noteCustom === 'boolean') s.noteCustom = raw.noteCustom;
   if (typeof raw.privacyFold === 'boolean') s.privacyFold = raw.privacyFold;
   if (typeof raw.showBackup === 'boolean') s.showBackup = raw.showBackup;
@@ -96,7 +98,9 @@ function saveState() {
 }
 
 function activeNote() {
-  return state.noteCustom ? state.note : dict().preset1;
+  if (state.noteCustom) return state.note;
+  const t = dict();
+  return t['preset' + state.notePreset] || t.preset1;
 }
 
 function activeWifiNote() {
@@ -117,6 +121,19 @@ function renderRichText(node, raw) {
   }
 }
 
+function hideToast() {
+  const toast = el('toast');
+  const undoBtn = el('undoBtn');
+  if (!toast) return;
+  try {
+    if (typeof toast.hidePopover === 'function' && toast.matches(':popover-open')) {
+      toast.hidePopover();
+    }
+  } catch {}
+  toast.hidden = true;
+  if (undoBtn) undoBtn.hidden = true;
+}
+
 function showToast(text, allowUndo = false) {
   const toast = el('toast');
   const toastText = el('toastText');
@@ -125,11 +142,32 @@ function showToast(text, allowUndo = false) {
   toastText.textContent = text;
   if (undoBtn) undoBtn.hidden = !allowUndo;
   toast.hidden = false;
+  try {
+    if (typeof toast.showPopover === 'function') {
+      if (!toast.matches(':popover-open')) toast.showPopover();
+    }
+  } catch {}
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.hidden = true;
-    if (undoBtn) undoBtn.hidden = true;
-  }, allowUndo ? 4500 : 1800);
+  toastTimer = setTimeout(hideToast, allowUndo ? 4500 : 1800);
+}
+
+function syncClearButtons() {
+  const t = dict();
+  const clearPhone = el('clearPhoneBtn');
+  const clearSsid = el('clearSsidBtn');
+  const clearPwd = el('clearPwdBtn');
+  if (clearPhone) {
+    clearPhone.hidden = !state.phone;
+    clearPhone.setAttribute('aria-label', t.clear);
+  }
+  if (clearSsid) {
+    clearSsid.hidden = !state.ssid;
+    clearSsid.setAttribute('aria-label', t.clear);
+  }
+  if (clearPwd) {
+    clearPwd.hidden = !state.password || state.encryption === 'nopass';
+    clearPwd.setAttribute('aria-label', t.clear);
+  }
 }
 
 function syncFormFromState() {
@@ -141,6 +179,7 @@ function syncFormFromState() {
   el('tabWifi').setAttribute('aria-selected', String(!isParking));
   el('parkingFields').hidden = !isParking;
   el('wifiFields').hidden = isParking;
+  if (el('copyBtn')) el('copyBtn').hidden = isParking;
 
   el('phoneInput').value = state.phone;
   el('phoneInput').placeholder = t.phonePlaceholder;
@@ -162,6 +201,7 @@ function syncFormFromState() {
   el('togglePwdBtn').setAttribute('aria-label', state.showPassword ? t.hidePassword : t.showPassword);
   el('wifiNoteInput').value = activeWifiNote();
   el('hiddenNetwork').checked = state.hidden;
+  syncClearButtons();
 }
 
 function createQrSvg(qr) {
@@ -271,18 +311,19 @@ function buildParkingFace(t, isBack) {
 function getWifiQrState() {
   const t = dict();
   const ssid = state.ssid.trim();
-  if (!ssid) return { ok: false, error: t.qrEmptySsid, qr: null, payload: '' };
+  if (!ssid) return { ok: false, error: t.qrEmptySsid, warn: '', qr: null, payload: '' };
   const payload = buildWifiPayload({
     ssid,
     password: state.encryption === 'nopass' ? '' : state.password,
     encryption: state.encryption,
     hidden: state.hidden
   });
+  const warn = state.encryption !== 'nopass' && !state.password ? (t.qrEmptyPwd || '') : '';
   try {
     const qr = QrEncode(payload, 'M');
-    return { ok: true, error: '', qr, payload };
+    return { ok: true, error: '', warn, qr, payload };
   } catch {
-    return { ok: false, error: t.qrTooLong, qr: null, payload };
+    return { ok: false, error: t.qrTooLong, warn: '', qr: null, payload };
   }
 }
 
@@ -317,7 +358,7 @@ function buildWifiFace(t, qrState) {
   ssidRow.className = 'wifi-cred-row';
   const ssidK = document.createElement('span');
   ssidK.className = 'wifi-cred-key';
-  ssidK.textContent = 'SSID';
+  ssidK.textContent = t.wifiNameShort || 'Wi-Fi';
   const ssidV = document.createElement('span');
   ssidV.className = 'wifi-cred-val';
   ssidV.dir = 'ltr';
@@ -364,8 +405,9 @@ function renderPreview() {
     front.append(buildParkingFace(t, false));
   } else {
     const qrState = getWifiQrState();
-    qrWarn.textContent = qrState.error;
-    qrWarn.hidden = qrState.ok;
+    const notice = qrState.ok ? qrState.warn : qrState.error;
+    qrWarn.textContent = notice;
+    qrWarn.hidden = !notice;
     back.append(buildWifiFace(t, qrState));
     front.append(buildWifiFace(t, qrState));
   }
@@ -406,6 +448,7 @@ function updateState(patch, skipFormSync = false) {
   state = normalizeState({ ...state, ...patch });
   saveState();
   if (!skipFormSync) syncFormFromState();
+  else syncClearButtons();
   renderPreview();
 }
 
@@ -603,39 +646,96 @@ function drawCanvasHalf(ctx, W, H, t, isBack, qrState) {
   ctx.textBaseline = 'middle';
   ctx.fillText(t.scanToJoin, cx, 1220);
 
-  const credLeft = 250;
-  const credRight = W - 250;
+  const credLeft = 220;
+  const credRight = W - 220;
+  const ssidLabel = t.wifiNameShort || 'Wi-Fi';
+  const pwdLabel = t.passwordLabel;
+  const labelMaxW = 540;
+  const ssidLabelSize = fitFont(ctx, ssidLabel, labelMaxW, 48, 34, '600', sans);
+  const ssidLabelW = ctx.measureText(ssidLabel).width;
+  const pwdLabelSize = fitFont(ctx, pwdLabel, labelMaxW, 48, 34, '600', sans);
+  const pwdLabelW = ctx.measureText(pwdLabel).width;
+  const labelSize = Math.min(ssidLabelSize, pwdLabelSize);
+  ctx.font = `600 ${labelSize}px ${sans}`;
+  const labelColW = Math.min(labelMaxW, Math.max(ssidLabelW, pwdLabelW));
+  const valMaxW = Math.max(600, (credRight - 10) - (credLeft + 10 + labelColW + 48));
+
+  function layoutCredValue(val, family) {
+    const singleSize = fitFont(ctx, val, valMaxW, 72, 42, '700', family);
+    if (ctx.measureText(val).width <= valMaxW) {
+      return { size: singleSize, lines: [val], lineH: Math.round(singleSize * 1.18) };
+    }
+    ctx.font = `700 42px ${family}`;
+    const lines = wrapLines(ctx, val, valMaxW, 2);
+    return { size: 42, lines, lineH: 52 };
+  }
+
+  const ssidVal = state.ssid.trim() || '—';
+  const pwdVal = state.encryption === 'nopass' ? t.openNetworkTag : (state.password || '—');
+  const ssidLayout = layoutCredValue(ssidVal, mono);
+  const pwdFamily = state.encryption === 'nopass' ? sans : mono;
+  const pwdLayout = layoutCredValue(pwdVal, pwdFamily);
+
+  const topRuleY = 1280;
+  const rowGap = 28;
+  const padY = 34;
+  const ssidBlockH = ssidLayout.lines.length * ssidLayout.lineH;
+  const pwdBlockH = pwdLayout.lines.length * pwdLayout.lineH;
+  const ssidTopY = topRuleY + padY;
+  const pwdTopY = ssidTopY + ssidBlockH + rowGap;
+  const bottomRuleY = pwdTopY + pwdBlockH + padY;
+
   ctx.strokeStyle = '#d9d6cc';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(credLeft, 1295);
-  ctx.lineTo(credRight, 1295);
-  ctx.moveTo(credLeft, 1545);
-  ctx.lineTo(credRight, 1545);
+  ctx.moveTo(credLeft, topRuleY);
+  ctx.lineTo(credRight, topRuleY);
+  ctx.moveTo(credLeft, bottomRuleY);
+  ctx.lineTo(credRight, bottomRuleY);
   ctx.stroke();
 
-  ctx.font = `600 48px ${sans}`;
+  ctx.font = `600 ${labelSize}px ${sans}`;
   ctx.fillStyle = '#6b7068';
   ctx.textAlign = 'left';
-  ctx.fillText('SSID', credLeft + 10, 1365);
-  ctx.fillText(t.passwordLabel, credLeft + 10, 1475);
+  ctx.textBaseline = 'middle';
+  ctx.fillText(ssidLabel, credLeft + 10, ssidTopY + ssidBlockH / 2);
+  ctx.fillText(pwdLabel, credLeft + 10, pwdTopY + pwdBlockH / 2);
 
-  const ssidVal = state.ssid.trim() || '—';
   ctx.textAlign = 'right';
   ctx.fillStyle = '#161816';
-  fitFont(ctx, ssidVal, credRight - credLeft - 420, 74, 42, '700', mono);
-  ctx.fillText(ssidVal, credRight - 10, 1365);
+  ctx.font = `700 ${ssidLayout.size}px ${mono}`;
+  ssidLayout.lines.forEach((ln, i) => {
+    ctx.fillText(ln, credRight - 10, ssidTopY + ssidLayout.lineH * (i + 0.5));
+  });
 
-  const pwdVal = state.encryption === 'nopass' ? t.openNetworkTag : (state.password || '—');
-  fitFont(ctx, pwdVal, credRight - credLeft - 420, 74, 42, '700', state.encryption === 'nopass' ? sans : mono);
-  ctx.fillText(pwdVal, credRight - 10, 1475);
+  ctx.font = `700 ${pwdLayout.size}px ${pwdFamily}`;
+  pwdLayout.lines.forEach((ln, i) => {
+    ctx.fillText(ln, credRight - 10, pwdTopY + pwdLayout.lineH * (i + 0.5));
+  });
 
   const noteText = activeWifiNote().trim();
   if (noteText) {
-    fitFont(ctx, noteText, W - 400, 56, 36, '400', sans);
+    const noteMaxW = W - 400;
+    const availH = Math.max(80, H - 44 - (bottomRuleY + 26));
+    let noteSize = 52;
+    ctx.font = `400 ${noteSize}px ${sans}`;
+    let noteLines = wrapLines(ctx, noteText, noteMaxW, 3);
+    if (noteLines.length >= 3 || noteLines.length * (noteSize * 1.32) > availH) {
+      noteSize = 40;
+      ctx.font = `400 ${noteSize}px ${sans}`;
+      noteLines = wrapLines(ctx, noteText, noteMaxW, 3);
+    } else if (noteLines.length === 2 && noteLines.length * (noteSize * 1.32) > availH) {
+      noteSize = 44;
+      ctx.font = `400 ${noteSize}px ${sans}`;
+      noteLines = wrapLines(ctx, noteText, noteMaxW, 2);
+    }
+    const lineH = Math.round(noteSize * 1.3);
+    const totalH = noteLines.length * lineH;
+    const startY = bottomRuleY + 24 + Math.max(0, (availH - totalH) / 2) + lineH / 2;
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = '#4f544d';
-    ctx.fillText(noteText, cx, 1630);
+    noteLines.forEach((ln, i) => ctx.fillText(ln, cx, startY + i * lineH));
   }
 }
 
@@ -761,11 +861,11 @@ function buildCopyPayload() {
     }
     return lines.join('\n');
   }
-  const lines = [`Wi-Fi: ${state.ssid.trim()}`];
+  const lines = [`${t.wifiNameShort || 'Wi-Fi'}: ${state.ssid.trim()}`];
   if (state.encryption === 'nopass') lines.push(t.openNetworkTag);
   else lines.push(`${t.passwordLabel}: ${state.password}`);
-  const qrState = getWifiQrState();
-  if (qrState.ok) lines.push(qrState.payload);
+  const noteText = activeWifiNote().trim();
+  if (noteText) lines.push(noteText);
   return lines.join('\n');
 }
 
@@ -812,11 +912,36 @@ el('help').onclick = () => dialog.showModal();
 el('tabParking').onclick = () => updateState({ mode: 'parking' });
 el('tabWifi').onclick = () => updateState({ mode: 'wifi' });
 
+function selectIfDefault(input, defaultVal) {
+  input.addEventListener('focus', () => {
+    if (input.value === defaultVal) {
+      requestAnimationFrame(() => input.select());
+    }
+  });
+}
+
+selectIfDefault(el('phoneInput'), DEFAULT_STATE.phone);
+selectIfDefault(el('ssidInput'), DEFAULT_STATE.ssid);
+selectIfDefault(el('passwordInput'), DEFAULT_STATE.password);
+
+el('clearPhoneBtn').onclick = () => {
+  updateState({ phone: '' });
+  el('phoneInput').focus();
+};
+el('clearSsidBtn').onclick = () => {
+  updateState({ ssid: '' });
+  el('ssidInput').focus();
+};
+el('clearPwdBtn').onclick = () => {
+  updateState({ password: '' });
+  el('passwordInput').focus();
+};
+
 el('phoneInput').oninput = e => updateState({ phone: e.target.value }, true);
 el('noteInput').oninput = e => updateState({ note: e.target.value, noteCustom: true }, true);
-el('preset1').onclick = () => updateState({ note: dict().preset1, noteCustom: false });
-el('preset2').onclick = () => updateState({ note: dict().preset2, noteCustom: true });
-el('preset3').onclick = () => updateState({ note: dict().preset3, noteCustom: true });
+el('preset1').onclick = () => updateState({ note: dict().preset1, notePreset: 1, noteCustom: false });
+el('preset2').onclick = () => updateState({ note: dict().preset2, notePreset: 2, noteCustom: false });
+el('preset3').onclick = () => updateState({ note: dict().preset3, notePreset: 3, noteCustom: false });
 
 el('privacyFold').onchange = e => updateState({ privacyFold: e.target.checked });
 el('showBackup').onchange = e => updateState({ showBackup: e.target.checked });

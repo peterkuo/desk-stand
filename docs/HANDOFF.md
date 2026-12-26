@@ -24,6 +24,16 @@
 - MIT License（TaiOne），全部圖示（`tools/icons.mjs`）、SVG 與 `qr.js` 皆為自製，使用系統字型，詳見 `docs/RIGHTS.md`。
 - `tools/offline.mjs` 產出之 `offline.html` 已通過 `file://` 直接開啟與 Wi-Fi QR 渲染驗證。
 
+## 本次更新（v002 · Beta，2026-12-26 依 `docs/REVIEW.md` 完成 Top 3 與關鍵 Bug 修繕）
+- **手機端動線重排（`<=860px`）與消除輸入退格稅**：將 `.action-bar` 拆為 `.workspace` 獨立區塊，桌機維持左欄表單＋操作列／右欄預覽；手機版改為「精簡預覽置頂（`34dvh`）→ 編輯表單 → 底部拇指熱區輸出操作列」，終結盲打與折返跑。為 `#phoneInput`、`#ssidInput`、`#passwordInput` 加上預設值 `focus` 自動全選與 44px 一鍵清除鈕（`×`）。
+- **修復 300 dpi PNG 匯出長文字截斷與重疊**：重寫 `drawCanvasHalf()` Wi-Fi 憑證與迎賓短句排版，動態量測左側多語標籤寬度並對長 SSID／長密碼／長迎賓短句啟用 `wrapLines()` 自動折行，確保 PNG 與 HTML 預覽一致；另補齊 WPA/WEP 空密碼提醒與 `preset1`–`preset3` 切換語系同步。
+- **去工程腔、淨化複製與 R098/R099 強化**：卡片預覽與 PNG 改用 18 語系 `wifiNameShort` 取代硬編碼 `SSID`；`buildCopyPayload()` Wi-Fi 模式改複製乾淨人話（移除 `WIFI:T:...;;` 原始字串），停車模式隱藏複製鈕；`#resetBtn` 與高頻操作以細分隔線區隔並維持 4.5 秒 Undo（R099）；`#toast` 升級 `popover="manual"` Top Layer（R098）；`previewMeta` 與 `exportedToast` 補上白話折疊與超商列印提示（18 語系同步更新）。
+- **驗收結果（v002）**：
+  - `node tools/offline.mjs`：已重建 `offline.html`
+  - `node --test tools/verify.mjs`：**PASS（19/19）**
+  - `stability-lint desk-stand --strict`：**PASS（0 error, 0 warn）**
+  - `stability-smoke desk-stand`：**PASS（5/5 gates）**
+
 ## 本次更新的通用偏好與範本同步狀態
 - 2026-12-25 依據 `webapp-kit` 最新範本建立（含 `TASTE.md`、`R042`、`R053`、`stability-lint`、`stability-smoke`）。
 

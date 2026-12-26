@@ -64,7 +64,7 @@ const messages = {
     "privacyCreaseHint": "Privacy fold crease",
     "parkingBadge": "TEMPORARY PARKING",
     "wifiBadge": "GUEST WI-FI",
-    "previewMeta": "A4 · 210 × 297 mm · Top half rotated 180°",
+    "previewMeta": "A4 true-scale preview · Fold along dashed line to stand",
     "printBtn": "Print A4",
     "exportBtn": "Export PNG",
     "copyBtn": "Copy",
@@ -73,7 +73,7 @@ const messages = {
     "undoBtn": "Undo",
     "copiedToast": "Copied to clipboard.",
     "copyFailed": "Copy unavailable. Select text manually.",
-    "exportedToast": "Saved 300 dpi A4 PNG.",
+    "exportedToast": "Saved 300 dpi PNG — print at home or any print shop.",
     "exportFailed": "Export failed. Try again.",
     "sharedToast": "Clean tool link copied (no personal data).",
     "resetToast": "Reset to sample values.",
@@ -88,7 +88,9 @@ const messages = {
     "otherAppsAria": "More apps by TaiOne (opens in a new tab)",
     "errorBanner": "Something went wrong. Reload or reset local data to recover.",
     "reloadBtn": "Reload",
-    "wipeReloadBtn": "Reset & Reload"
+    "wipeReloadBtn": "Reset & Reload",
+    "wifiNameShort": "Wi-Fi Name",
+    "qrEmptyPwd": "No password entered — QR will join without a password."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -153,7 +155,7 @@ const messages = {
     "privacyCreaseHint": "防窺折線（不用時可向內折）",
     "parkingBadge": "臨時停車",
     "wifiBadge": "訪客 Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 上半翻轉 180°",
+    "previewMeta": "A4 實尺預覽 · 沿虛線對折即可站立",
     "printBtn": "列印 A4",
     "exportBtn": "匯出 300 dpi PNG",
     "copyBtn": "複製文字",
@@ -162,7 +164,7 @@ const messages = {
     "undoBtn": "復原",
     "copiedToast": "已複製到剪貼簿",
     "copyFailed": "無法自動複製，請手動選取",
-    "exportedToast": "已匯出 300 dpi 高清 A4 PNG",
+    "exportedToast": "已匯出 300 dpi PNG，可直接送印或傳至超商列印",
     "exportFailed": "匯出失敗，請再試一次",
     "sharedToast": "已複製工具連結（不含個人資料）",
     "resetToast": "已重置為範例內容",
@@ -177,7 +179,9 @@ const messages = {
     "otherAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
     "errorBanner": "發生預期外錯誤，您可以重新載入或重設資料。",
     "reloadBtn": "重新載入",
-    "wipeReloadBtn": "重設並重新載入"
+    "wipeReloadBtn": "重設並重新載入",
+    "wifiNameShort": "網路名稱",
+    "qrEmptyPwd": "尚未輸入密碼，掃碼將嘗試無密碼連線。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -242,7 +246,7 @@ const messages = {
     "privacyCreaseHint": "防窥折线（不用时可向内折）",
     "parkingBadge": "临时停车",
     "wifiBadge": "访客 Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 上半翻转 180°",
+    "previewMeta": "A4 实尺预览 · 沿虚线对折即可站立",
     "printBtn": "打印 A4",
     "exportBtn": "导出 300 dpi PNG",
     "copyBtn": "复制文字",
@@ -251,7 +255,7 @@ const messages = {
     "undoBtn": "撤销",
     "copiedToast": "已复制到剪贴板",
     "copyFailed": "无法自动复制，请手动选取",
-    "exportedToast": "已导出 300 dpi 高清 A4 PNG",
+    "exportedToast": "已导出 300 dpi PNG，可直接打印或传至打印店",
     "exportFailed": "导出失败，请再试一次",
     "sharedToast": "已复制工具链接（不含个人数据）",
     "resetToast": "已重置为示例内容",
@@ -266,7 +270,9 @@ const messages = {
     "otherAppsAria": "查看 TaiOne 的其他应用（在新标签页中打开）",
     "errorBanner": "发生意外错误，您可以重新加载或重置数据。",
     "reloadBtn": "重新加载",
-    "wipeReloadBtn": "重置并重新加载"
+    "wipeReloadBtn": "重置并重新加载",
+    "wifiNameShort": "网络名称",
+    "qrEmptyPwd": "尚未输入密码，扫码将尝试无密码连接。"
   },
   "ja": {
     "name": "日本語",
@@ -331,7 +337,7 @@ const messages = {
     "privacyCreaseHint": "目隠し用折り線",
     "parkingBadge": "一時駐車",
     "wifiBadge": "ゲスト Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 上面は 180° 反転",
+    "previewMeta": "A4 実寸プレビュー · 点線で二つ折りにして自立",
     "printBtn": "A4 印刷",
     "exportBtn": "PNG 保存 (300 dpi)",
     "copyBtn": "コピー",
@@ -340,7 +346,7 @@ const messages = {
     "undoBtn": "元に戻す",
     "copiedToast": "クリップボードにコピーしました",
     "copyFailed": "コピーできませんでした",
-    "exportedToast": "300 dpi PNG を保存しました",
+    "exportedToast": "300 dpi PNGを保存しました（自宅・コンビニ印刷対応）",
     "exportFailed": "PNG 出力に失敗しました",
     "sharedToast": "ツールの URL をコピーしました（個人情報は含みません）",
     "resetToast": "サンプルに戻しました",
@@ -355,7 +361,9 @@ const messages = {
     "otherAppsAria": "TaiOne の他のアプリを見る（新しいタブで開く）",
     "errorBanner": "問題が発生しました。再読み込みまたはリセットしてください。",
     "reloadBtn": "再読み込み",
-    "wipeReloadBtn": "リセットして再読み込み"
+    "wipeReloadBtn": "リセットして再読み込み",
+    "wifiNameShort": "ネットワーク名",
+    "qrEmptyPwd": "パスワード未入力です。パスワードなしで接続されます。"
   },
   "ko": {
     "name": "한국어",
@@ -420,7 +428,7 @@ const messages = {
     "privacyCreaseHint": "프라이버시 접힘선",
     "parkingBadge": "임시 주차",
     "wifiBadge": "게스트 Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · 상단 180° 회전",
+    "previewMeta": "A4 실측 미리보기 · 점선을 따라 접어 세우세요",
     "printBtn": "A4 인쇄",
     "exportBtn": "PNG 저장 (300 dpi)",
     "copyBtn": "복사",
@@ -429,7 +437,7 @@ const messages = {
     "undoBtn": "되돌리기",
     "copiedToast": "복사했습니다",
     "copyFailed": "복사할 수 없습니다",
-    "exportedToast": "300 dpi PNG로 저장했습니다",
+    "exportedToast": "300 dpi PNG 저장 완료 — 집이나 인쇄소에서 바로 출력하세요.",
     "exportFailed": "내보내기에 실패했습니다",
     "sharedToast": "도구 링크만 복사했습니다",
     "resetToast": "예시 내용으로 초기화했습니다",
@@ -444,7 +452,9 @@ const messages = {
     "otherAppsAria": "TaiOne의 다른 앱 보기(새 탭에서 열림)",
     "errorBanner": "오류가 발생했습니다. 새로 고치거나 초기화하세요.",
     "reloadBtn": "새로 고침",
-    "wipeReloadBtn": "초기화 후 새로 고침"
+    "wipeReloadBtn": "초기화 후 새로 고침",
+    "wifiNameShort": "네트워크 이름",
+    "qrEmptyPwd": "비밀번호가 비어 있어 암호 없이 연결을 시도합니다."
   },
   "es": {
     "name": "Español",
@@ -509,7 +519,7 @@ const messages = {
     "privacyCreaseHint": "Pliegue de privacidad",
     "parkingBadge": "ESTACIONAMIENTO",
     "wifiBadge": "WI-FI INVITADOS",
-    "previewMeta": "A4 · 210 × 297 mm · Mitad superior girada 180°",
+    "previewMeta": "Vista previa A4 real · Dobla por la línea punteada",
     "printBtn": "Imprimir A4",
     "exportBtn": "Exportar PNG",
     "copyBtn": "Copiar",
@@ -518,7 +528,7 @@ const messages = {
     "undoBtn": "Deshacer",
     "copiedToast": "Copiado al portapapeles.",
     "copyFailed": "No se pudo copiar.",
-    "exportedToast": "PNG A4 de 300 dpi guardado.",
+    "exportedToast": "PNG de 300 dpi guardado — listo para imprimir en casa o copistería.",
     "exportFailed": "Error al exportar.",
     "sharedToast": "Enlace de la herramienta copiado (sin datos).",
     "resetToast": "Restablecido a ejemplos.",
@@ -533,7 +543,9 @@ const messages = {
     "otherAppsAria": "Más apps de TaiOne (se abre en otra pestaña)",
     "errorBanner": "Ocurrió un error. Recarga o restablece la página.",
     "reloadBtn": "Recargar",
-    "wipeReloadBtn": "Restablecer y recargar"
+    "wipeReloadBtn": "Restablecer y recargar",
+    "wifiNameShort": "Red Wi-Fi",
+    "qrEmptyPwd": "Sin contraseña: el QR intentará conectar sin clave."
   },
   "pt": {
     "name": "Português",
@@ -598,7 +610,7 @@ const messages = {
     "privacyCreaseHint": "Dobra de privacidade",
     "parkingBadge": "ESTACIONAMENTO",
     "wifiBadge": "WI-FI VISITANTES",
-    "previewMeta": "A4 · 210 × 297 mm · Topo girado 180°",
+    "previewMeta": "Prévia A4 em escala real · Dobre na linha pontilhada",
     "printBtn": "Imprimir A4",
     "exportBtn": "Exportar PNG",
     "copyBtn": "Copiar",
@@ -607,7 +619,7 @@ const messages = {
     "undoBtn": "Desfazer",
     "copiedToast": "Copiado.",
     "copyFailed": "Não foi possível copiar.",
-    "exportedToast": "PNG A4 300 dpi salvo.",
+    "exportedToast": "PNG 300 dpi salvo — imprima em casa ou em uma gráfica.",
     "exportFailed": "Falha ao exportar.",
     "sharedToast": "Link da ferramenta copiado (sem dados).",
     "resetToast": "Restaurado para exemplos.",
@@ -622,7 +634,9 @@ const messages = {
     "otherAppsAria": "Mais apps de TaiOne (abre em nova aba)",
     "errorBanner": "Algo deu errado. Recarregue ou redefina os dados.",
     "reloadBtn": "Recarregar",
-    "wipeReloadBtn": "Redefinir e recarregar"
+    "wipeReloadBtn": "Redefinir e recarregar",
+    "wifiNameShort": "Rede Wi-Fi",
+    "qrEmptyPwd": "Sem senha: o QR tentará conectar sem senha."
   },
   "fr": {
     "name": "Français",
@@ -687,7 +701,7 @@ const messages = {
     "privacyCreaseHint": "Pli de confidentialité",
     "parkingBadge": "STATIONNEMENT",
     "wifiBadge": "WI-FI INVITÉ",
-    "previewMeta": "A4 · 210 × 297 mm · Haut tourné à 180°",
+    "previewMeta": "Aperçu A4 taille réelle · Pliez sur les pointillés",
     "printBtn": "Imprimer A4",
     "exportBtn": "Exporter PNG",
     "copyBtn": "Copier",
@@ -696,7 +710,7 @@ const messages = {
     "undoBtn": "Annuler",
     "copiedToast": "Copié.",
     "copyFailed": "Copie impossible.",
-    "exportedToast": "PNG A4 300 dpi enregistré.",
+    "exportedToast": "PNG 300 dpi enregistré — prêt à imprimer chez vous ou en boutique.",
     "exportFailed": "Échec de l’export.",
     "sharedToast": "Lien de l’outil copié (sans données).",
     "resetToast": "Exemples restaurés.",
@@ -711,7 +725,9 @@ const messages = {
     "otherAppsAria": "Plus d’applis de TaiOne (nouvel onglet)",
     "errorBanner": "Erreur inattendue. Rechargez ou réinitialisez.",
     "reloadBtn": "Recharger",
-    "wipeReloadBtn": "Réinitialiser"
+    "wipeReloadBtn": "Réinitialiser",
+    "wifiNameShort": "Réseau Wi-Fi",
+    "qrEmptyPwd": "Aucun mot de passe saisi — connexion sans mot de passe."
   },
   "de": {
     "name": "Deutsch",
@@ -776,7 +792,7 @@ const messages = {
     "privacyCreaseHint": "Sichtschutz-Faltkante",
     "parkingBadge": "KURZPARKEN",
     "wifiBadge": "GÄSTE-WLAN",
-    "previewMeta": "A4 · 210 × 297 mm · Oben um 180° gedreht",
+    "previewMeta": "A4-Originalvorschau · An der gestrichelten Linie falten",
     "printBtn": "A4 drucken",
     "exportBtn": "PNG exportieren",
     "copyBtn": "Kopieren",
@@ -785,7 +801,7 @@ const messages = {
     "undoBtn": "Rückgängig",
     "copiedToast": "In Zwischenablage kopiert.",
     "copyFailed": "Kopieren fehlgeschlagen.",
-    "exportedToast": "300-dpi-PNG gespeichert.",
+    "exportedToast": "300-dpi-PNG gespeichert — ideal für Heim- oder Copyshop-Druck.",
     "exportFailed": "Export fehlgeschlagen.",
     "sharedToast": "Werkzeug-Link kopiert (ohne Daten).",
     "resetToast": "Auf Beispielwerte zurückgesetzt.",
@@ -800,7 +816,9 @@ const messages = {
     "otherAppsAria": "Weitere Apps von TaiOne (neuer Tab)",
     "errorBanner": "Unerwarteter Fehler. Bitte neu laden.",
     "reloadBtn": "Neu laden",
-    "wipeReloadBtn": "Zurücksetzen"
+    "wipeReloadBtn": "Zurücksetzen",
+    "wifiNameShort": "WLAN-Name",
+    "qrEmptyPwd": "Kein Passwort eingegeben — QR verbindet ohne Passwort."
   },
   "it": {
     "name": "Italiano",
@@ -865,7 +883,7 @@ const messages = {
     "privacyCreaseHint": "Piega di privacy",
     "parkingBadge": "SOSTA BREVE",
     "wifiBadge": "WI-FI OSPITI",
-    "previewMeta": "A4 · 210 × 297 mm · Alto ruotato di 180°",
+    "previewMeta": "Anteprima A4 reale · Piega lungo la linea tratteggiata",
     "printBtn": "Stampa A4",
     "exportBtn": "Esporta PNG",
     "copyBtn": "Copia",
@@ -874,7 +892,7 @@ const messages = {
     "undoBtn": "Annulla",
     "copiedToast": "Copiato.",
     "copyFailed": "Copia non riuscita.",
-    "exportedToast": "PNG A4 300 dpi salvato.",
+    "exportedToast": "PNG 300 dpi salvato — stampabile a casa o in copisteria.",
     "exportFailed": "Esportazione fallita.",
     "sharedToast": "Link dello strumento copiato.",
     "resetToast": "Ripristinati i valori di esempio.",
@@ -889,7 +907,9 @@ const messages = {
     "otherAppsAria": "Altre app di TaiOne (nuova scheda)",
     "errorBanner": "Errore imprevisto. Ricarica la pagina.",
     "reloadBtn": "Ricarica",
-    "wipeReloadBtn": "Reimposta"
+    "wipeReloadBtn": "Reimposta",
+    "wifiNameShort": "Rete Wi-Fi",
+    "qrEmptyPwd": "Nessuna password inserita: il QR si connetterà senza chiave."
   },
   "ru": {
     "name": "Русский",
@@ -954,7 +974,7 @@ const messages = {
     "privacyCreaseHint": "Линия приватного сгиба",
     "parkingBadge": "ПАРКОВКА",
     "wifiBadge": "ГОСТЕВОЙ WI-FI",
-    "previewMeta": "A4 · 210 × 297 мм · Верх повёрнут на 180°",
+    "previewMeta": "Макет A4 1:1 · Согните по пунктирной линии",
     "printBtn": "Печать A4",
     "exportBtn": "Экспорт PNG",
     "copyBtn": "Копировать",
@@ -963,7 +983,7 @@ const messages = {
     "undoBtn": "Отменить",
     "copiedToast": "Скопировано.",
     "copyFailed": "Не удалось скопировать.",
-    "exportedToast": "PNG 300 dpi сохранён.",
+    "exportedToast": "PNG 300 dpi сохранён — можно распечатать дома или в копицентре.",
     "exportFailed": "Ошибка экспорта.",
     "sharedToast": "Ссылка скопирована (без данных).",
     "resetToast": "Сброшено к примерам.",
@@ -978,7 +998,9 @@ const messages = {
     "otherAppsAria": "Другие приложения TaiOne (новая вкладка)",
     "errorBanner": "Произошла ошибка. Перезагрузите страницу.",
     "reloadBtn": "Перезагрузить",
-    "wipeReloadBtn": "Сбросить"
+    "wipeReloadBtn": "Сбросить",
+    "wifiNameShort": "Сеть Wi-Fi",
+    "qrEmptyPwd": "Пароль не указан — QR подключит без пароля."
   },
   "tr": {
     "name": "Türkçe",
@@ -1043,7 +1065,7 @@ const messages = {
     "privacyCreaseHint": "Gizlilik kat çizgisi",
     "parkingBadge": "GEÇİCİ PARK",
     "wifiBadge": "MİSAFİR WI-FI",
-    "previewMeta": "A4 · 210 × 297 mm · Üst kısım 180° döndürüldü",
+    "previewMeta": "A4 gerçek boyut önizleme · Kesikli çizgiden katlayın",
     "printBtn": "A4 Yazdır",
     "exportBtn": "PNG İndir",
     "copyBtn": "Kopyala",
@@ -1052,7 +1074,7 @@ const messages = {
     "undoBtn": "Geri al",
     "copiedToast": "Kopyalandı.",
     "copyFailed": "Kopyalanamadı.",
-    "exportedToast": "300 dpi PNG kaydedildi.",
+    "exportedToast": "300 dpi PNG kaydedildi — evde veya kırtasiyede yazdırabilirsiniz.",
     "exportFailed": "Dışa aktarılamadı.",
     "sharedToast": "Araç bağlantısı kopyalandı.",
     "resetToast": "Örnek değerlere dönüldü.",
@@ -1067,7 +1089,9 @@ const messages = {
     "otherAppsAria": "TaiOne’ın diğer uygulamaları (yeni sekme)",
     "errorBanner": "Bir hata oluştu. Sayfayı yenileyin.",
     "reloadBtn": "Yenile",
-    "wipeReloadBtn": "Sıfırla"
+    "wipeReloadBtn": "Sıfırla",
+    "wifiNameShort": "Wi-Fi Adı",
+    "qrEmptyPwd": "Parola girilmedi — QR parolasız bağlanmayı dener."
   },
   "ar": {
     "name": "العربية",
@@ -1132,7 +1156,7 @@ const messages = {
     "privacyCreaseHint": "خط طي الخصوصية",
     "parkingBadge": "توقف مؤقت",
     "wifiBadge": "واي فاي ضيوف",
-    "previewMeta": "A4 · 210 × 297 مم · النصف العلوي مقلوب 180°",
+    "previewMeta": "معاينة A4 بالحجم الحقيقي · اطوِ على الخط المتقطع",
     "printBtn": "طباعة A4",
     "exportBtn": "تصدير PNG",
     "copyBtn": "نسخ",
@@ -1141,7 +1165,7 @@ const messages = {
     "undoBtn": "تراجع",
     "copiedToast": "تم النسخ.",
     "copyFailed": "تعذّر النسخ.",
-    "exportedToast": "تم حفظ PNG بدقة 300 dpi.",
+    "exportedToast": "تم حفظ PNG بدقة 300 dpi — جاهز للطباعة في المنزل أو المكتبة.",
     "exportFailed": "فشل التصدير.",
     "sharedToast": "تم نسخ رابط الأداة فقط.",
     "resetToast": "تمت إعادة القيم التجريبية.",
@@ -1156,7 +1180,9 @@ const messages = {
     "otherAppsAria": "تطبيقات أخرى من TaiOne (علامة تبويب جديدة)",
     "errorBanner": "حدث خطأ غير متوقع. أعد التحميل.",
     "reloadBtn": "إعادة تحميل",
-    "wipeReloadBtn": "إعادة ضبط"
+    "wipeReloadBtn": "إعادة ضبط",
+    "wifiNameShort": "اسم الشبكة",
+    "qrEmptyPwd": "لم يتم إدخال كلمة مرور — سيتصل الرمز بدون كلمة مرور."
   },
   "hi": {
     "name": "हिन्दी",
@@ -1221,7 +1247,7 @@ const messages = {
     "privacyCreaseHint": "गोपनीय मोड़ रेखा",
     "parkingBadge": "पार्किंग",
     "wifiBadge": "गेस्ट Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · ऊपर 180° घुमा हुआ",
+    "previewMeta": "A4 वास्तविक पूर्वावलोकन · डैश रेखा पर मोड़कर खड़ा करें",
     "printBtn": "A4 प्रिंट",
     "exportBtn": "PNG निर्यात",
     "copyBtn": "कॉपी",
@@ -1230,7 +1256,7 @@ const messages = {
     "undoBtn": "पूर्ववत",
     "copiedToast": "कॉपी हो गया।",
     "copyFailed": "कॉपी नहीं हो सका।",
-    "exportedToast": "300 dpi PNG सहेजा गया।",
+    "exportedToast": "300 dpi PNG सहेजा गया — घर या प्रिंट शॉप पर प्रिंट करें।",
     "exportFailed": "निर्यात विफल।",
     "sharedToast": "केवल टूल लिंक कॉपी हुआ।",
     "resetToast": "उदाहरण मान रीसेट किए गए।",
@@ -1245,7 +1271,9 @@ const messages = {
     "otherAppsAria": "TaiOne के अन्य ऐप (नया टैब)",
     "errorBanner": "कोई त्रुटि हुई। फिर से लोड करें।",
     "reloadBtn": "रीलोड",
-    "wipeReloadBtn": "रीसेट"
+    "wipeReloadBtn": "रीसेट",
+    "wifiNameShort": "Wi-Fi नाम",
+    "qrEmptyPwd": "पासवर्ड नहीं डाला गया — QR बिना पासवर्ड कनेक्ट करेगा।"
   },
   "bn": {
     "name": "বাংলা",
@@ -1310,7 +1338,7 @@ const messages = {
     "privacyCreaseHint": "গোপনীয় ভাঁজ রেখা",
     "parkingBadge": "পার্কিং",
     "wifiBadge": "গেস্ট Wi-Fi",
-    "previewMeta": "A4 · 210 × 297 mm · উপরের অংশ 180°",
+    "previewMeta": "A4 আসল প্রিভিউ · ড্যাশ লাইনে ভাঁজ করে দাঁড় করান",
     "printBtn": "A4 প্রিন্ট",
     "exportBtn": "PNG রপ্তানি",
     "copyBtn": "কপি",
@@ -1319,7 +1347,7 @@ const messages = {
     "undoBtn": "পূর্বাবস্থা",
     "copiedToast": "কপি হয়েছে।",
     "copyFailed": "কপি ব্যর্থ।",
-    "exportedToast": "300 dpi PNG সংরক্ষিত।",
+    "exportedToast": "300 dpi PNG সংরক্ষিত — বাসায় বা প্রিন্ট শপে প্রিন্ট করুন।",
     "exportFailed": "রপ্তানি ব্যর্থ।",
     "sharedToast": "শুধু টুলের লিংক কপি হয়েছে।",
     "resetToast": "নমুনায় ফেরানো হয়েছে।",
@@ -1334,7 +1362,9 @@ const messages = {
     "otherAppsAria": "TaiOne-এর অন্যান্য অ্যাপ (নতুন ট্যাব)",
     "errorBanner": "সমস্যা হয়েছে। রিলোড করুন।",
     "reloadBtn": "রিলোড",
-    "wipeReloadBtn": "রিসেট"
+    "wipeReloadBtn": "রিসেট",
+    "wifiNameShort": "Wi-Fi নাম",
+    "qrEmptyPwd": "পাসওয়ার্ড দেওয়া হয়নি — QR পাসওয়ার্ড ছাড়াই সংযোগ করবে।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1399,7 +1429,7 @@ const messages = {
     "privacyCreaseHint": "Garis lipat privasi",
     "parkingBadge": "PARKIR SEMENTARA",
     "wifiBadge": "WI-FI TAMU",
-    "previewMeta": "A4 · 210 × 297 mm · Atas diputar 180°",
+    "previewMeta": "Pratinjau A4 skala asli · Lipat di garis putus-putus",
     "printBtn": "Cetak A4",
     "exportBtn": "Ekspor PNG",
     "copyBtn": "Salin",
@@ -1408,7 +1438,7 @@ const messages = {
     "undoBtn": "Urungkan",
     "copiedToast": "Disalin.",
     "copyFailed": "Gagal menyalin.",
-    "exportedToast": "PNG 300 dpi tersimpan.",
+    "exportedToast": "PNG 300 dpi tersimpan — siap cetak di rumah atau tempat fotokopi.",
     "exportFailed": "Gagal ekspor.",
     "sharedToast": "Tautan alat disalin.",
     "resetToast": "Direset ke contoh.",
@@ -1423,7 +1453,9 @@ const messages = {
     "otherAppsAria": "Aplikasi lain dari TaiOne (tab baru)",
     "errorBanner": "Terjadi kesalahan. Muat ulang.",
     "reloadBtn": "Muat ulang",
-    "wipeReloadBtn": "Reset"
+    "wipeReloadBtn": "Reset",
+    "wifiNameShort": "Nama Wi-Fi",
+    "qrEmptyPwd": "Kata sandi kosong — QR akan mencoba terhubung tanpa sandi."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1488,7 +1520,7 @@ const messages = {
     "privacyCreaseHint": "Nếp gập riêng tư",
     "parkingBadge": "ĐỖ XE TẠM",
     "wifiBadge": "WI-FI KHÁCH",
-    "previewMeta": "A4 · 210 × 297 mm · Nửa trên xoay 180°",
+    "previewMeta": "Xem trước A4 chuẩn · Gấp theo đường nét đứt để dựng đứng",
     "printBtn": "In A4",
     "exportBtn": "Xuất PNG",
     "copyBtn": "Sao chép",
@@ -1497,7 +1529,7 @@ const messages = {
     "undoBtn": "Hoàn tác",
     "copiedToast": "Đã sao chép.",
     "copyFailed": "Không thể sao chép.",
-    "exportedToast": "Đã lưu PNG 300 dpi.",
+    "exportedToast": "Đã lưu PNG 300 dpi — in tại nhà hoặc tiệm in đều sắc nét.",
     "exportFailed": "Xuất thất bại.",
     "sharedToast": "Đã sao chép liên kết công cụ.",
     "resetToast": "Đã đặt lại mẫu.",
@@ -1512,7 +1544,9 @@ const messages = {
     "otherAppsAria": "Ứng dụng khác của TaiOne (thẻ mới)",
     "errorBanner": "Đã xảy ra lỗi. Tải lại trang.",
     "reloadBtn": "Tải lại",
-    "wipeReloadBtn": "Đặt lại"
+    "wipeReloadBtn": "Đặt lại",
+    "wifiNameShort": "Tên Wi-Fi",
+    "qrEmptyPwd": "Chưa nhập mật khẩu — mã QR sẽ kết nối không cần mật khẩu."
   },
   "th": {
     "name": "ไทย",
@@ -1577,7 +1611,7 @@ const messages = {
     "privacyCreaseHint": "รอยพับส่วนตัว",
     "parkingBadge": "จอดชั่วคราว",
     "wifiBadge": "Wi-Fi แขก",
-    "previewMeta": "A4 · 210 × 297 มม. · ด้านบนหมุน 180°",
+    "previewMeta": "ตัวอย่างขนาดจริง A4 · พับตามเส้นประเพื่อตั้งโต๊ะ",
     "printBtn": "พิมพ์ A4",
     "exportBtn": "ส่งออก PNG",
     "copyBtn": "คัดลอก",
@@ -1586,7 +1620,7 @@ const messages = {
     "undoBtn": "เลิกทำ",
     "copiedToast": "คัดลอกแล้ว",
     "copyFailed": "คัดลอกไม่ได้",
-    "exportedToast": "บันทึก PNG 300 dpi แล้ว",
+    "exportedToast": "บันทึก PNG 300 dpi แล้ว — พิมพ์ที่บ้านหรือร้านถ่ายเอกสารได้ทันที",
     "exportFailed": "ส่งออกไม่สำเร็จ",
     "sharedToast": "คัดลอกลิงก์เครื่องมือแล้ว",
     "resetToast": "คืนค่าตัวอย่างแล้ว",
@@ -1601,7 +1635,9 @@ const messages = {
     "otherAppsAria": "แอปอื่นของ TaiOne (แท็บใหม่)",
     "errorBanner": "เกิดข้อผิดพลาด กรุณาโหลดใหม่",
     "reloadBtn": "โหลดใหม่",
-    "wipeReloadBtn": "รีเซ็ต"
+    "wipeReloadBtn": "รีเซ็ต",
+    "wifiNameShort": "ชื่อ Wi-Fi",
+    "qrEmptyPwd": "ยังไม่ได้ใส่รหัสผ่าน — QR จะเชื่อมต่อโดยไม่ใช้รหัสผ่าน"
   }
 };
 
